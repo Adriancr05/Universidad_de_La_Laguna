@@ -1,0 +1,86 @@
+// AUTOR: Adrián Castro Rodríguez
+// FECHA: 30 Abr 2024
+// EMAIL: alu0101649931@ull.edu.es
+// VERSION: 1.0
+// ASIGNATURA: Algoritmos y Estructuras de Datos
+// PRÁCTICA Nº: 6
+
+#pragma once
+
+#include <iostream>
+
+#include "matrix_t.hpp"
+#include "pair_t.h"
+#include "dll_node_t.h"
+#include "dll_t.h"
+
+#define TRACE(x) cout << (#x) << "= " << (x) << endl
+
+// indica pasillo
+#define PASS_ID  0
+// indica pared
+#define WALL_ID  1
+// indica camino de salida
+#define PATH_ID  2
+// indica inicio del laberinto
+#define START_ID 8
+// indica la salida del laberinto
+#define END_ID   9
+
+// caracteres usados para mostrar el laberinto por pantalla
+#define WALL_CHR  "█"
+#define PASS_CHR  " "
+#define PATH_CHR  "·"
+#define START_CHR "A"
+#define END_CHR   "B"
+
+using namespace AED;
+
+typedef matrix_t<short> matrix_t_short;
+typedef matrix_t<bool> matrix_t_bool;
+
+// enumera las direcciones Norte, Este, Sur y Oeste (West)
+enum direction_t {N, E, S, W};
+
+// define vectores de desplazamiento en las 4 direcciones:
+//                     N  E  S  W
+const short i_d[] = { -1, 0, 1,  0};
+const short j_d[] = {  0, 1, 0, -1};
+
+class maze_t {
+ public:
+  // constructor y destructor
+  maze_t(void);
+  ~maze_t();
+
+  // método para resolver el laberinto y que invoca al otro método recursivo
+  bool solve(void);
+
+  // método para imprimir la solución
+  void print_solution() const;
+
+  // modificación
+  int get_giro_izq() { return giro_izq_; }
+
+  std::istream& read(std::istream& = std::cin);
+  std::ostream& write(std::ostream& = std::cout) const;
+
+ private:
+  // matriz que guarda los valores leídos de la entrada
+  matrix_t_short matrix_;
+  // matriz que guarda si una celda ha sido visitada o no
+  matrix_t_bool visited_;
+  // guarda las filas y columnas de entrada (start) y salida (end)
+  int i_start_, j_start_, i_end_, j_end_;
+  // guarda la solución del laberinto
+  dll_t<pair_t<int>> solution_;
+  // modificación
+  int giro_izq_ = 0;
+
+  bool is_ok_(const int, const int) const;
+  bool solve_(const int, const int);
+};
+
+
+std::istream& operator>>(std::istream&, maze_t&);
+std::ostream& operator<<(std::ostream&, const maze_t&);
