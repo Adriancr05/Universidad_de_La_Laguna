@@ -1,0 +1,8 @@
+Base = 16
+N1 = 236i
+N2 = AB64u
+N3 = 0r
+N4 = 1r
+E1 ? N1 N2 +
+E2 ? N2 N2 +
+N0 ? N3 N1 N2 N4 + + +

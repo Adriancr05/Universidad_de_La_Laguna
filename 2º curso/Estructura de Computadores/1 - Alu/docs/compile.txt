@@ -1,0 +1,1 @@
+iverilog -o alu alu_tb.v alu.v preprocess.v ul4.v cl.v sum4.v fa.v compl1.v mux2_1.v mux4_1.v

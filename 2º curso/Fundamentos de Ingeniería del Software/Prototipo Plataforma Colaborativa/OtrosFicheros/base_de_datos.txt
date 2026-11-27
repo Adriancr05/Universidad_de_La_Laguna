@@ -1,0 +1,7 @@
+Abel|Martin|abel_martin|123456789|abel_martin@plataforma_colaborativa.com|abel|ADMIN
+Antonio|Recio|antonio_recio|623957841|antonio_recio@plataforma_colaborativa.com|mariscos_recio|LECTOR
+Amador|Rivas|amador_rivas|678954871|amador_rivas@plataforma_colaborativa.com|pinchito|EDITOR
+Enrique|Pastor|enrique_pastor|658749685|enrique_pastor@plataforma_colaborativa.com|juventud_tiempo_libre|EDITOR
+Javier|Maroto|javier_maroto|695632147|javier_maroto@plataforma_colaborativa.com|huevon|EDITOR
+Coque|Calatrava|coque_calatrava|654987321|coque_calatrava@plataforma_colaborativa.com|quiero_cobrar|EDITOR
+Maite|Figueroa|maite_figueroa|922346578|maite_figueroa@plataforma_colaborativa.com|cuqui|EDITOR
