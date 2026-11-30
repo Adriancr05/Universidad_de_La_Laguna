@@ -1,0 +1,6 @@
+{
+  "name": "Simple Codespace with Dockerfile",
+  "build": {
+    "dockerfile": "Dockerfile"
+  }
+}

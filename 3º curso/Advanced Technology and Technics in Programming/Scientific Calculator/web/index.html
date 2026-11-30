@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Scientific Calculator</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Adrián Castro Rodríguez">
+  <link href="style.css" rel="stylesheet" type="text/css"/>
+  <style type = "text/css"></style>
+</head>
+<body>
+  <div class="card">
+    <h3>Scientific Calculator</h3>
+    <input id="expr" type="text" placeholder = "example: 2 + 3 * sqrt(16) - sin(0.5) + pow(2,3)">
+    <button id="eval" disabled>Evaluate</button>
+    <div class="out" id="out">Result will appear here</div>
+    <div class="small">Functions: sin cos tan asin acos atan sqrt ln log exp pow abs max min</div>
+  </div>
+
+  <script type="module">
+    import createModule from "./calculator.js";
+
+    let Module;
+    createModule().then(mod => {
+      Module = mod;
+      console.log("WASM loaded");
+      console.log("Available functions:", Object.keys(Module).filter(k => typeof Module[k] === 'function'));
+      document.getElementById("eval").disabled = false;
+    });
+
+    async function evaluate() {
+      if (!Module) {
+        alert("WASM not loaded yet!");
+        return;
+      }
+
+      const input = document.getElementById("expr").value.trim();
+      if (!input) {
+        document.getElementById("out").innerText = "Please enter an expression";
+        return;
+      }
+
+      try {
+        if (Module.cwrap) {
+          const evaluateExpression = Module.cwrap('evaluate_expression', 'string', ['string']);
+          const result = evaluateExpression(input);
+          document.getElementById("out").innerText = result;
+          return;
+        }
+        
+        if (Module._evaluate_expression) {
+          const resultPtr = Module._evaluate_expression(input);
+          if (Module.UTF8ToString) {
+            const result = Module.UTF8ToString(resultPtr);
+            document.getElementById("out").innerText = result;
+          } else {
+            document.getElementById("out").innerText = resultPtr;
+          }
+          return;
+        }
+
+        document.getElementById("out").innerText = "Function not available";
+          
+      } catch (error) {
+        console.error("Error:", error);
+        document.getElementById("out").innerText = "Error: " + error.message;
+      }
+    }
+    
+    document.getElementById("eval").addEventListener("click", evaluate);
+    
+    document.getElementById("expr").addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        evaluate();
+      }
+    });
+  </script>
+</body>
+</html>

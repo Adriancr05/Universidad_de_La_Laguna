@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This network was created in GeNIe Academic, which can be used for academic teaching and research purposes only -->
+<smile version="1.0" id="Network4" numsamples="10000" discsamples="10000">
+	<nodes>
+		<cpt id="Solidez_Pruebas">
+			<state id="Fuerte" />
+			<state id="Debil" />
+			<probabilities>0.4 0.6</probabilities>
+		</cpt>
+		<cpt id="Ganar_Juicio">
+			<state id="Si" />
+			<state id="No" />
+			<parents>Solidez_Pruebas</parents>
+			<probabilities>0.8 0.2 0.3 0.7</probabilities>
+		</cpt>
+		<cpt id="Informe_Consultor">
+			<state id="Positivo" />
+			<state id="Negativo" />
+			<parents>Solidez_Pruebas</parents>
+			<probabilities>0.9 0.09999999999999998 0.2 0.8</probabilities>
+		</cpt>
+		<decision id="Tipo_Acuerdo">
+			<state id="Aceptar_Acuerdo" />
+			<state id="Juicio" />
+			<parents>Informe_Consultor</parents>
+		</decision>
+		<utility id="U">
+			<parents>Tipo_Acuerdo Ganar_Juicio</parents>
+			<utilities>-50000 -50000 -10000 -210000</utilities>
+		</utility>
+	</nodes>
+	<extensions>
+		<genie version="1.0" app="GeNIe 4.1.3724.0 ACADEMIC" name="Network4">
+			<node id="Ganar_Juicio">
+				<name>Ganar Juicio</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>373 220 481 279</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="U">
+				<name>U</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>521 140 548 172</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Tipo_Acuerdo">
+				<name>Tipo Acuerdo</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>224 102 320 128</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Solidez_Pruebas">
+				<name>Solidez Pruebas</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>203 284 292 339</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Informe_Consultor">
+				<name>Informe Consultor</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>58 184 156 250</position>
+				<barchart active="true" />
+			</node>
+		</genie>
+	</extensions>
+</smile>

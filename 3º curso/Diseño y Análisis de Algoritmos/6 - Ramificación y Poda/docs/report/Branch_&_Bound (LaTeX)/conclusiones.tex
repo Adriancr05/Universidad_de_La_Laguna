@@ -1,0 +1,28 @@
+En este proyecto se han implementado y evaluado dos algoritmos para la resolución del Maximum Diversity Problem: un algoritmo constructivo voraz y un algoritmo exacto de ramificación y poda.
+
+\section*{Análisis de resultados}
+
+Los resultados experimentales permiten extraer las siguientes conclusiones:
+
+\textbf{Algoritmo voraz:} Presenta un tiempo de ejecución extremadamente reducido (21--60 \(\mu\)s en todas las instancias), independientemente del tamaño del problema y de la dimensionalidad de los datos. La calidad de las soluciones obtenidas es aceptable, aunque en algunos casos el algoritmo de ramificación y poda encuentra soluciones mejores (por ejemplo, para \texttt{max\_div\_15\_2} con \(m=3\) mejora de 25.7262 a 27.3727, y con \(m=4\) mejora de 48.4139 a 49.8268). Esto indica que la estrategia greedy basada en el centro de gravedad constituye una buena heurística, pero no garantiza optimalidad.
+
+\textbf{Ramificación y poda:} El algoritmo exacto demuestra ser capaz de encontrar la solución óptima en todas las instancias evaluadas. Sin embargo, su comportamiento presenta tres características notables:
+
+\begin{enumerate}
+    \item \textbf{Crecimiento exponencial:} Tanto el número de nodos generados como el tiempo de CPU crecen drásticamente con el tamaño del subconjunto \(m\). Para \texttt{max\_div\_30\_2} con \(m=5\), se generan 225\,036 nodos y se requieren 2.37 segundos, frente a los 0.037 segundos y 0 nodos para \(m=2\) (donde la solución óptima se alcanza directamente desde el nodo raíz).
+    
+    \item \textbf{Efectividad de la poda:} La cota inferior proporcionada por el algoritmo voraz resulta muy efectiva, permitiendo podar nodos no prometedores y evitando la exploración completa del árbol. Esto se evidencia en que el número de nodos generados es muy inferior al total de combinaciones posibles (\(\binom{n}{m}\)), que para \(n=30, m=5\) sería 142\,506 combinaciones, mientras que el algoritmo explora 225\,036 nodos (incluyendo nodos intermedios).
+    
+    \item \textbf{Influencia de la dimensión:} Las instancias en 3 dimensiones (\(K=3\)) tienden a generar un número de nodos ligeramente inferior que sus equivalentes en 2 dimensiones, probablemente debido a una mayor dispersión de los puntos y, por tanto, a cotas superiores más ajustadas que facilitan la poda.
+\end{enumerate}
+
+\section*{Relación teoría-práctica}
+
+Los resultados confirman el comportamiento teórico esperado: el problema MDP es NP-hard, por lo que los algoritmos exactos como Branch \& Bound sufren una explosión combinatoria. La estrategia de ramificación por máxima cota superior (seleccionando primero los nodos más prometedores) resulta adecuada, ya que permite encontrar rápidamente soluciones de alta calidad que fortalecen la cota inferior y aceleran la poda.
+
+La implementación realizada cumple con todos los requisitos planteados en el guión de la práctica:
+\begin{itemize}
+    \item Algoritmo voraz constructivo basado en centro de gravedad (Figura 1 del guión).
+    \item Algoritmo de ramificación y poda con cota inferior voraz y ramificación por máxima cota superior.
+    \item Generación de las tablas de resultados completa (Tablas 1 y 2).
+\end{itemize}

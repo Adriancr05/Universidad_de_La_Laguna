@@ -1,0 +1,197 @@
+<!--
+  Universidad de La Laguna
+  Escuela Superior de Ingeniería y Tecnología
+  Grado en Ingeniería Informática
+  Programación de Aplicaciones Interactivas
+
+  @author Adrián Castro Rodríguez
+  @since May 4 2026
+  @desc UML Class Diagram for the Balatro game (MVC architecture).
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Adrián Castro Rodríguez - Balatro UML Diagram</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="uml.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script type="module" src="uml.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Balatro — UML</h1>
+      <a href="../../index.html">⌂ Home</a>
+    </header>
+
+    <h2>UML Class Diagram</h2>
+    <p class="subtitle">Architecture of the Balatro game following the MVC pattern</p>
+
+    <div id="diagram">
+      <div class="mermaid">
+        classDiagram
+          direction TB
+
+          class BalatroController {
+            -BalatroModel model
+            -BalatroView view
+            +BalatroController()
+            -render() void
+            -handlePlayHand() void
+            -handleDiscard() void
+            -handleNewGame() void
+            -handleSortHand() void
+            -handleCardClick(index) void
+          }
+
+          class BalatroModel {
+            -Deck deck
+            -Card[] hand
+            -Set~number~ selectedIndices
+            -number score
+            -number handsLeft
+            -number discardsLeft
+            -boolean gameOver
+            -boolean won
+            +getState() GameState
+            +getSelectedCards() Card[]
+            +previewCurrentHand() HandResult
+            +toggleCardSelection(index) boolean
+            +playHand() HandResult
+            +discard() boolean
+            +sortHand() void
+            +newGame() void
+            -removeSelectedAndRefill() void
+          }
+
+          class BalatroView {
+            -HeaderRenderer header
+            -JokersRenderer jokers
+            -ScoreRenderer score
+            -HandRenderer hand
+            -ScorePreviewRenderer preview
+            -ControlsRenderer controls
+            +BalatroView()
+            +setOnPlayHand(cb) void
+            +setOnDiscard(cb) void
+            +setOnNewGame(cb) void
+            +setOnSortHand(cb) void
+            +setOnCardClick(cb) void
+            +update(state) void
+          }
+
+          class Card {
+            +Suit suit
+            +Rank rank
+            +chipValue number
+            +rankOrder number
+            +suitSymbol string
+            +isRed boolean
+            +toString() string
+          }
+
+          class Deck {
+            -Card[] cards
+            +Deck()
+            +shuffle() void
+            +deal(count) Card[]
+            +remaining number
+          }
+
+          class HandEvaluator {
+            +evaluate(cards)$ HandResult
+            +calculateScore(result, cards)$ number
+            +hasPair(cards)$ boolean
+            +hasTwoPair(cards)$ boolean
+            +hasThreeOfAKind(cards)$ boolean
+            +hasStraight(cards)$ boolean
+            +hasFlush(cards)$ boolean
+            +hasFullHouse(cards)$ boolean
+            +hasFourOfAKind(cards)$ boolean
+            +hasStraightFlush(cards)$ boolean
+          }
+
+          class HeaderRenderer {
+            +HTMLElement element
+            +HeaderRenderer()
+            +update(state) void
+          }
+
+          class JokersRenderer {
+            +HTMLElement element
+            +JokersRenderer()
+          }
+
+          class ScoreRenderer {
+            +HTMLElement element
+            +ScoreRenderer()
+            +update(state) void
+          }
+
+          class HandRenderer {
+            +HTMLElement element
+            +HandRenderer()
+            +setOnCardClick(cb) void
+            +update(state) void
+            -buildCardElement(rank, sym, isRed, sel) HTMLDivElement
+          }
+
+          class ScorePreviewRenderer {
+            +HTMLElement element
+            +ScorePreviewRenderer()
+            +update(state) void
+          }
+
+          class ControlsRenderer {
+            +HTMLElement element
+            +ControlsRenderer()
+            +setOnPlayHand(cb) void
+            +setOnDiscard(cb) void
+            +setOnNewGame(cb) void
+            +setOnSortHand(cb) void
+            +update(state) void
+            -makeButton(text, cls) HTMLButtonElement
+          }
+
+          class GameState {
+            &lt;&lt;interface&gt;&gt;
+            +Card[] hand
+            +Set~number~ selectedIndices
+            +number score
+            +number target
+            +number handsLeft
+            +number discardsLeft
+            +number deckRemaining
+            +boolean gameOver
+            +boolean won
+            +HandResult lastHandResult
+            +number lastPlayScore
+            +HandResult currentPreview
+          }
+
+          class HandResult {
+            &lt;&lt;interface&gt;&gt;
+            +HandType type
+            +number baseChips
+            +number multiplier
+          }
+
+          BalatroController *-- BalatroModel
+          BalatroController *-- BalatroView
+          BalatroModel       --> Deck
+          BalatroModel       --> Card
+          BalatroModel       --> HandEvaluator
+          BalatroModel       ..> GameState
+          Deck               --> Card
+          HandEvaluator      --> Card
+          HandEvaluator      ..> HandResult
+          BalatroView        *-- HeaderRenderer
+          BalatroView        *-- JokersRenderer
+          BalatroView        *-- ScoreRenderer
+          BalatroView        *-- HandRenderer
+          BalatroView        *-- ScorePreviewRenderer
+          BalatroView        *-- ControlsRenderer
+      </div>
+    </div>
+  </body>
+</html>

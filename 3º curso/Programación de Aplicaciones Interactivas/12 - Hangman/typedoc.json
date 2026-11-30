@@ -1,0 +1,16 @@
+{
+  "entryPoints": [
+    "src"
+  ],
+  "entryPointStrategy": "expand",
+  "out": "./public/docs",
+  "name": "PAI Practice 12 — Hangman",
+  "readme": "readme.md",
+  "includeVersion": true,
+  "excludePrivate": false,
+  "excludeExternals": true,
+  "plugin": [],
+  "exclude": [
+    "**/uml/**"
+  ]
+}

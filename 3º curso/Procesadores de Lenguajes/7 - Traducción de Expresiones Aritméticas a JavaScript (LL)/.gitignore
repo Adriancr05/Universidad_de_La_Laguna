@@ -1,0 +1,7 @@
+.env
+node_modules
+salida.m*js
+ast.json
+.nyc_out*
+scope-intro-solution
+dist/parser.js

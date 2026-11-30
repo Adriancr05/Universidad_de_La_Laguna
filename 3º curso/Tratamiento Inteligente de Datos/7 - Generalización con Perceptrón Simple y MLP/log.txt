@@ -1,0 +1,896 @@
+El profesor explica brevemente en qué consistirá la práctica y empezamos ejecutando python3 e importando las librerías necesarias sin incidentes:
+
+alu0101649931@cc1235:~/Descargas$ python3
+>>> import numpy as np
+>>> import matplotlib.pyplot as plt
+>>> from sklearn import datasets
+>>> from sklearn.model_selection import train_test_split
+>>> from sklearn.linear_model import Perceptron
+>>> from sklearn.neural_network import MLPClassifier
+>>> from sklearn.metrics import log_loss, accuracy_score, classification_report, confusion_matrix
+>>> from sklearn.metrics import roc_curve
+>>> from sklearn.metrics import roc_auc_score
+>>> from datetime import datetime
+
+Cargamos los conjuntos de datos a dibujar y visualizamos una pequeña muestra de ellos:
+
+>>> digits = np.loadtxt("optdigits.tra", dtype=int, delimiter=',')
+>>> 
+>>> 
+>>> (n_samples, n_features) = digits.shape
+>>> 
+>>> n_samples
+3823
+>>> n_features
+65
+>>> 
+>>> # The digits dataset, test set
+>>> digits_test = datasets.load_digits()
+>>> 
+>>> n_samples_test = len(digits_test.images)
+>>> 
+>>> print(digits_test.DESCR)
+.. _digits_dataset:
+
+Optical recognition of handwritten digits dataset
+--------------------------------------------------
+
+**Data Set Characteristics:**
+
+    :Number of Instances: 1797
+    :Number of Attributes: 64
+    :Attribute Information: 8x8 image of integer pixels in the range 0..16.
+    :Missing Attribute Values: None
+    :Creator: E. Alpaydin (alpaydin '@' boun.edu.tr)
+    :Date: July; 1998
+
+This is a copy of the test set of the UCI ML hand-written digits datasets
+https://archive.ics.uci.edu/ml/datasets/Optical+Recognition+of+Handwritten+Digits
+
+The data set contains images of hand-written digits: 10 classes where
+each class refers to a digit.
+
+Preprocessing programs made available by NIST were used to extract
+normalized bitmaps of handwritten digits from a preprinted form. From a
+total of 43 people, 30 contributed to the training set and different 13
+to the test set. 32x32 bitmaps are divided into nonoverlapping blocks of
+4x4 and the number of on pixels are counted in each block. This generates
+an input matrix of 8x8 where each element is an integer in the range
+0..16. This reduces dimensionality and gives invariance to small
+distortions.
+
+For info on NIST preprocessing routines, see M. D. Garris, J. L. Blue, G.
+T. Candela, D. L. Dimmick, J. Geist, P. J. Grother, S. A. Janet, and C.
+L. Wilson, NIST Form-Based Handprint Recognition System, NISTIR 5469,
+1994.
+
+.. topic:: References
+
+  - C. Kaynak (1995) Methods of Combining Multiple Classifiers and Their
+    Applications to Handwritten Digit Recognition, MSc Thesis, Institute of
+    Graduate Studies in Science and Engineering, Bogazici University.
+  - E. Alpaydin, C. Kaynak (1998) Cascading Classifiers, Kybernetika.
+  - Ken Tang and Ponnuthurai N. Suganthan and Xi Yao and A. Kai Qin.
+    Linear dimensionalityreduction using relevance weighted LDA. School of
+    Electrical and Electronic Engineering Nanyang Technological University.
+    2005.
+  - Claudio Gentile. A New Approximate Maximal Margin Classification
+    Algorithm. NIPS. 2000.
+
+>>> digit test
+  File "<stdin>", line 1
+    digit test
+          ^^^^
+SyntaxError: invalid syntax
+>>> digits_test
+{'data': array([[ 0.,  0.,  5., ...,  0.,  0.,  0.],
+       [ 0.,  0.,  0., ..., 10.,  0.,  0.],
+       [ 0.,  0.,  0., ..., 16.,  9.,  0.],
+       ...,
+       [ 0.,  0.,  1., ...,  6.,  0.,  0.],
+       [ 0.,  0.,  2., ..., 12.,  0.,  0.],
+       [ 0.,  0., 10., ..., 12.,  1.,  0.]]), 'target': array([0, 1, 2, ..., 8, 9, 8]), 'frame': None, 'feature_names': ['pixel_0_0', 'pixel_0_1', 'pixel_0_2', 'pixel_0_3', 'pixel_0_4', 'pixel_0_5', 'pixel_0_6', 'pixel_0_7', 'pixel_1_0', 'pixel_1_1', 'pixel_1_2', 'pixel_1_3', 'pixel_1_4', 'pixel_1_5', 'pixel_1_6', 'pixel_1_7', 'pixel_2_0', 'pixel_2_1', 'pixel_2_2', 'pixel_2_3', 'pixel_2_4', 'pixel_2_5', 'pixel_2_6', 'pixel_2_7', 'pixel_3_0', 'pixel_3_1', 'pixel_3_2', 'pixel_3_3', 'pixel_3_4', 'pixel_3_5', 'pixel_3_6', 'pixel_3_7', 'pixel_4_0', 'pixel_4_1', 'pixel_4_2', 'pixel_4_3', 'pixel_4_4', 'pixel_4_5', 'pixel_4_6', 'pixel_4_7', 'pixel_5_0', 'pixel_5_1', 'pixel_5_2', 'pixel_5_3', 'pixel_5_4', 'pixel_5_5', 'pixel_5_6', 'pixel_5_7', 'pixel_6_0', 'pixel_6_1', 'pixel_6_2', 'pixel_6_3', 'pixel_6_4', 'pixel_6_5', 'pixel_6_6', 'pixel_6_7', 'pixel_7_0', 'pixel_7_1', 'pixel_7_2', 'pixel_7_3', 'pixel_7_4', 'pixel_7_5', 'pixel_7_6', 'pixel_7_7'], 'target_names': array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), 'images': array([[[ 0.,  0.,  5., ...,  1.,  0.,  0.],
+        [ 0.,  0., 13., ..., 15.,  5.,  0.],
+        [ 0.,  3., 15., ..., 11.,  8.,  0.],
+        ...,
+        [ 0.,  4., 11., ..., 12.,  7.,  0.],
+        [ 0.,  2., 14., ..., 12.,  0.,  0.],
+        [ 0.,  0.,  6., ...,  0.,  0.,  0.]],
+
+       [[ 0.,  0.,  0., ...,  5.,  0.,  0.],
+        [ 0.,  0.,  0., ...,  9.,  0.,  0.],
+        [ 0.,  0.,  3., ...,  6.,  0.,  0.],
+        ...,
+        [ 0.,  0.,  1., ...,  6.,  0.,  0.],
+        [ 0.,  0.,  1., ...,  6.,  0.,  0.],
+        [ 0.,  0.,  0., ..., 10.,  0.,  0.]],
+
+       [[ 0.,  0.,  0., ..., 12.,  0.,  0.],
+        [ 0.,  0.,  3., ..., 14.,  0.,  0.],
+        [ 0.,  0.,  8., ..., 16.,  0.,  0.],
+        ...,
+        [ 0.,  9., 16., ...,  0.,  0.,  0.],
+        [ 0.,  3., 13., ..., 11.,  5.,  0.],
+        [ 0.,  0.,  0., ..., 16.,  9.,  0.]],
+
+       ...,
+
+       [[ 0.,  0.,  1., ...,  1.,  0.,  0.],
+        [ 0.,  0., 13., ...,  2.,  1.,  0.],
+        [ 0.,  0., 16., ..., 16.,  5.,  0.],
+        ...,
+        [ 0.,  0., 16., ..., 15.,  0.,  0.],
+        [ 0.,  0., 15., ..., 16.,  0.,  0.],
+        [ 0.,  0.,  2., ...,  6.,  0.,  0.]],
+
+       [[ 0.,  0.,  2., ...,  0.,  0.,  0.],
+        [ 0.,  0., 14., ..., 15.,  1.,  0.],
+        [ 0.,  4., 16., ..., 16.,  7.,  0.],
+        ...,
+        [ 0.,  0.,  0., ..., 16.,  2.,  0.],
+        [ 0.,  0.,  4., ..., 16.,  2.,  0.],
+        [ 0.,  0.,  5., ..., 12.,  0.,  0.]],
+
+       [[ 0.,  0., 10., ...,  1.,  0.,  0.],
+        [ 0.,  2., 16., ...,  1.,  0.,  0.],
+        [ 0.,  0., 15., ..., 15.,  0.,  0.],
+        ...,
+        [ 0.,  4., 16., ..., 16.,  6.,  0.],
+        [ 0.,  8., 16., ..., 16.,  8.,  0.],
+        [ 0.,  1.,  8., ..., 12.,  1.,  0.]]]), 'DESCR': ".. _digits_dataset:\n\nOptical recognition of handwritten digits dataset\n--------------------------------------------------\n\n**Data Set Characteristics:**\n\n    :Number of Instances: 1797\n    :Number of Attributes: 64\n    :Attribute Information: 8x8 image of integer pixels in the range 0..16.\n    :Missing Attribute Values: None\n    :Creator: E. Alpaydin (alpaydin '@' boun.edu.tr)\n    :Date: July; 1998\n\nThis is a copy of the test set of the UCI ML hand-written digits datasets\nhttps://archive.ics.uci.edu/ml/datasets/Optical+Recognition+of+Handwritten+Digits\n\nThe data set contains images of hand-written digits: 10 classes where\neach class refers to a digit.\n\nPreprocessing programs made available by NIST were used to extract\nnormalized bitmaps of handwritten digits from a preprinted form. From a\ntotal of 43 people, 30 contributed to the training set and different 13\nto the test set. 32x32 bitmaps are divided into nonoverlapping blocks of\n4x4 and the number of on pixels are counted in each block. This generates\nan input matrix of 8x8 where each element is an integer in the range\n0..16. This reduces dimensionality and gives invariance to small\ndistortions.\n\nFor info on NIST preprocessing routines, see M. D. Garris, J. L. Blue, G.\nT. Candela, D. L. Dimmick, J. Geist, P. J. Grother, S. A. Janet, and C.\nL. Wilson, NIST Form-Based Handprint Recognition System, NISTIR 5469,\n1994.\n\n.. topic:: References\n\n  - C. Kaynak (1995) Methods of Combining Multiple Classifiers and Their\n    Applications to Handwritten Digit Recognition, MSc Thesis, Institute of\n    Graduate Studies in Science and Engineering, Bogazici University.\n  - E. Alpaydin, C. Kaynak (1998) Cascading Classifiers, Kybernetika.\n  - Ken Tang and Ponnuthurai N. Suganthan and Xi Yao and A. Kai Qin.\n    Linear dimensionalityreduction using relevance weighted LDA. School of\n    Electrical and Electronic Engineering Nanyang Technological University.\n    2005.\n  - Claudio Gentile. A New Approximate Maximal Margin Classification\n    Algorithm. NIPS. 2000.\n"}
+>>> # Data visualization
+>>> # ------------
+>>> # have a look at the first test images
+>>> n_img_plt = 10
+>>> 
+>>> print("Showing first %d digit images" % n_img_plt)
+Showing first 10 digit images
+>>> 
+>>> _, axes = plt.subplots(2, n_img_plt//2)
+>>> images_and_labels = list(zip(digits_test.images[:n_img_plt], digits_test.target[:n_img_plt]))
+>>> for ax, (image, label) in zip(np.concatenate(axes), images_and_labels):
+...     ax.set_axis_off()
+...     ax.imshow(image, cmap=plt.cm.gray_r, interpolation='nearest')
+...     ax.set_title('real: %i' % label)
+... 
+<matplotlib.image.AxesImage object at 0x7052609f97e0>
+Text(0.5, 1.0, 'real: 0')
+<matplotlib.image.AxesImage object at 0x705260a2ae30>
+Text(0.5, 1.0, 'real: 1')
+<matplotlib.image.AxesImage object at 0x705260a2ab30>
+Text(0.5, 1.0, 'real: 2')
+<matplotlib.image.AxesImage object at 0x705260a2a7a0>
+Text(0.5, 1.0, 'real: 3')
+<matplotlib.image.AxesImage object at 0x705260a2b430>
+Text(0.5, 1.0, 'real: 4')
+<matplotlib.image.AxesImage object at 0x705260a2b730>
+Text(0.5, 1.0, 'real: 5')
+<matplotlib.image.AxesImage object at 0x705260a2ba30>
+Text(0.5, 1.0, 'real: 6')
+<matplotlib.image.AxesImage object at 0x705260a2bd30>
+Text(0.5, 1.0, 'real: 7')
+<matplotlib.image.AxesImage object at 0x705260864070>
+Text(0.5, 1.0, 'real: 8')
+<matplotlib.image.AxesImage object at 0x705260864370>
+Text(0.5, 1.0, 'real: 9')
+>>> plt.show()
+
+Realizamos preprocesado y particionado de datos entre conjunto de entrenamiento y validación, así como el preprocesado, escalando los datos entre 0 y 1, números reales:
+
+>>> # Data preprocessing
+>>> # ------------
+>>> train_size = 0.75
+>>> test_size = 1 - train_size
+>>> 
+>>> print("Preprocessing data, %d%% for training and %d%% for validation" % (train_size * 100, test_size * 100))
+Preprocessing data, 75% for training and 25% for validation
+>>> ^M# Data preprocessing
+>>> # ------------
+>>> train_size = 0.75
+>>> test_size = 1 - train_size
+>>> 
+>>> print("Preprocessing data, %d%% for training and %d%% for validation" % (train_size * 100, test_size * 100))
+Preprocessing data, 75% for training and 25% for validation
+>>> 
+>>> # scale inputs and flatten images
+>>> patterns_input = digits[:, :n_features-1] / 16.
+>>> input_test = digits_test.images.reshape((n_samples_test, -1)) / 16.
+>>> patterns_input
+array([[0.    , 0.0625, 0.375 , ..., 0.0625, 0.    , 0.    ],
+       [0.    , 0.    , 0.625 , ..., 0.1875, 0.    , 0.    ],
+       [0.    , 0.    , 0.5   , ..., 0.    , 0.    , 0.    ],
+       ...,
+       [0.    , 0.    , 0.1875, ..., 0.5625, 0.    , 0.    ],
+       [0.    , 0.    , 0.375 , ..., 1.    , 0.3125, 0.    ],
+       [0.    , 0.    , 0.125 , ..., 0.    , 0.    , 0.    ]])
+>>> # targets
+>>> patterns_target = digits[:, -1]
+>>> target_test = digits_test.target
+>>> patterns_target
+array([0, 0, 7, ..., 6, 6, 7])
+>>> 
+>>> # Split and shuffle patterns
+>>> input_train, input_valid, target_train, target_valid = train_test_split(
+...     patterns_input, patterns_target, train_size=train_size, test_size=test_size,
+...     random_state=0, shuffle=True)
+>>> 
+>>> # Print data sets cardinality
+>>> print("Number of patterns in train set: %d" % len(target_train))
+Number of patterns in train set: 2867
+>>> print("Number of patterns in valid set: %d" % len(target_valid))
+Number of patterns in valid set: 956
+>>> print("Number of patterns in test set: %d" % len(target_test))
+Number of patterns in test set: 1797
+
+Instanciamos un Perceptrón Simple con un número máximo de 30 iteraciones y lo entrenamos con el conjunto de test, luego obtenemos los resultados de precisión para el conjunto de test y de validación:
+
+>>> # Modeling Perceptron
+>>> # ------------
+>>> max_iter = 30
+>>> 
+>>> print("Learning a Perceptron with %d maximum number of iterations and ..." % max_iter)
+Learning a Perceptron with 30 maximum number of iterations and ...
+>>> 
+>>> per = Perceptron(max_iter=max_iter, shuffle=False, verbose=True)
+
+>>> per
+Perceptron(max_iter=30, shuffle=False, verbose=True)
+
+>>> per.fit(input_train, target_train)
+[Parallel(n_jobs=1)]: Using backend SequentialBackend with 1 concurrent workers.
+-- Epoch 1
+Norm: 21.39, NNZs: 53, Bias: -5.000000, T: 2867, Avg. loss: 0.056825
+Total training time: 0.00 seconds.
+-- Epoch 2
+Norm: 26.22, NNZs: 55, Bias: -6.000000, T: 5734, Avg. loss: 0.024072
+Total training time: 0.00 seconds.
+-- Epoch 3
+Norm: 30.38, NNZs: 56, Bias: -7.000000, T: 8601, Avg. loss: 0.011430
+Total training time: 0.00 seconds.
+-- Epoch 4
+Norm: 32.33, NNZs: 57, Bias: -8.000000, T: 11468, Avg. loss: 0.013570
+Total training time: 0.00 seconds.
+-- Epoch 5
+Norm: 33.06, NNZs: 55, Bias: -9.000000, T: 14335, Avg. loss: 0.019978
+Total training time: 0.00 seconds.
+-- Epoch 6
+Norm: 33.58, NNZs: 57, Bias: -9.000000, T: 17202, Avg. loss: 0.010176
+Total training time: 0.01 seconds.
+-- Epoch 7
+Norm: 35.11, NNZs: 57, Bias: -9.000000, T: 20069, Avg. loss: 0.006111
+Total training time: 0.01 seconds.
+-- Epoch 8
+Norm: 36.07, NNZs: 57, Bias: -10.000000, T: 22936, Avg. loss: 0.011017
+Total training time: 0.01 seconds.
+-- Epoch 9
+Norm: 36.44, NNZs: 57, Bias: -10.000000, T: 25803, Avg. loss: 0.005415
+Total training time: 0.01 seconds.
+-- Epoch 10
+Norm: 36.44, NNZs: 57, Bias: -10.000000, T: 28670, Avg. loss: 0.000000
+Total training time: 0.01 seconds.
+-- Epoch 11
+Norm: 36.44, NNZs: 57, Bias: -10.000000, T: 31537, Avg. loss: 0.000000
+Total training time: 0.01 seconds.
+-- Epoch 12
+Norm: 36.44, NNZs: 57, Bias: -10.000000, T: 34404, Avg. loss: 0.000000
+Total training time: 0.01 seconds.
+-- Epoch 13
+Norm: 36.44, NNZs: 57, Bias: -10.000000, T: 37271, Avg. loss: 0.000000
+Total training time: 0.01 seconds.
+-- Epoch 14
+Norm: 36.44, NNZs: 57, Bias: -10.000000, T: 40138, Avg. loss: 0.000000
+Total training time: 0.01 seconds.
+-- Epoch 15
+Norm: 36.44, NNZs: 57, Bias: -10.000000, T: 43005, Avg. loss: 0.000000
+Total training time: 0.01 seconds.
+Convergence after 15 epochs took 0.01 seconds
+
+Total training time: 0.01 seconds.
+Convergence after 16 epochs took 0.01 seconds
+[Parallel(n_jobs=1)]: Done  10 out of  10 | elapsed:    0.1s finished
+Perceptron(max_iter=30, shuffle=False, verbose=True)
+>>> 
+
+>>> # Results
+>>> print("Printing Perceptron results")
+Printing Perceptron results
+>>> 
+>>> predict_train = per.predict(input_train)
+>>> predict_valid = per.predict(input_valid)
+>>> 
+>>> print("Train accuracy: %.3f%%" % (accuracy_score(target_train, predict_train) * 100))
+Train accuracy: 96.512%
+>>> print("Valid accuracy: %.3f%%" % (accuracy_score(target_valid, predict_valid) * 100))
+Valid accuracy: 95.293%
+
+Ahora inicializamos un MLP con 60 neuronas ocultas, lo entrenamos con un máximo de 300 ciclos y obtenemos sus resultados:
+
+>>> # Modeling MLP
+>>> # ------------
+>>> # Function to training and validate MLP
+>>> def MLP_train_valid(mlp, input_train, target_train, input_valid, target_valid, max_iter, valid_cycles, verbose):
+...     """
+...     Train and valid MLP every valid_cycles iterations
+...     """
+...     classes  = np.unique(target_train)
+...     loss_valid = []
+...     for i in range(max_iter//valid_cycles):
+...         for j in range(valid_cycles):
+...             out = mlp.partial_fit(input_train, target_train, classes=classes)
+...             # Calculate loss function of valid set
+...         last_lost_valid = log_loss(target_valid, mlp.predict_proba(input_valid))
+...         loss_valid.append(last_lost_valid)
+...         if verbose:
+...             print("Iteration %d, train loss = %.8f, valid loss = %.8f" %
+...                   (mlp.n_iter_, mlp.loss_, last_lost_valid))
+...         if early_stopping and (i > 0) and (last_lost_valid > loss_valid[-2]): # Early stopping
+...             if verbose:
+...                 print("Early stopping: Validation score did not improve")
+...             break
+...     if verbose: print(out)
+...     
+...     if verbose:
+...         # Visualizing the Cost Function Trajectory
+...         # (https://sdsawtelle.github.io/blog/output/week4-andrew-ng-machine-learning-with-python.html#Visualizing-the-Cost-Function-Trajectory)
+...         print("Visualizing the Cost Function Trajectory")
+...         plt.plot(range(1, len(mlp.loss_curve_)+1), mlp.loss_curve_, label='Train loss')
+...         plt.plot(range(valid_cycles,len(loss_valid)*valid_cycles+valid_cycles,valid_cycles), loss_valid, '-o', label='Valid loss')
+...         plt.xlabel('number of iterations')
+...         plt.ylabel('loss function')
+...         plt.legend(loc='upper right')
+...         plt.show()
+... 
+>>> # Multilayer Percetron wiht n_hidden hidden neurons
+>>> n_hidden = 60
+>>> max_iter = 300
+>>> learning_rate_init = 0.001
+>>> valid_cycles = 5
+>>> early_stopping = True
+>>> 
+>>> print("Learning a MLP with %d hidden neurons, %d maximum number of iterations and %.8f learning rate ..." % (n_hidden, max_iter, learning_rate_init))
+Learning a MLP with 60 hidden neurons, 300 maximum number of iterations and 0.00100000 learning rate ...
+>>> 
+>>> mlp = MLPClassifier(hidden_layer_sizes=(n_hidden,), learning_rate_init=learning_rate_init, shuffle=False, random_state=0, verbose=False)
+>>> 
+>>> MLP_train_valid(mlp, input_train, target_train, input_valid, target_valid, max_iter, valid_cycles, True)
+Iteration 5, train loss = 1.45721410, valid loss = 1.34168537
+Iteration 10, train loss = 0.68608528, valid loss = 0.64179998
+Iteration 15, train loss = 0.37861924, valid loss = 0.37121381
+Iteration 20, train loss = 0.26170688, valid loss = 0.26460368
+Iteration 25, train loss = 0.20134851, valid loss = 0.20812804
+Iteration 30, train loss = 0.16532717, valid loss = 0.17446236
+Iteration 35, train loss = 0.14047095, valid loss = 0.15175895
+Iteration 40, train loss = 0.12216185, valid loss = 0.13546013
+Iteration 45, train loss = 0.10821937, valid loss = 0.12397071
+Iteration 50, train loss = 0.09715307, valid loss = 0.11520259
+Iteration 55, train loss = 0.08811606, valid loss = 0.10842173
+Iteration 60, train loss = 0.08048975, valid loss = 0.10295672
+Iteration 65, train loss = 0.07400960, valid loss = 0.09866531
+Iteration 70, train loss = 0.06837748, valid loss = 0.09521559
+Iteration 75, train loss = 0.06343167, valid loss = 0.09229984
+Iteration 80, train loss = 0.05901775, valid loss = 0.08987552
+Iteration 85, train loss = 0.05506407, valid loss = 0.08769960
+Iteration 90, train loss = 0.05144685, valid loss = 0.08588696
+Iteration 95, train loss = 0.04813044, valid loss = 0.08429976
+Iteration 100, train loss = 0.04507154, valid loss = 0.08294131
+Iteration 105, train loss = 0.04230578, valid loss = 0.08179305
+Iteration 110, train loss = 0.03974013, valid loss = 0.08078688
+Iteration 115, train loss = 0.03739050, valid loss = 0.07989628
+Iteration 120, train loss = 0.03518992, valid loss = 0.07907544
+Iteration 125, train loss = 0.03317787, valid loss = 0.07835366
+Iteration 130, train loss = 0.03131020, valid loss = 0.07783089
+Iteration 135, train loss = 0.02956370, valid loss = 0.07729691
+Iteration 140, train loss = 0.02792969, valid loss = 0.07685703
+Iteration 145, train loss = 0.02638623, valid loss = 0.07655262
+Iteration 150, train loss = 0.02494330, valid loss = 0.07608464
+Iteration 155, train loss = 0.02360342, valid loss = 0.07583464
+Iteration 160, train loss = 0.02232061, valid loss = 0.07554311
+Iteration 165, train loss = 0.02113649, valid loss = 0.07521724
+Iteration 170, train loss = 0.02003384, valid loss = 0.07495752
+Iteration 175, train loss = 0.01896582, valid loss = 0.07465360
+Iteration 180, train loss = 0.01794910, valid loss = 0.07455453
+Iteration 185, train loss = 0.01702702, valid loss = 0.07440154
+Iteration 190, train loss = 0.01614250, valid loss = 0.07423514
+Iteration 195, train loss = 0.01530282, valid loss = 0.07414113
+Iteration 200, train loss = 0.01451940, valid loss = 0.07406702
+Iteration 205, train loss = 0.01377877, valid loss = 0.07401471
+Iteration 210, train loss = 0.01307868, valid loss = 0.07396372
+Iteration 215, train loss = 0.01241741, valid loss = 0.07392967
+Iteration 220, train loss = 0.01179220, valid loss = 0.07393232
+Early stopping: Validation score did not improve
+MLPClassifier(hidden_layer_sizes=(60,), random_state=0, shuffle=False)
+Visualizing the Cost Function Trajectory
+>>> 
+>>> # Intitial results
+>>> # ------------
+>>> print("Printing initial results")
+Printing initial results
+>>> 
+>>> predict_train = mlp.predict(input_train)
+>>> predict_valid = mlp.predict(input_valid)
+>>> 
+>>> print("Train accuracy: %.3f%%" % (accuracy_score(target_train, predict_train) * 100))
+Train accuracy: 99.965%
+>>> print("Valid accuracy: %.3f%%" % (accuracy_score(target_valid, predict_valid) * 100))
+Valid accuracy: 97.699%
+>>> 
+>>> print("Train confusion matrix:")
+Train confusion matrix:
+>>> print(confusion_matrix(target_train, predict_train))
+[[275   0   0   0   0   0   0   0   0   0]
+ [  0 289   0   0   0   0   0   0   0   0]
+ [  0   0 284   0   0   0   0   0   0   0]
+ [  0   0   0 294   0   1   0   0   0   0]
+ [  0   0   0   0 299   0   0   0   0   0]
+ [  0   0   0   0   0 290   0   0   0   0]
+ [  0   0   0   0   0   0 281   0   0   0]
+ [  0   0   0   0   0   0   0 292   0   0]
+ [  0   0   0   0   0   0   0   0 281   0]
+ [  0   0   0   0   0   0   0   0   0 281]]
+>>> print("Valid confusion matrix:")
+Valid confusion matrix:
+>>> print(confusion_matrix(target_valid, predict_valid))
+[[98  0  1  0  0  0  1  0  1  0]
+ [ 0 97  0  0  0  0  0  2  1  0]
+ [ 0  0 95  0  0  0  1  0  0  0]
+ [ 0  0  0 94  0  0  0  0  0  0]
+ [ 0  0  0  0 85  0  1  0  0  2]
+ [ 0  0  0  1  0 82  0  0  0  3]
+ [ 0  1  0  0  0  0 95  0  0  0]
+ [ 0  0  0  0  0  0  0 95  0  0]
+ [ 0  1  0  1  0  0  2  0 95  0]
+ [ 0  0  0  1  1  0  0  0  1 98]]
+>>> 
+>>> print("Train classification report:")
+Train classification report:
+>>> print(classification_report(target_train, predict_train))
+              precision    recall  f1-score   support
+
+           0       1.00      1.00      1.00       275
+           1       1.00      1.00      1.00       289
+           2       1.00      1.00      1.00       284
+           3       1.00      1.00      1.00       295
+           4       1.00      1.00      1.00       299
+           5       1.00      1.00      1.00       290
+           6       1.00      1.00      1.00       281
+           7       1.00      1.00      1.00       292
+           8       1.00      1.00      1.00       281
+           9       1.00      1.00      1.00       281
+
+    accuracy                           1.00      2867
+   macro avg       1.00      1.00      1.00      2867
+weighted avg       1.00      1.00      1.00      2867
+
+>>> print("Valid classification report:")
+Valid classification report:
+>>> print(classification_report(target_valid, predict_valid))
+              precision    recall  f1-score   support
+
+           0       1.00      0.97      0.98       101
+           1       0.98      0.97      0.97       100
+           2       0.99      0.99      0.99        96
+           3       0.97      1.00      0.98        94
+           4       0.99      0.97      0.98        88
+           5       1.00      0.95      0.98        86
+           6       0.95      0.99      0.97        96
+           7       0.98      1.00      0.99        95
+           8       0.97      0.96      0.96        99
+           9       0.95      0.97      0.96       101
+
+    accuracy                           0.98       956
+   macro avg       0.98      0.98      0.98       956
+weighted avg       0.98      0.98      0.98       956
+
+Optimizamos el ratio de aprendizaje probando el entrenamiento con 5 diferentes ratior y viendo el número de ciclos de convergencia de dichos ratios. El adecuado parece ser 0.005:
+
+>>> # Learning rate optimization
+>>> # ------------
+>>> # Test with different learning_rate_init
+>>> print("Learning rate optimization")
+Learning rate optimization
+>>> 
+>>> tests_learning_rate_init = [0.001, 0.005, 0.01, 0.05, 0.1]
+>>> activation = 'relu'
+>>> random_state = 0
+>>> 
+>>> now = datetime.now()
+>>> loss_curves =  []
+>>> for lr in tests_learning_rate_init:
+...     mlp = MLPClassifier(hidden_layer_sizes=(n_hidden,), learning_rate_init=lr, shuffle=False, random_state=random_state, verbose=False, activation=activation)
+...     MLP_train_valid(mlp, input_train, target_train, input_valid, target_valid, max_iter, valid_cycles, False)
+...     
+...     loss_curves.append(mlp.loss_curve_)
+... 
+>>> print("Number of seconds for training: %d" % (datetime.now() - now).total_seconds())
+Number of seconds for training: 5
+>>> 
+>>> # Show results
+>>> print("Visualizing the Cost Function Trajectory with different learning rates")
+Visualizing the Cost Function Trajectory with different learning rates
+>>> for (lr, loss_curve) in zip(tests_learning_rate_init, loss_curves):
+...     plt.plot(range(1, len(loss_curve)+1), loss_curve, label='larning rate = ' + str(lr))
+... 
+[<matplotlib.lines.Line2D object at 0x7bf1d49bf190>]
+[<matplotlib.lines.Line2D object at 0x7bf1d49bf460>]
+[<matplotlib.lines.Line2D object at 0x7bf1d49bf700>]
+[<matplotlib.lines.Line2D object at 0x7bf1d49bf9a0>]
+[<matplotlib.lines.Line2D object at 0x7bf1d49bfc40>]
+>>> plt.xlabel('number of iterations')
+Text(0.5, 0, 'number of iterations')
+>>> plt.ylabel('loss function')
+Text(0, 0.5, 'loss function')
+>>> plt.legend(loc='upper right')
+<matplotlib.legend.Legend object at 0x7bf1d5d624d0>
+>>> plt.show()
+
+Optimizamos la arquitectura de MLP.
+
+>>> # Architecture optimization
+>>> # ------------
+>>> print("Architecture optimization")
+Architecture optimization
+>>> 
+>>> # Test MLP with differents number of hidden units and several repetitions
+>>> tests_n_hidden = [10, 30, 50, 70, 90, 110, 130, 150, 170, 190]
+>>> n_reps = 10
+>>> # n_reps = 20
+>>> activation = 'relu'
+>>> # activation = 'logistic'
+>>> # learning_rate_init = 0.001
+>>> # learning_rate_init = 0.01
+>>> learning_rate_init = 0.005
+>>> 
+>>> now = datetime.now()
+>>> best_mlp = []
+>>> best_acc = 0.0
+>>> accs_train = []
+>>> accs_valid = []
+>>> for n_hidden in tests_n_hidden:
+...     max_acc_train = max_acc_valid = 0.0
+...     for random_state in range(n_reps):
+...         mlp = MLPClassifier(hidden_layer_sizes=(n_hidden,), learning_rate_init=learning_rate_init, shuffle=False, random_state=random_state, verbose=False, activation=activation)
+...         MLP_train_valid(mlp, input_train, target_train, input_valid, target_valid, max_iter, valid_cycles, False)
+...         
+...         acc_train = accuracy_score(target_train, mlp.predict(input_train))
+...         acc_valid = accuracy_score(target_valid,mlp.predict(input_valid))
+...         print("Seed = %d, train acc = %.8f, valid acc = %.8f, iterations = %d" % (random_state, acc_train, acc_valid, len(mlp.loss_curve_)))
+...         if (max_acc_valid < acc_valid):
+...             max_acc_valid = acc_valid
+...             max_acc_train = acc_train
+...             if (acc_valid > best_acc):
+...                 best_acc = acc_valid
+...                 best_mlp = mlp
+...     accs_train.append(max_acc_train)
+...     accs_valid.append(max_acc_valid)
+...     print("Number hidden units = %i, train acc = %.8f, max valid acc = %.8f" % (n_hidden, max_acc_train, max_acc_valid))
+... 
+Seed = 0, train acc = 0.98709452, valid acc = 0.96652720, iterations = 105
+Seed = 1, train acc = 0.98116498, valid acc = 0.96129707, iterations = 85
+Seed = 2, train acc = 0.98848971, valid acc = 0.97907950, iterations = 85
+Seed = 3, train acc = 0.98988490, valid acc = 0.97175732, iterations = 90
+Seed = 4, train acc = 0.99093129, valid acc = 0.96966527, iterations = 90
+Seed = 5, train acc = 0.98430415, valid acc = 0.96234310, iterations = 90
+Seed = 6, train acc = 0.99302407, valid acc = 0.97071130, iterations = 105
+Seed = 7, train acc = 0.99162888, valid acc = 0.97280335, iterations = 95
+Seed = 8, train acc = 0.98116498, valid acc = 0.96443515, iterations = 80
+Seed = 9, train acc = 0.98500174, valid acc = 0.96757322, iterations = 90
+Number hidden units = 10, train acc = 0.98848971, max valid acc = 0.97907950
+Seed = 0, train acc = 0.99441925, valid acc = 0.98012552, iterations = 60
+Seed = 1, train acc = 0.99720963, valid acc = 0.97803347, iterations = 70
+Seed = 2, train acc = 0.99511685, valid acc = 0.97175732, iterations = 50
+Seed = 3, train acc = 0.99860481, valid acc = 0.97594142, iterations = 85
+Seed = 4, train acc = 0.99686083, valid acc = 0.97803347, iterations = 60
+Seed = 5, train acc = 0.99755842, valid acc = 0.97803347, iterations = 70
+Seed = 6, train acc = 0.99616324, valid acc = 0.97698745, iterations = 55
+Seed = 7, train acc = 0.99616324, valid acc = 0.97907950, iterations = 60
+Seed = 8, train acc = 0.99720963, valid acc = 0.97698745, iterations = 60
+Seed = 9, train acc = 0.99651203, valid acc = 0.97907950, iterations = 65
+Number hidden units = 30, train acc = 0.99441925, max valid acc = 0.98012552
+Seed = 0, train acc = 0.99720963, valid acc = 0.97594142, iterations = 50
+Seed = 1, train acc = 0.99790722, valid acc = 0.97594142, iterations = 55
+Seed = 2, train acc = 0.99755842, valid acc = 0.97594142, iterations = 55
+Seed = 3, train acc = 0.99790722, valid acc = 0.98012552, iterations = 50
+Seed = 4, train acc = 0.99895361, valid acc = 0.97594142, iterations = 55
+Seed = 5, train acc = 0.99686083, valid acc = 0.97698745, iterations = 45
+Seed = 6, train acc = 0.99965120, valid acc = 0.98326360, iterations = 65
+Seed = 7, train acc = 0.99686083, valid acc = 0.97594142, iterations = 45
+Seed = 8, train acc = 0.99790722, valid acc = 0.97803347, iterations = 50
+Seed = 9, train acc = 0.99755842, valid acc = 0.97698745, iterations = 60
+Number hidden units = 50, train acc = 0.99965120, max valid acc = 0.98326360
+Seed = 0, train acc = 1.00000000, valid acc = 0.98221757, iterations = 70
+Seed = 1, train acc = 0.99860481, valid acc = 0.97907950, iterations = 50
+Seed = 2, train acc = 0.99686083, valid acc = 0.97594142, iterations = 45
+Seed = 3, train acc = 0.99895361, valid acc = 0.98012552, iterations = 60
+Seed = 4, train acc = 0.99965120, valid acc = 0.97907950, iterations = 55
+Seed = 5, train acc = 0.99720963, valid acc = 0.98012552, iterations = 45
+Seed = 6, train acc = 0.99965120, valid acc = 0.98326360, iterations = 60
+Seed = 7, train acc = 0.99930241, valid acc = 0.97907950, iterations = 60
+Seed = 8, train acc = 0.99790722, valid acc = 0.98117155, iterations = 45
+Seed = 9, train acc = 0.99895361, valid acc = 0.97907950, iterations = 50
+Number hidden units = 70, train acc = 0.99965120, max valid acc = 0.98326360
+Seed = 0, train acc = 0.99860481, valid acc = 0.98012552, iterations = 45
+Seed = 1, train acc = 0.99825602, valid acc = 0.98012552, iterations = 40
+Seed = 2, train acc = 1.00000000, valid acc = 0.98012552, iterations = 50
+Seed = 3, train acc = 0.99965120, valid acc = 0.97907950, iterations = 55
+Seed = 4, train acc = 1.00000000, valid acc = 0.98012552, iterations = 50
+Seed = 5, train acc = 0.99965120, valid acc = 0.98221757, iterations = 50
+Seed = 6, train acc = 0.99895361, valid acc = 0.98117155, iterations = 50
+Seed = 7, train acc = 0.99895361, valid acc = 0.98012552, iterations = 45
+Seed = 8, train acc = 1.00000000, valid acc = 0.98117155, iterations = 55
+Seed = 9, train acc = 0.99860481, valid acc = 0.98117155, iterations = 45
+Number hidden units = 90, train acc = 0.99965120, max valid acc = 0.98221757
+Seed = 0, train acc = 0.99860481, valid acc = 0.97803347, iterations = 40
+Seed = 1, train acc = 1.00000000, valid acc = 0.98326360, iterations = 55
+Seed = 2, train acc = 0.99755842, valid acc = 0.97907950, iterations = 40
+Seed = 3, train acc = 0.99930241, valid acc = 0.97907950, iterations = 50
+Seed = 4, train acc = 1.00000000, valid acc = 0.97907950, iterations = 55
+Seed = 5, train acc = 0.99965120, valid acc = 0.98117155, iterations = 50
+Seed = 6, train acc = 0.99965120, valid acc = 0.97907950, iterations = 45
+Seed = 7, train acc = 0.99965120, valid acc = 0.98012552, iterations = 45
+Seed = 8, train acc = 0.99720963, valid acc = 0.97698745, iterations = 40
+Seed = 9, train acc = 0.99895361, valid acc = 0.98012552, iterations = 40
+Number hidden units = 110, train acc = 1.00000000, max valid acc = 0.98326360
+Seed = 0, train acc = 0.99965120, valid acc = 0.97907950, iterations = 45
+Seed = 1, train acc = 0.99860481, valid acc = 0.98012552, iterations = 45
+Seed = 2, train acc = 0.99965120, valid acc = 0.98117155, iterations = 40
+Seed = 3, train acc = 0.99755842, valid acc = 0.97907950, iterations = 35
+Seed = 4, train acc = 0.99965120, valid acc = 0.97803347, iterations = 50
+Seed = 5, train acc = 0.99965120, valid acc = 0.98012552, iterations = 50
+Seed = 6, train acc = 1.00000000, valid acc = 0.98012552, iterations = 50
+Seed = 7, train acc = 0.99965120, valid acc = 0.98117155, iterations = 50
+Seed = 8, train acc = 0.99965120, valid acc = 0.97907950, iterations = 40
+Seed = 9, train acc = 0.99930241, valid acc = 0.98012552, iterations = 45
+Number hidden units = 130, train acc = 0.99965120, max valid acc = 0.98117155
+Seed = 0, train acc = 0.99965120, valid acc = 0.97803347, iterations = 45
+Seed = 1, train acc = 1.00000000, valid acc = 0.98012552, iterations = 45
+Seed = 2, train acc = 0.99686083, valid acc = 0.97803347, iterations = 35
+Seed = 3, train acc = 0.99790722, valid acc = 0.97803347, iterations = 35
+Seed = 4, train acc = 0.99965120, valid acc = 0.97698745, iterations = 45
+Seed = 5, train acc = 0.99965120, valid acc = 0.98117155, iterations = 45
+Seed = 6, train acc = 0.99825602, valid acc = 0.98012552, iterations = 40
+Seed = 7, train acc = 0.99965120, valid acc = 0.97907950, iterations = 45
+Seed = 8, train acc = 0.99930241, valid acc = 0.98012552, iterations = 40
+Seed = 9, train acc = 0.99930241, valid acc = 0.97907950, iterations = 40
+Number hidden units = 150, train acc = 0.99965120, max valid acc = 0.98117155
+Seed = 0, train acc = 0.99895361, valid acc = 0.97907950, iterations = 35
+Seed = 1, train acc = 0.99930241, valid acc = 0.97907950, iterations = 40
+Seed = 2, train acc = 0.99930241, valid acc = 0.97803347, iterations = 40
+Seed = 3, train acc = 0.99930241, valid acc = 0.97907950, iterations = 35
+Seed = 4, train acc = 0.99895361, valid acc = 0.97907950, iterations = 35
+Seed = 5, train acc = 0.99755842, valid acc = 0.97803347, iterations = 35
+Seed = 6, train acc = 1.00000000, valid acc = 0.98117155, iterations = 40
+Seed = 7, train acc = 1.00000000, valid acc = 0.97907950, iterations = 45
+Seed = 8, train acc = 0.99930241, valid acc = 0.98012552, iterations = 35
+Seed = 9, train acc = 1.00000000, valid acc = 0.98012552, iterations = 45
+Number hidden units = 170, train acc = 1.00000000, max valid acc = 0.98117155
+Seed = 0, train acc = 0.99930241, valid acc = 0.98117155, iterations = 35
+Seed = 1, train acc = 0.99895361, valid acc = 0.97803347, iterations = 35
+Seed = 2, train acc = 0.99825602, valid acc = 0.97907950, iterations = 35
+Seed = 3, train acc = 0.99755842, valid acc = 0.97907950, iterations = 35
+Seed = 4, train acc = 1.00000000, valid acc = 0.97907950, iterations = 40
+Seed = 5, train acc = 0.99825602, valid acc = 0.98012552, iterations = 40
+Seed = 6, train acc = 0.99825602, valid acc = 0.97907950, iterations = 35
+Seed = 7, train acc = 0.99965120, valid acc = 0.97803347, iterations = 35
+Seed = 8, train acc = 0.99895361, valid acc = 0.97594142, iterations = 35
+Seed = 9, train acc = 0.99860481, valid acc = 0.98012552, iterations = 35
+Number hidden units = 190, train acc = 0.99930241, max valid acc = 0.98117155
+>>> print("Number of seconds for training: %d" % (datetime.now() - now).total_seconds())
+Number of seconds for training: 61
+>>> print("Best MLP valid accuracy: %.8f%%" % (best_acc * 100))
+Best MLP valid accuracy: 98.32635983%
+>>> print("Best MLP: ", best_mlp)
+Best MLP:  MLPClassifier(hidden_layer_sizes=(50,), learning_rate_init=0.005,
+              random_state=6, shuffle=False)
+>>> # Show results
+>>> width = 4
+>>> plt.bar(np.array(tests_n_hidden) - width, 100 *(1- np.array(accs_train)), color='g', width=width, label='Train error')
+<BarContainer object of 10 artists>
+>>> plt.bar(np.array(tests_n_hidden), 100 *(1- np.array(accs_valid)), width=width, label='Min valid error')
+<BarContainer object of 10 artists>
+>>> plt.xlabel('number of hidden units')
+Text(0.5, 0, 'number of hidden units')
+>>> plt.ylabel('error (%)')
+Text(0, 0.5, 'error (%)')
+>>> plt.xticks(np.array(tests_n_hidden), tests_n_hidden)
+([<matplotlib.axis.XTick object at 0x7bf1d456e320>, <matplotlib.axis.XTick object at 0x7bf1d456e350>, <matplotlib.axis.XTick object at 0x7bf1d456e6e0>, <matplotlib.axis.XTick object at 0x7bf1d45e9270>, <matplotlib.axis.XTick object at 0x7bf1d45e9d20>, <matplotlib.axis.XTick object at 0x7bf1d45ea7d0>, <matplotlib.axis.XTick object at 0x7bf1d45e8d60>, <matplotlib.axis.XTick object at 0x7bf1d45eb4f0>, <matplotlib.axis.XTick object at 0x7bf1d45ebfa0>, <matplotlib.axis.XTick object at 0x7bf1d4614a90>], [Text(10, 0, '10'), Text(30, 0, '30'), Text(50, 0, '50'), Text(70, 0, '70'), Text(90, 0, '90'), Text(110, 0, '110'), Text(130, 0, '130'), Text(150, 0, '150'), Text(170, 0, '170'), Text(190, 0, '190')])
+>>> plt.legend(loc='upper right')
+<matplotlib.legend.Legend object at 0x7bf1d456e920>
+>>> plt.show()
+
+El más adecuado parece ser 50 neuronas ocultas.
+
+Generamos resultados del mejor MLP visualizando también curvas ROC y los errores producidos por el dígito 8:
+
+
+>>> # Final results of best MLP
+>>> # ------------
+>>> print("Printing final results")
+Printing final results
+>>> 
+>>> predict_train = best_mlp.predict(input_train)
+>>> predict_valid = best_mlp.predict(input_valid)
+>>> predict_test = best_mlp.predict(input_test)
+>>> 
+>>> print("Train accuracy: %.3f%%" % (accuracy_score(target_train, predict_train) * 100))
+Train accuracy: 99.965%
+>>> print("Valid accuracy: %.3f%%" % (accuracy_score(target_valid, predict_valid) * 100))
+Valid accuracy: 98.326%
+>>> print("Test accuracy: %.3f%%" % (accuracy_score(target_test, predict_test) * 100))
+Test accuracy: 95.938%
+>>> 
+>>> print("Train confusion matrix:")
+Train confusion matrix:
+>>> print(confusion_matrix(target_train, predict_train))
+[[275   0   0   0   0   0   0   0   0   0]
+ [  0 289   0   0   0   0   0   0   0   0]
+ [  0   0 284   0   0   0   0   0   0   0]
+ [  0   0   0 294   0   1   0   0   0   0]
+ [  0   0   0   0 299   0   0   0   0   0]
+ [  0   0   0   0   0 290   0   0   0   0]
+ [  0   0   0   0   0   0 281   0   0   0]
+ [  0   0   0   0   0   0   0 292   0   0]
+ [  0   0   0   0   0   0   0   0 281   0]
+ [  0   0   0   0   0   0   0   0   0 281]]
+>>> print("Valid confusion matrix:")
+Valid confusion matrix:
+>>> print(confusion_matrix(target_valid, predict_valid))
+[[99  0  1  0  0  0  1  0  0  0]
+ [ 0 98  0  0  0  0  0  2  0  0]
+ [ 0  0 95  0  0  0  0  0  1  0]
+ [ 0  0  0 94  0  0  0  0  0  0]
+ [ 0  0  0  0 87  0  1  0  0  0]
+ [ 0  0  0  1  0 83  0  0  0  2]
+ [ 0  1  0  0  0  0 95  0  0  0]
+ [ 0  0  0  0  0  0  0 95  0  0]
+ [ 0  1  0  0  1  0  0  0 97  0]
+ [ 0  0  0  2  1  0  0  0  1 97]]
+>>> print("Test confusion matrix:")
+Test confusion matrix:
+>>> print(confusion_matrix(target_test, predict_test))
+[[176   0   0   0   0   2   0   0   0   0]
+ [  0 178   0   0   0   0   2   0   2   0]
+ [  0   4 170   0   0   0   1   0   2   0]
+ [  0   0   2 176   0   2   0   0   1   2]
+ [  0   1   0   0 176   0   0   1   3   0]
+ [  0   0   1   0   0 177   0   0   0   4]
+ [  0   1   0   0   2   0 177   0   1   0]
+ [  0   0   0   0   1   5   0 164   1   8]
+ [  0   8   0   1   0   2   0   0 154   9]
+ [  0   0   0   0   0   2   0   0   2 176]]
+>>> 
+>>> print("Train classification report:")
+Train classification report:
+>>> print(classification_report(target_train, predict_train))
+              precision    recall  f1-score   support
+
+           0       1.00      1.00      1.00       275
+           1       1.00      1.00      1.00       289
+           2       1.00      1.00      1.00       284
+           3       1.00      1.00      1.00       295
+           4       1.00      1.00      1.00       299
+           5       1.00      1.00      1.00       290
+           6       1.00      1.00      1.00       281
+           7       1.00      1.00      1.00       292
+           8       1.00      1.00      1.00       281
+           9       1.00      1.00      1.00       281
+
+    accuracy                           1.00      2867
+   macro avg       1.00      1.00      1.00      2867
+weighted avg       1.00      1.00      1.00      2867
+
+>>> print("Valid classification report:")
+Valid classification report:
+>>> print(classification_report(target_valid, predict_valid))
+              precision    recall  f1-score   support
+
+           0       1.00      0.98      0.99       101
+           1       0.98      0.98      0.98       100
+           2       0.99      0.99      0.99        96
+           3       0.97      1.00      0.98        94
+           4       0.98      0.99      0.98        88
+           5       1.00      0.97      0.98        86
+           6       0.98      0.99      0.98        96
+           7       0.98      1.00      0.99        95
+           8       0.98      0.98      0.98        99
+           9       0.98      0.96      0.97       101
+
+    accuracy                           0.98       956
+   macro avg       0.98      0.98      0.98       956
+weighted avg       0.98      0.98      0.98       956
+
+>>> print("Test classification report:")
+Test classification report:
+>>> print(classification_report(target_test, predict_test))
+              precision    recall  f1-score   support
+
+           0       1.00      0.99      0.99       178
+           1       0.93      0.98      0.95       182
+           2       0.98      0.96      0.97       177
+           3       0.99      0.96      0.98       183
+           4       0.98      0.97      0.98       181
+           5       0.93      0.97      0.95       182
+           6       0.98      0.98      0.98       181
+           7       0.99      0.92      0.95       179
+           8       0.93      0.89      0.91       174
+           9       0.88      0.98      0.93       180
+
+    accuracy                           0.96      1797
+   macro avg       0.96      0.96      0.96      1797
+weighted avg       0.96      0.96      0.96      1797
+
+>>> # ROC curves of test set
+>>> mlp_probs = mlp.predict_proba(input_test)
+>>> classes  = np.unique(target_train)
+>>> mlp_auc = []
+>>> mlp_fpr = []
+>>> mlp_tpr = []
+>>> for cla in classes:
+...     mlp_auc.append(roc_auc_score(target_test==cla, mlp_probs[:,cla]))
+...     fpr, tpr, _ = roc_curve(target_test==cla, mlp_probs[:,cla])
+...     mlp_fpr.append(fpr)
+...     mlp_tpr.append(tpr)
+... 
+>>> print("Printing ROC curves of test set")
+Printing ROC curves of test set
+>>> # plot the roc curve for the model
+>>> for cla in classes:
+...     # plt.plot(ns_fpr, ns_tpr, linestyle='--', label='No Skill')
+...     plt.plot(mlp_fpr[cla], mlp_tpr[cla], marker='.', label='Class %d (AUC: %.5f)' % (cla, mlp_auc[cla]))
+... 
+[<matplotlib.lines.Line2D object at 0x7bf1d4a13460>]
+[<matplotlib.lines.Line2D object at 0x7bf1d4a13d90>]
+[<matplotlib.lines.Line2D object at 0x7bf1d4a115a0>]
+[<matplotlib.lines.Line2D object at 0x7bf1d4a11960>]
+[<matplotlib.lines.Line2D object at 0x7bf1d4a12770>]
+[<matplotlib.lines.Line2D object at 0x7bf1d4a12230>]
+[<matplotlib.lines.Line2D object at 0x7bf1d4a12b60>]
+[<matplotlib.lines.Line2D object at 0x7bf1d4a12ce0>]
+[<matplotlib.lines.Line2D object at 0x7bf1d4a13430>]
+[<matplotlib.lines.Line2D object at 0x7bf1d4a13940>]
+>>> # axis labels
+>>> plt.plot([0, 1], [0, 1], color='navy', linestyle='--')
+[<matplotlib.lines.Line2D object at 0x7bf1d4a11150>]
+>>> plt.xlabel('False Positive Rate')
+Text(0.5, 0, 'False Positive Rate')
+>>> plt.ylabel('True Positive Rate')
+Text(0, 0.5, 'True Positive Rate')
+>>> # show the legend
+>>> plt.legend()
+<matplotlib.legend.Legend object at 0x7bf1d45eb8e0>
+>>> # show the plot
+>>> plt.show()
+>>> 
+>>> # Show errors on real class 8
+>>> real_class = 8
+>>> indxs = np.where(digits_test.target == real_class)[0]
+>>> indxs_err = indxs[(np.where(predict_test[(indxs)] != real_class)[0])]
+>>> preds_err = predict_test[(indxs_err)]
+>>> n_img_plt = 8
+>>> 
+>>> print("Showing first %d errors of real class %d" % (n_img_plt, real_class))
+Showing first 8 errors of real class 8
+>>> 
+>>> _, axes = plt.subplots(2, n_img_plt//2)
+>>> images_and_labels = list(zip(digits_test.images[(indxs_err)], digits_test.target[(indxs_err)], preds_err))
+>>> for ax, (image, label1, label2) in zip(np.concatenate(axes), images_and_labels):
+...     ax.set_axis_off()
+...     ax.imshow(image, cmap=plt.cm.gray_r, interpolation='nearest')
+...     ax.set_title('real:%i pred:%i' % (label1, label2))
+... 
+<matplotlib.image.AxesImage object at 0x7bf1d4649270>
+Text(0.5, 1.0, 'real:8 pred:1')
+<matplotlib.image.AxesImage object at 0x7bf1d43be560>
+Text(0.5, 1.0, 'real:8 pred:1')
+<matplotlib.image.AxesImage object at 0x7bf1d43be260>
+Text(0.5, 1.0, 'real:8 pred:1')
+<matplotlib.image.AxesImage object at 0x7bf1d43bdf60>
+Text(0.5, 1.0, 'real:8 pred:1')
+<matplotlib.image.AxesImage object at 0x7bf1d43bdc60>
+Text(0.5, 1.0, 'real:8 pred:3')
+<matplotlib.image.AxesImage object at 0x7bf1d43bd720>
+Text(0.5, 1.0, 'real:8 pred:9')
+<matplotlib.image.AxesImage object at 0x7bf1d43bd420>
+Text(0.5, 1.0, 'real:8 pred:9')
+<matplotlib.image.AxesImage object at 0x7bf1d4391c90>
+Text(0.5, 1.0, 'real:8 pred:9')
+>>> plt.show()

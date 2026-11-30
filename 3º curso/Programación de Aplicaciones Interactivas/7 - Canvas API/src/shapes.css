@@ -1,0 +1,28 @@
+h1 {
+  text-align: center;
+	font-size: 150%;
+}
+
+body {
+  background: white;
+  color: black;
+}
+
+canvas {
+  background: white;
+  padding: 0;
+  margin: 0 auto;
+  margin-bottom: 1rem;
+  display: block;
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.controls input {
+  width: 5rem;
+}

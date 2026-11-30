@@ -1,0 +1,46 @@
+<!--
+  Universidad de La Laguna
+  Escuela Superior de Ingeniería y Tecnología
+  Grado en Ingeniería Informática
+  Programación de Aplicaciones Interactivas
+
+  @author Adrián Castro Rodríguez
+  @since Mar 24 2026
+  @desc Function Rendering
+-->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Function Rendering</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Adrián Castro Rodríguez">
+    <link rel="stylesheet" href="function_rendering.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.3/math.min.js"></script>
+    <script type="module" src="../../dist/Exercise_1-Function_Rendering/main.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header id="header">
+        <h1>Function Renderer</h1>
+        <a href="../../public/index.html">⌂ Home</a>
+      </header>
+      <div id="canvasWrapper">
+        <canvas id="plotCanvas"></canvas>
+      </div>
+      <div id="inputBar">
+        <label for="fnInput">f(x) =</label>
+        <input
+          id="fnInput"
+          type="text"
+          placeholder="e.g. sin(x), exp(x), sqrt(x), x^2 - 3"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="fnSubmit">Draw</button>
+        <span id="fnStatus"></span>
+      </div>
+    </div>
+  </body>
+</html>

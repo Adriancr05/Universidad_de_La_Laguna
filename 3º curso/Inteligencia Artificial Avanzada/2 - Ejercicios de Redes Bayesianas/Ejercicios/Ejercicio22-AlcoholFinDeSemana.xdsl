@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This network was created in GeNIe Academic, which can be used for academic teaching and research purposes only -->
+<smile version="1.0" id="Network4" numsamples="10000" discsamples="10000">
+	<nodes>
+		<cpt id="Fin_de_semana">
+			<state id="Sí" />
+			<state id="No" />
+			<probabilities>0.2857142857142857 0.7142857142857143</probabilities>
+		</cpt>
+		<cpt id="Sobrepasa">
+			<state id="Sí" />
+			<state id="No" />
+			<parents>Fin_de_semana</parents>
+			<probabilities>0.1 0.9 0.05 0.95</probabilities>
+		</cpt>
+		<cpt id="Maniobra_temeraria">
+			<state id="Sí" />
+			<state id="No" />
+			<parents>Sobrepasa</parents>
+			<probabilities>0.15 0.85 0.05 0.95</probabilities>
+		</cpt>
+		<cpt id="Medidor_dice_sobrepasa">
+			<state id="Sí" />
+			<state id="No" />
+			<parents>Sobrepasa</parents>
+			<probabilities>0.95 0.05 0.05 0.95</probabilities>
+		</cpt>
+	</nodes>
+	<extensions>
+		<genie version="1.0" app="GeNIe 5.0.5310.0 ACADEMIC" name="Network4">
+			<node id="Fin_de_semana">
+				<name>Fin de semana</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="10" />
+				<position>468 280 566 341</position>
+				<barchart active="true" />
+			</node>
+			<node id="Sobrepasa">
+				<name>Sobrepasa límite de alcohol</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="10" />
+				<position>450 436 587 493</position>
+				<barchart active="true" />
+			</node>
+			<node id="Maniobra_temeraria">
+				<name>Maniobra temeraria</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="10" />
+				<position>323 584 408 637</position>
+				<barchart active="true" />
+			</node>
+			<node id="Medidor_dice_sobrepasa">
+				<name>Medidor dice sobrepasa</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="10" />
+				<position>608 570 716 637</position>
+				<barchart active="true" />
+			</node>
+			<textbox>
+				<caption>c) La probabilidad de que un conductor haga una maniobra temeraria sabiendo que es\nun día laborable es 6%.\n\nd) La probabilidad de que un que un conductor que hace una maniobra temeraria el fin\nde semana sobrepase el límite del medidor es 27%.</caption>
+				<font color="000000" name="Arial" size="10" />
+				<position>74 464 272 624</position>
+			</textbox>
+		</genie>
+	</extensions>
+</smile>

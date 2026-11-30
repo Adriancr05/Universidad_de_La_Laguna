@@ -1,0 +1,26 @@
+{
+  "name": "hello-jison",
+  "version": "1.0.0",
+  "description": "Práctica 3",
+  "homepage": "https://github.com/ULL-ESIT-PL-2526/03-entorno-de-desarrollo-adrian-castro-rodriguez-alu0101649931#readme",
+  "bugs": {
+    "url": "https://github.com/ULL-ESIT-PL-2526/03-entorno-de-desarrollo-adrian-castro-rodriguez-alu0101649931/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ULL-ESIT-PL-2526/03-entorno-de-desarrollo-adrian-castro-rodriguez-alu0101649931.git"
+  },
+  "license": "ISC",
+  "author": "Adrián",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "build" : "jison src/hello.jison -o dist/parser.js",
+    "start" : "node src/index.js",
+    "all" : "npm run build && npm run start",
+    "test" : "node --test"
+  },
+  "dependencies": {
+    "jison": "^0.4.18"
+  }
+}

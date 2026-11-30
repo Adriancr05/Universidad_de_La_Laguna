@@ -1,0 +1,125 @@
+El algoritmo constructivo voraz implementado sigue la estrategia descrita en la Figura~1 del guión de la práctica, basada en el concepto de \textbf{centro de gravedad} de un conjunto de puntos.
+
+\section*{Descripción del algoritmo}
+
+Dado un conjunto de puntos \(S = \{s_1, s_2, \dots, s_n\}\) en \(\mathbb{R}^K\), el centro de gravedad se define como la media aritmética de las coordenadas de todos los puntos del conjunto:
+
+\[
+\text{centro}(X) = \frac{1}{|X|} \left( \sum_{i \in I} s_{i1}, \sum_{i \in I} s_{i2}, \dots, \sum_{i \in I} s_{iK} \right)
+\]
+
+El algoritmo voraz para el Maximum Diversity Problem sigue los siguientes pasos:
+
+\begin{enumerate}
+    \item Inicializar el conjunto solución \(S = \emptyset\) y el conjunto de elementos disponibles \(Elem = \{1, 2, \dots, n\}\).
+    \item Calcular el centro de gravedad \(c\) de todos los puntos del problema (centro global).
+    \item Seleccionar el punto más alejado de \(c\) utilizando la distancia euclídea:
+    \[
+    d_{ij} = \sqrt{\sum_{r=1}^{K} (s_{ir} - s_{jr})^2}
+    \]
+    Añadirlo a \(S\) y eliminarlo de \(Elem\).
+    \item Mientras \(|S| < m\):
+    \begin{enumerate}
+        \item Calcular el centro de gravedad del conjunto solución actual \(S\).
+        \item Seleccionar el elemento de \(Elem\) más alejado de dicho centro.
+        \item Añadirlo a \(S\) y eliminarlo de \(Elem\).
+    \end{enumerate}
+    \item Devolver \(S\) como solución.
+\end{enumerate}
+
+\bigskip
+
+El pseudocódigo de este procedimiento se muestra a continuación:
+
+\medskip
+
+\begin{algorithm}[H]
+    \SetAlgoLined
+    \KwData{Conjunto de puntos $P$ de tamaño $n$, dimensión $K$, tamaño de solución $m$}
+    \KwResult{Conjunto solución $S$ de tamaño $m$}
+    
+    $S \leftarrow \emptyset$\;
+    $Elem \leftarrow \{1, 2, \dots, n\}$\;
+    $c \leftarrow \text{centro}(P)$\;
+    $p \leftarrow \arg\max_{i \in Elem} \text{distancia}(P[i], c)$\;
+    $S \leftarrow S \cup \{p\}$\;
+    $Elem \leftarrow Elem \setminus \{p\}$\;
+    
+    \While{$|S| < m$}{
+        $c \leftarrow \text{centro}(S)$\;
+        $p \leftarrow \arg\max_{i \in Elem} \text{distancia}(P[i], c)$\;
+        $S \leftarrow S \cup \{p\}$\;
+        $Elem \leftarrow Elem \setminus \{p\}$\;
+    }
+    
+    \Return $S$\;
+    \caption{Algoritmo constructivo voraz para MDP}
+\end{algorithm}
+
+\section*{Complejidad computacional}
+
+La complejidad temporal del algoritmo voraz es \(O(m \cdot n \cdot K)\):
+\begin{itemize}
+    \item Para cada una de las \(m\) iteraciones, se calcula el centro de gravedad del conjunto solución actual con coste \(O(|S| \cdot K)\).
+    \item A continuación, se recorren los \(n\) puntos disponibles para encontrar el más alejado, calculando en cada caso la distancia euclídea con coste \(O(K)\).
+    \item Dado que \(m \ll n\) en las instancias consideradas, la complejidad dominante es \(O(m \cdot n \cdot K)\).
+\end{itemize}
+
+La complejidad espacial es \(O(n \cdot K)\) para almacenar los puntos, más \(O(m)\) para la solución.
+
+\section*{Cálculo de la diversidad total}
+
+Una vez obtenido el conjunto solución \(S\), la diversidad total \(z\) se calcula como la suma de las distancias euclídeas entre todos los pares de elementos seleccionados:
+
+\[
+z = \sum_{i=1}^{|S|-1} \sum_{j=i+1}^{|S|} d(s_i, s_j)
+\]
+
+Este valor representa la función objetivo que se maximiza en el problema.
+
+\newpage
+
+\section*{Experimentación}
+
+\begin{table}[h!]
+    \small
+    \centering
+    \begin{tabular}{lccccccc}
+        \toprule
+        \multicolumn{7}{c}{\textbf{Algoritmo Voraz}} \\
+        \midrule
+        Problema & $n$ & $K$ & $m$ & $z$ & $S$ & $CPU$ ($\mu$s)\\
+        \midrule
+        max\_div\_15\_2 & 15 & 2 & 2 & 11.8592 & \{6, 8\} & 22 \\
+        max\_div\_15\_2 & 15 & 2 & 3 & 25.7262 & \{3, 6, 8\} & 30 \\
+        max\_div\_15\_2 & 15 & 2 & 4 & 48.4139 & \{3, 6, 8, 10\} & 32 \\
+        max\_div\_15\_2 & 15 & 2 & 5 & 73.5619 & \{1, 3, 6, 8, 10\} & 56 \\
+        \cmidrule{2-8}
+        max\_div\_20\_2 & 20 & 2 & 2 & 8.51033 & \{17, 18\} & 25 \\
+        max\_div\_20\_2 & 20 & 2 & 3 & 21.9961 & \{8, 17, 18\} & 33 \\
+        max\_div\_20\_2 & 20 & 2 & 4 & 39.5682 & \{2, 8, 17, 18\} & 37 \\
+        max\_div\_20\_2 & 20 & 2 & 5 & 61.2393 & \{2, 8, 12, 17, 18\} & 45 \\
+        \cmidrule{2-8}
+        max\_div\_30\_2 & 30 & 2 & 2 & 11.6571 & \{8, 27\} & 29 \\
+        max\_div\_30\_2 & 30 & 2 & 3 & 28.9443 & \{1, 8, 27\} & 40 \\
+        max\_div\_30\_2 & 30 & 2 & 4 & 52.7712 & \{1, 8, 10, 27\} & 49 \\
+        max\_div\_30\_2 & 30 & 2 & 5 & 80.9102 & \{1, 8, 10, 12, 27\} & 58 \\
+        \midrule
+        max\_div\_15\_3 & 15 & 3 & 2 & 13.2732 & \{8, 11\} & 21 \\
+        max\_div\_15\_3 & 15 & 3 & 3 & 30.3241 & \{4, 8, 11\} & 28 \\
+        max\_div\_15\_3 & 15 & 3 & 4 & 59.7638 & \{4, 8, 10, 11\} & 31 \\
+        max\_div\_15\_3 & 15 & 3 & 5 & 94.7487 & \{4, 8, 10, 11, 13\} & 37 \\
+        \cmidrule{2-8}
+        max\_div\_20\_3 & 20 & 3 & 2 & 11.8003 & \{12, 13\} & 24 \\
+        max\_div\_20\_3 & 20 & 3 & 3 & 30.8727 & \{7, 12, 13\} & 31 \\
+        max\_div\_20\_3 & 20 & 3 & 4 & 56.5347 & \{2, 7, 12, 13\} & 38 \\
+        max\_div\_20\_3 & 20 & 3 & 5 & 92.8297 & \{2, 7, 12, 13, 16\} & 44 \\
+        \cmidrule{2-8}
+        max\_div\_30\_3 & 30 & 3 & 2 & 13.0737 & \{6, 16\} & 30 \\
+        max\_div\_30\_3 & 30 & 3 & 3 & 33.8423 & \{6, 16, 23\} & 41 \\
+        max\_div\_30\_3 & 30 & 3 & 4 & 63.5184 & \{6, 13, 16, 23\} & 50 \\
+        max\_div\_30\_3 & 30 & 3 & 5 & 99.5088 & \{6, 13, 14, 16, 23\} & 60 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Resultados del Algoritmo Voraz.}
+\end{table}

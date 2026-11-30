@@ -1,0 +1,70 @@
+name: Deploy Balatro to GitHub Pages
+
+on:
+  push:
+    branches: [main]  # Triggers on every push to main
+  workflow_dispatch:  # Allows manual execution from the Actions tab
+
+permissions:
+  contents: read
+  pages:    write
+  id-token: write
+
+jobs:
+  # Build
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # 1. Static type checking
+      - name: Type Check
+        run: npx tsc --noEmit
+
+      # 2. ESLint — Google-style TypeScript/JavaScript rules
+      - name: Lint
+        run: npm run lint
+
+      # 3. Unit tests with Jest + ts-jest
+      - name: Run Tests
+        run: npm test
+
+      # 4. TypeDoc — writes to ./public/docs, so the build copies it to ./dist/docs
+      - name: Generate TypeDoc documentation
+        run: npm run docs
+
+      # 5. Vite production build (outputs to ./dist)
+      - name: Build project
+        run: npm run build
+
+      # Required: tell GitHub Pages not to run Jekyll on the artifact
+      - name: Disable Jekyll for GitHub Pages
+        run: touch ./dist/.nojekyll
+
+      # Upload the whole dist/ folder as the Pages artifact
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./dist
+
+  # Deploy
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

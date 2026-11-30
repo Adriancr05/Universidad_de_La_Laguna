@@ -1,0 +1,17 @@
+\section{Contexto}
+
+El problema de localización de instalaciones con capacidad (CFLP) es un problema clásico de optimización combinatoria con aplicaciones en logística, redes de distribución y gestión de cadenas de suministro. En este proyecto se aborda una variante más compleja: el Multi-Source Capacitated Facility Location Problem with Customer Incompatibilities (MS-CFLP-CI). Esta variante introduce dos desafíos adicionales: (1) los clientes pueden ser abastecidos desde múltiples instalaciones (multi-source), y (2) existen pares de clientes incompatibles que no pueden compartir la misma instalación por razones de seguridad o competencia comercial. Estas características incrementan la dificultad del problema, convirtiendo incluso la fase de asignación en un problema NP-hard.
+El objetivo principal es minimizar la suma de los costes fijos de apertura de instalaciones y los costes variables de transporte, garantizando que se satisfaga toda la demanda, se respeten las capacidades y no se violen las restricciones de incompatibilidad.
+
+\subsection{Objetivos}
+
+Durante el desarrollo de esta práctica, se han cumplido los objetivos listados a continuación:
+\begin{itemize}
+   \item Objetivo 1: Diseñar e implementar un algoritmo constructivo voraz para el MS-CFLP-CI, siguiendo la estrategia descrita en el trabajo de Gjergji et al. (2025).
+   \item Objetivo 2: Desarrollar un algoritmo GRASP completo, incluyendo una fase constructiva aleatorizada (con RCL) y una fase de mejora mediante búsqueda local con operadores de shift, swap de clientes, swap de instalaciones y eliminación de incompatibilidad.
+   \item Objetivo 3: Implementar un algoritmo GVNS con Reinforcement Learning (GVNS-RL), que combina una fase de shaking basada en movimientos aleatorios de shift con un VND que utiliza aprendizaje por refuerzo para seleccionar dinámicamente los operadores de vecindad más efectivos.
+\end{itemize}
+
+\section{Motivación}
+
+La motivación principal de este trabajo radica en la relevancia práctica del MS-CFLP-CI en entornos reales, como la gestión de residuos urbanos o la logística de distribución con restricciones comerciales. Además, desde un punto de vista algorítmico, el problema presenta un equilibrio interesante entre exploración y explotación, lo que lo convierte en un excelente banco de pruebas para metaheurísticas avanzadas como GRASP y GVNS. La incorporación de Reinforcement Learning en el VND busca mejorar la adaptabilidad del algoritmo, aprendiendo qué operadores de vecindad son más prometedores durante la ejecución, lo que puede traducirse en soluciones de mayor calidad en menos tiempo.

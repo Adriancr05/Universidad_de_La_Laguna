@@ -1,0 +1,27 @@
+Recuperación de información de la Web
+
+Palabras elegidas: bird, fly, car.
+
+Resultados:
+
+1:
+   namazon  -  0.09654984277026579
+   say  -  0.07167718471668708
+   poop  -  0.07046030242396632
+   game  -  0.06569214323625114
+
+2:
+   browser  -  0.4188112709367091
+   main  -  0.2681063944303239
+   ebay  -  0.23611891562205406
+   request  -  0.22164400121721878
+
+0:
+   stock  -  0.06797968818489082
+   imag  -  0.06509472682395534
+   air  -  0.04812061813955527
+   v  -  0.0462766156787691
+
+Interpretación:
+
+El cluster 1 parece claramente corresponder con bird, principalmente por la palabra poop, aunque también un poco por game. Luego la palabra air da a enteder que el cluster 0 se corresponde con fly. Y, por último, el cluster 2 ser coresponde con car ya que en ebay se venden piezas de coches y que main, request y browser pueden venir de fotos, ya que hay muchas fotos de coches.

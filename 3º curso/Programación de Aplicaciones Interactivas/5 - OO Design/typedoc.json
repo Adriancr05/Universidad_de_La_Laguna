@@ -1,0 +1,7 @@
+{
+  "entryPoints": [
+    "TicTacToe/src/TicTacToe.ts",
+    "Queens/src/ChessBoard.ts"
+  ],
+  "out": "./docs"
+}

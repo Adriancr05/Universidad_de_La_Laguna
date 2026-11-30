@@ -1,0 +1,26 @@
+{
+  "display": "PAI Práctica 8 — Music Bar Chart",
+  "compilerOptions": {
+    "target": "es2015",
+    "module": "es2015",
+    "rootDir": "./www",
+    "moduleResolution": "node",
+    "outDir": "./www",
+    "declaration": false,
+    "alwaysStrict": true,
+    "strict": true,
+    "lib": ["ESNext", "dom"],
+    "noImplicitAny": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  },
+  "exclude": [
+    "node_modules",
+    "build",
+    "lib",
+    "test",
+    "public"
+  ]
+}

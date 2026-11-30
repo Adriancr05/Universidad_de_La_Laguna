@@ -1,0 +1,51 @@
+{
+  "name": "@ull-esit-pl/06-07-parsers-estree-solution",
+  "version": "1.1.0",
+  "description": "See https://apuntes-pl.vercel.app/labs/arith2js",
+  "main": "src/common/transpile.js",
+  "type": "commonjs",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://npm.pkg.github.com/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ULL-ESIT-PL/06-07-parsers-estree-solution.git"
+  },
+  "bin": {
+    "calc2js": "./bin/calc2js.js"
+  },
+  "scripts": {
+    "testlr": "npm run buildlr && PARSER_IMPL=lr jest __tests__/test.js",
+    "testll": "npm run buildll && PARSER_IMPL=ll jest __tests__/test.js",
+    "test": "npm run testlr && npm run testll",
+    "lrr1": "npm run buildlr && ./bin/calc2js.js run examples/test1.calc ",
+    "lrt1": "npm run buildlr && ./bin/calc2js.js transpile -v examples/test1.calc",
+    "llr1": "npm run buildll && ./bin/calc2js.js run examples/test1.calc ",
+    "llt1": "npm run buildll && ./bin/calc2js.js transpile -v examples/test1.calc",
+    "buildlr": "jison src/bottom-up/grammar.jison src/bottom-up/lexer.l -o dist/parser.js",
+    "buildll": "cp src/top-down/mparser.js dist/parser.js"
+  },
+  "keywords": [
+    "ull",
+    "jison",
+    "espree",
+    "recdescent",
+    "compiler"
+  ],
+  "author": "Casiano Rodriguez Leon <crguezl@ull.edu.es> (https://crguezl.github.io/)",
+  "contributors": [
+    "Coromoto Leon <cleon@ull.edu.es>"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "jison": "latest",
+    "commander": "^10.0.0",
+    "escodegen": "^2.1.0",
+    "espree": "^10.3.0",
+    "estraverse": "^5.3.0"
+  },
+  "devDependencies": {
+    "jest": "^30.2.0"
+  }
+}

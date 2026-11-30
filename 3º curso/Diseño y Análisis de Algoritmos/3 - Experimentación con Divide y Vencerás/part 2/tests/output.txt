@@ -1,0 +1,860 @@
+
+=== Instancia de Planificación ===
+
+Días: 14
+Turnos : T0 T1 T2 T3 T4 T5 
+
+Empleados (10):
+  [ 0] Empleado 0  (descansos: 2)
+  [ 1] Empleado 1  (descansos: 0)
+  [ 2] Empleado 2  (descansos: 0)
+  [ 3] Empleado 3  (descansos: 2)
+  [ 4] Empleado 4  (descansos: 1)
+  [ 5] Empleado 5  (descansos: 2)
+  [ 6] Empleado 6  (descansos: 3)
+  [ 7] Empleado 7  (descansos: 1)
+  [ 8] Empleado 8  (descansos: 1)
+  [ 9] Empleado 9  (descansos: 1)
+
+Mínimos por turno (filas = días, columnas = turnos):
+┌─────────┬────┬────┬────┬────┬────┬────┐
+│         │ T0 │ T1 │ T2 │ T3 │ T4 │ T5 │
+├─────────┼────┼────┼────┼────┼────┼────┤
+│  Día  1 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  2 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  3 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  4 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  5 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  6 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  7 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  8 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  9 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día 10 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día 11 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día 12 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día 13 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día 14 │  1 │  1 │  1 │  1 │  1 │  1 │
+└─────────┴────┴────┴────┴────┴────┴────┘
+
+
+=== Solución de Planificación ===
+┌─────────────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│             │ Día 1 │ Día 2 │ Día 3 │ Día 4 │ Día 5 │ Día 6 │ Día 7 │ Día 8 │ Día 9 │ Día 10│ Día 11│ Día 12│ Día 13│ Día 14│
+├─────────────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Empleado 0  │  REST │   T3  │   T4  │   T5  │   T0  │   T0  │   T2  │  REST │   T4  │   T2  │   T0  │   T5  │   T3  │   T4  │
+│ Empleado 1  │   T0  │   T2  │   T3  │   T1  │   T5  │   T2  │   T3  │   T4  │   T2  │   T0  │   T2  │   T3  │   T0  │   T2  │
+│ Empleado 2  │   T0  │   T0  │   T5  │   T0  │   T5  │   T0  │   T1  │   T1  │   T0  │   T4  │   T1  │   T1  │   T4  │   T2  │
+│ Empleado 3  │  REST │   T4  │  REST │   T2  │   T2  │   T4  │   T5  │   T5  │   T3  │   T2  │   T3  │   T5  │   T5  │   T5  │
+│ Empleado 4  │   T5  │   T2  │   T1  │   T5  │   T1  │   T5  │   T2  │   T3  │   T2  │   T5  │  REST │   T2  │   T1  │   T0  │
+│ Empleado 5  │   T2  │   T1  │   T5  │   T4  │   T0  │  REST │   T0  │   T0  │   T1  │   T5  │   T5  │   T0  │  REST │   T0  │
+│ Empleado 6  │   T4  │   T2  │   T0  │   T3  │   T0  │   T1  │  REST │   T0  │   T2  │   T1  │  REST │  REST │   T2  │   T1  │
+│ Empleado 7  │   T1  │   T1  │   T5  │   T1  │   T3  │   T3  │  REST │   T2  │   T1  │   T4  │   T0  │   T4  │   T3  │   T5  │
+│ Empleado 8  │   T3  │   T5  │   T4  │   T5  │   T0  │   T5  │  REST │   T5  │   T0  │   T3  │   T4  │   T0  │   T1  │   T3  │
+│ Empleado 9  │   T2  │   T0  │   T2  │   T3  │   T4  │   T5  │   T4  │  REST │   T5  │   T5  │   T3  │   T0  │   T5  │   T0  │
+└─────────────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+Función objetivo: 9364
+Restricción descansos: Ok
+Restricción turnos: Ok
+
+=== Instancia de Planificación ===
+
+Días: 14
+Turnos : T0 T1 T2 T3 T4 T5 
+
+Empleados (10):
+  [ 0] Empleado 0  (descansos: 3)
+  [ 1] Empleado 1  (descansos: 3)
+  [ 2] Empleado 2  (descansos: 3)
+  [ 3] Empleado 3  (descansos: 3)
+  [ 4] Empleado 4  (descansos: 1)
+  [ 5] Empleado 5  (descansos: 2)
+  [ 6] Empleado 6  (descansos: 2)
+  [ 7] Empleado 7  (descansos: 2)
+  [ 8] Empleado 8  (descansos: 1)
+  [ 9] Empleado 9  (descansos: 2)
+
+Mínimos por turno (filas = días, columnas = turnos):
+┌─────────┬────┬────┬────┬────┬────┬────┐
+│         │ T0 │ T1 │ T2 │ T3 │ T4 │ T5 │
+├─────────┼────┼────┼────┼────┼────┼────┤
+│  Día  1 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  2 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  3 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  4 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  5 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  6 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  7 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  8 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  9 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día 10 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día 11 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día 12 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día 13 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día 14 │  1 │  1 │  1 │  1 │  1 │  1 │
+└─────────┴────┴────┴────┴────┴────┴────┘
+
+
+=== Solución de Planificación ===
+┌─────────────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│             │ Día 1 │ Día 2 │ Día 3 │ Día 4 │ Día 5 │ Día 6 │ Día 7 │ Día 8 │ Día 9 │ Día 10│ Día 11│ Día 12│ Día 13│ Día 14│
+├─────────────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Empleado 0  │   T1  │  REST │   T0  │   T0  │   T4  │   T1  │   T0  │   T5  │   T5  │   T3  │  REST │   T0  │   T2  │  REST │
+│ Empleado 1  │   T4  │   T2  │   T1  │  REST │  REST │  REST │   T5  │   T1  │   T1  │   T1  │   T0  │   T3  │   T0  │   T1  │
+│ Empleado 2  │   T3  │   T0  │   T5  │   T4  │   T5  │   T0  │   T0  │  REST │  REST │  REST │   T3  │   T4  │   T5  │   T2  │
+│ Empleado 3  │   T0  │   T3  │  REST │   T5  │   T3  │   T4  │   T2  │   T0  │   T2  │   T0  │   T2  │  REST │  REST │   T4  │
+│ Empleado 4  │   T2  │   T1  │   T4  │   T4  │   T1  │   T3  │  REST │   T2  │   T4  │   T2  │   T2  │   T5  │   T0  │   T5  │
+│ Empleado 5  │   T5  │   T5  │   T0  │  REST │   T2  │   T2  │   T3  │   T5  │   T1  │   T1  │   T5  │   T1  │   T2  │  REST │
+│ Empleado 6  │  REST │   T4  │   T3  │   T0  │   T0  │   T5  │   T3  │  REST │   T0  │   T3  │   T4  │   T2  │   T3  │   T0  │
+│ Empleado 7  │   T1  │   T0  │  REST │   T1  │   T0  │   T1  │   T4  │   T2  │   T3  │  REST │   T5  │   T2  │   T4  │   T3  │
+│ Empleado 8  │   T1  │  REST │   T2  │   T3  │   T2  │   T1  │   T1  │   T3  │   T4  │   T4  │   T1  │   T2  │   T1  │   T1  │
+│ Empleado 9  │   T3  │  REST │  REST │   T2  │   T1  │   T1  │   T2  │   T4  │   T1  │   T5  │   T2  │   T1  │   T4  │   T3  │
+└─────────────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+Función objetivo: 9339
+Restricción descansos: Ok
+Restricción turnos: Ok
+
+=== Instancia de Planificación ===
+
+Días: 14
+Turnos : T0 T1 T2 T3 T4 T5 T6 T7 T8 T9 
+
+Empleados (20):
+  [ 0] Empleado 0  (descansos: 1)
+  [ 1] Empleado 1  (descansos: 3)
+  [ 2] Empleado 2  (descansos: 2)
+  [ 3] Empleado 3  (descansos: 3)
+  [ 4] Empleado 4  (descansos: 1)
+  [ 5] Empleado 5  (descansos: 3)
+  [ 6] Empleado 6  (descansos: 0)
+  [ 7] Empleado 7  (descansos: 3)
+  [ 8] Empleado 8  (descansos: 1)
+  [ 9] Empleado 9  (descansos: 3)
+  [10] Empleado 10 (descansos: 0)
+  [11] Empleado 11 (descansos: 1)
+  [12] Empleado 12 (descansos: 0)
+  [13] Empleado 13 (descansos: 2)
+  [14] Empleado 14 (descansos: 0)
+  [15] Empleado 15 (descansos: 2)
+  [16] Empleado 16 (descansos: 1)
+  [17] Empleado 17 (descansos: 0)
+  [18] Empleado 18 (descansos: 1)
+  [19] Empleado 19 (descansos: 0)
+
+Mínimos por turno (filas = días, columnas = turnos):
+┌─────────┬────┬────┬────┬────┬────┬────┬────┬────┬────┬────┐
+│         │ T0 │ T1 │ T2 │ T3 │ T4 │ T5 │ T6 │ T7 │ T8 │ T9 │
+├─────────┼────┼────┼────┼────┼────┼────┼────┼────┼────┼────┤
+│  Día  1 │  1 │  2 │  1 │  2 │  2 │  2 │  1 │  1 │  2 │  2 │
+│  Día  2 │  2 │  1 │  1 │  1 │  1 │  2 │  1 │  1 │  1 │  1 │
+│  Día  3 │  1 │  2 │  2 │  1 │  2 │  2 │  2 │  2 │  1 │  1 │
+│  Día  4 │  2 │  1 │  1 │  1 │  2 │  2 │  2 │  1 │  2 │  1 │
+│  Día  5 │  1 │  2 │  2 │  2 │  1 │  1 │  1 │  2 │  1 │  1 │
+│  Día  6 │  1 │  1 │  2 │  2 │  1 │  2 │  2 │  2 │  2 │  2 │
+│  Día  7 │  2 │  2 │  1 │  1 │  2 │  1 │  2 │  2 │  2 │  2 │
+│  Día  8 │  1 │  1 │  1 │  2 │  1 │  1 │  1 │  2 │  1 │  2 │
+│  Día  9 │  2 │  2 │  1 │  1 │  2 │  2 │  2 │  1 │  1 │  2 │
+│  Día 10 │  1 │  2 │  1 │  1 │  2 │  1 │  1 │  1 │  2 │  1 │
+│  Día 11 │  2 │  1 │  2 │  1 │  2 │  1 │  2 │  2 │  1 │  1 │
+│  Día 12 │  2 │  2 │  1 │  2 │  2 │  2 │  2 │  2 │  1 │  1 │
+│  Día 13 │  1 │  1 │  1 │  2 │  2 │  2 │  1 │  2 │  2 │  1 │
+│  Día 14 │  2 │  1 │  2 │  2 │  2 │  1 │  1 │  2 │  1 │  1 │
+└─────────┴────┴────┴────┴────┴────┴────┴────┴────┴────┴────┘
+
+
+=== Solución de Planificación ===
+┌─────────────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│             │ Día 1 │ Día 2 │ Día 3 │ Día 4 │ Día 5 │ Día 6 │ Día 7 │ Día 8 │ Día 9 │ Día 10│ Día 11│ Día 12│ Día 13│ Día 14│
+├─────────────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Empleado 0  │   T5  │   T5  │   T1  │   T4  │   T3  │   T4  │   T1  │   T5  │   T3  │   T1  │   T6  │   T4  │   T2  │  REST │
+│ Empleado 1  │   T6  │   T2  │   T5  │   T0  │   T0  │   T7  │   T8  │   T0  │   T4  │   T5  │   T0  │  REST │  REST │  REST │
+│ Empleado 2  │   T7  │   T1  │   T2  │   T1  │   T4  │   T2  │   T8  │   T7  │   T0  │  REST │  REST │   T2  │   T7  │   T0  │
+│ Empleado 3  │   T3  │   T1  │   T5  │   T1  │  REST │   T1  │   T6  │   T9  │  REST │   T2  │  REST │   T3  │   T2  │   T2  │
+│ Empleado 4  │   T4  │   T6  │   T3  │   T4  │   T1  │   T9  │  REST │   T4  │   T6  │   T8  │   T4  │   T7  │   T1  │   T5  │
+│ Empleado 5  │  REST │  REST │   T0  │   T1  │   T1  │   T0  │   T1  │   T1  │  REST │   T3  │   T1  │   T1  │   T7  │   T2  │
+│ Empleado 6  │   T0  │   T0  │   T4  │   T5  │   T0  │   T6  │   T2  │   T2  │   T2  │   T0  │   T8  │   T8  │   T1  │   T4  │
+│ Empleado 7  │   T0  │   T4  │   T1  │   T2  │   T5  │   T8  │   T0  │   T6  │   T5  │  REST │  REST │  REST │   T6  │   T3  │
+│ Empleado 8  │  REST │   T9  │   T7  │   T6  │   T9  │   T5  │   T2  │   T0  │   T9  │   T9  │   T5  │   T0  │   T4  │   T1  │
+│ Empleado 9  │   T5  │   T3  │   T1  │   T8  │   T4  │  REST │   T0  │   T3  │   T3  │  REST │   T2  │  REST │   T8  │   T9  │
+│ Empleado 10 │   T8  │   T5  │   T6  │   T8  │   T2  │   T3  │   T3  │   T8  │   T8  │   T5  │   T8  │   T5  │   T8  │   T8  │
+│ Empleado 11 │  REST │   T6  │   T9  │   T2  │   T6  │   T9  │   T5  │   T1  │   T7  │   T6  │   T3  │   T2  │   T9  │   T6  │
+│ Empleado 12 │   T1  │   T1  │   T1  │   T1  │   T1  │   T1  │   T7  │   T5  │   T5  │   T1  │   T1  │   T1  │   T1  │   T7  │
+│ Empleado 13 │   T9  │   T1  │   T7  │   T3  │   T4  │   T2  │  REST │   T4  │   T1  │   T4  │   T9  │  REST │   T0  │   T3  │
+│ Empleado 14 │   T3  │   T7  │   T7  │   T3  │   T7  │   T3  │   T4  │   T3  │   T3  │   T7  │   T7  │   T9  │   T5  │   T7  │
+│ Empleado 15 │   T2  │   T0  │   T2  │   T0  │   T9  │   T2  │   T9  │   T1  │   T0  │   T2  │   T1  │  REST │   T3  │  REST │
+│ Empleado 16 │   T4  │   T8  │   T8  │   T7  │   T8  │   T3  │   T8  │   T8  │   T6  │   T5  │  REST │   T8  │   T5  │   T6  │
+│ Empleado 17 │   T3  │   T3  │   T0  │   T9  │   T7  │   T3  │   T0  │   T3  │   T1  │   T0  │   T9  │   T0  │   T3  │   T0  │
+│ Empleado 18 │   T3  │   T3  │   T2  │   T3  │   T8  │   T3  │  REST │   T3  │   T3  │   T2  │   T4  │   T7  │   T3  │   T2  │
+│ Empleado 19 │   T0  │   T0  │   T6  │   T0  │   T6  │   T0  │   T6  │   T0  │   T0  │   T6  │   T0  │   T6  │   T9  │   T6  │
+└─────────────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+Función objetivo: 12901
+Restricción descansos: Ok
+Restricción turnos: No cumplida
+
+=== Instancia de Planificación ===
+
+Días: 14
+Turnos : T0 T1 T2 T3 T4 T5 T6 T7 T8 T9 
+
+Empleados (20):
+  [ 0] Empleado 0  (descansos: 2)
+  [ 1] Empleado 1  (descansos: 3)
+  [ 2] Empleado 2  (descansos: 1)
+  [ 3] Empleado 3  (descansos: 2)
+  [ 4] Empleado 4  (descansos: 1)
+  [ 5] Empleado 5  (descansos: 1)
+  [ 6] Empleado 6  (descansos: 2)
+  [ 7] Empleado 7  (descansos: 1)
+  [ 8] Empleado 8  (descansos: 3)
+  [ 9] Empleado 9  (descansos: 3)
+  [10] Empleado 10 (descansos: 2)
+  [11] Empleado 11 (descansos: 1)
+  [12] Empleado 12 (descansos: 2)
+  [13] Empleado 13 (descansos: 3)
+  [14] Empleado 14 (descansos: 3)
+  [15] Empleado 15 (descansos: 3)
+  [16] Empleado 16 (descansos: 0)
+  [17] Empleado 17 (descansos: 2)
+  [18] Empleado 18 (descansos: 0)
+  [19] Empleado 19 (descansos: 3)
+
+Mínimos por turno (filas = días, columnas = turnos):
+┌─────────┬────┬────┬────┬────┬────┬────┬────┬────┬────┬────┐
+│         │ T0 │ T1 │ T2 │ T3 │ T4 │ T5 │ T6 │ T7 │ T8 │ T9 │
+├─────────┼────┼────┼────┼────┼────┼────┼────┼────┼────┼────┤
+│  Día  1 │  2 │  2 │  1 │  2 │  1 │  2 │  2 │  1 │  2 │  2 │
+│  Día  2 │  1 │  2 │  1 │  1 │  2 │  2 │  2 │  1 │  2 │  2 │
+│  Día  3 │  1 │  2 │  2 │  1 │  2 │  2 │  2 │  2 │  1 │  2 │
+│  Día  4 │  1 │  2 │  2 │  2 │  2 │  1 │  1 │  1 │  1 │  2 │
+│  Día  5 │  1 │  1 │  1 │  2 │  1 │  2 │  2 │  1 │  2 │  1 │
+│  Día  6 │  2 │  1 │  1 │  2 │  1 │  2 │  2 │  1 │  2 │  1 │
+│  Día  7 │  2 │  2 │  2 │  2 │  1 │  2 │  1 │  1 │  1 │  2 │
+│  Día  8 │  1 │  1 │  2 │  2 │  1 │  1 │  2 │  2 │  2 │  2 │
+│  Día  9 │  2 │  2 │  2 │  1 │  1 │  1 │  1 │  2 │  2 │  1 │
+│  Día 10 │  1 │  2 │  1 │  2 │  1 │  1 │  2 │  1 │  2 │  2 │
+│  Día 11 │  1 │  2 │  2 │  1 │  2 │  2 │  1 │  1 │  2 │  2 │
+│  Día 12 │  2 │  1 │  2 │  1 │  1 │  2 │  1 │  1 │  2 │  2 │
+│  Día 13 │  1 │  2 │  2 │  1 │  2 │  2 │  2 │  2 │  1 │  2 │
+│  Día 14 │  1 │  1 │  2 │  2 │  2 │  2 │  2 │  1 │  1 │  1 │
+└─────────┴────┴────┴────┴────┴────┴────┴────┴────┴────┴────┘
+
+
+=== Solución de Planificación ===
+┌─────────────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│             │ Día 1 │ Día 2 │ Día 3 │ Día 4 │ Día 5 │ Día 6 │ Día 7 │ Día 8 │ Día 9 │ Día 10│ Día 11│ Día 12│ Día 13│ Día 14│
+├─────────────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Empleado 0  │   T4  │   T0  │   T3  │   T0  │  REST │   T7  │   T0  │   T0  │   T1  │   T4  │   T3  │   T8  │  REST │   T5  │
+│ Empleado 1  │   T0  │   T0  │   T0  │   T2  │   T3  │  REST │   T2  │   T0  │   T0  │   T0  │   T2  │  REST │   T6  │  REST │
+│ Empleado 2  │   T1  │   T9  │   T6  │   T3  │   T4  │   T0  │   T5  │   T4  │   T5  │   T8  │   T1  │   T9  │  REST │   T0  │
+│ Empleado 3  │   T5  │   T5  │  REST │   T2  │   T0  │   T4  │   T1  │   T3  │   T0  │   T2  │   T2  │   T0  │  REST │   T1  │
+│ Empleado 4  │   T3  │   T7  │   T4  │   T7  │   T7  │   T2  │  REST │   T5  │   T7  │   T1  │   T0  │   T4  │   T0  │   T7  │
+│ Empleado 5  │   T2  │   T1  │   T1  │   T1  │   T1  │   T6  │   T4  │   T8  │   T2  │   T1  │   T9  │  REST │   T1  │   T4  │
+│ Empleado 6  │   T7  │   T8  │   T7  │   T0  │   T8  │   T3  │   T9  │  REST │   T9  │   T6  │   T5  │   T3  │   T2  │  REST │
+│ Empleado 7  │   T2  │   T2  │   T1  │   T2  │   T2  │   T2  │  REST │   T2  │   T8  │   T1  │   T2  │   T0  │   T8  │   T1  │
+│ Empleado 8  │   T3  │   T2  │   T9  │   T4  │   T1  │   T8  │   T2  │   T1  │   T4  │  REST │   T4  │  REST │   T5  │  REST │
+│ Empleado 9  │   T9  │  REST │   T2  │   T6  │  REST │   T4  │   T6  │  REST │   T1  │   T2  │   T6  │   T5  │   T2  │   T3  │
+│ Empleado 10 │  REST │   T1  │  REST │   T0  │   T9  │   T8  │   T0  │   T8  │   T8  │   T9  │   T7  │   T9  │   T1  │   T0  │
+│ Empleado 11 │   T6  │   T6  │   T0  │   T8  │   T2  │   T1  │  REST │   T4  │   T6  │   T5  │   T4  │   T7  │   T4  │   T0  │
+│ Empleado 12 │   T4  │  REST │   T5  │   T5  │   T7  │   T9  │   T7  │   T6  │  REST │   T3  │   T8  │   T2  │   T3  │   T1  │
+│ Empleado 13 │  REST │   T7  │   T8  │  REST │   T5  │   T3  │   T5  │   T6  │   T7  │   T7  │  REST │   T5  │   T9  │   T1  │
+│ Empleado 14 │   T8  │   T3  │   T1  │   T2  │  REST │  REST │   T8  │   T1  │   T3  │   T1  │   T4  │   T6  │  REST │   T6  │
+│ Empleado 15 │   T0  │   T8  │   T1  │   T9  │   T6  │   T0  │   T4  │   T0  │   T8  │   T1  │   T0  │  REST │  REST │  REST │
+│ Empleado 16 │   T6  │   T6  │   T8  │   T6  │   T8  │   T6  │   T8  │   T6  │   T6  │   T8  │   T6  │   T8  │   T7  │   T8  │
+│ Empleado 17 │   T8  │   T6  │   T2  │   T8  │   T7  │   T5  │   T4  │   T8  │   T6  │   T2  │   T8  │  REST │  REST │   T9  │
+│ Empleado 18 │   T1  │   T1  │   T0  │   T1  │   T0  │   T1  │   T3  │   T7  │   T1  │   T0  │   T1  │   T9  │   T1  │   T0  │
+│ Empleado 19 │  REST │   T4  │   T5  │   T5  │   T4  │   T3  │   T1  │   T9  │   T4  │   T5  │  REST │   T1  │  REST │   T2  │
+└─────────────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+Función objetivo: 11994
+Restricción descansos: Ok
+Restricción turnos: No cumplida
+
+=== Instancia de Planificación ===
+
+Días: 30
+Turnos : T0 T1 T2 T3 T4 T5 T6 T7 T8 T9 
+
+Empleados (20):
+  [ 0] Empleado 0  (descansos: 2)
+  [ 1] Empleado 1  (descansos: 2)
+  [ 2] Empleado 2  (descansos: 2)
+  [ 3] Empleado 3  (descansos: 3)
+  [ 4] Empleado 4  (descansos: 5)
+  [ 5] Empleado 5  (descansos: 0)
+  [ 6] Empleado 6  (descansos: 2)
+  [ 7] Empleado 7  (descansos: 4)
+  [ 8] Empleado 8  (descansos: 0)
+  [ 9] Empleado 9  (descansos: 4)
+  [10] Empleado 10 (descansos: 1)
+  [11] Empleado 11 (descansos: 3)
+  [12] Empleado 12 (descansos: 3)
+  [13] Empleado 13 (descansos: 4)
+  [14] Empleado 14 (descansos: 4)
+  [15] Empleado 15 (descansos: 3)
+  [16] Empleado 16 (descansos: 2)
+  [17] Empleado 17 (descansos: 4)
+  [18] Empleado 18 (descansos: 4)
+  [19] Empleado 19 (descansos: 3)
+
+Mínimos por turno (filas = días, columnas = turnos):
+┌─────────┬────┬────┬────┬────┬────┬────┬────┬────┬────┬────┐
+│         │ T0 │ T1 │ T2 │ T3 │ T4 │ T5 │ T6 │ T7 │ T8 │ T9 │
+├─────────┼────┼────┼────┼────┼────┼────┼────┼────┼────┼────┤
+│  Día  1 │  2 │  2 │  1 │  2 │  2 │  1 │  1 │  2 │  2 │  2 │
+│  Día  2 │  1 │  1 │  2 │  1 │  2 │  2 │  1 │  1 │  1 │  2 │
+│  Día  3 │  1 │  1 │  2 │  2 │  1 │  2 │  2 │  1 │  2 │  2 │
+│  Día  4 │  2 │  2 │  1 │  1 │  2 │  1 │  2 │  1 │  2 │  2 │
+│  Día  5 │  1 │  1 │  1 │  2 │  1 │  1 │  2 │  1 │  1 │  2 │
+│  Día  6 │  1 │  2 │  2 │  1 │  2 │  2 │  1 │  1 │  2 │  1 │
+│  Día  7 │  2 │  2 │  1 │  1 │  1 │  2 │  2 │  1 │  1 │  2 │
+│  Día  8 │  1 │  1 │  2 │  2 │  1 │  1 │  2 │  2 │  1 │  1 │
+│  Día  9 │  2 │  2 │  2 │  2 │  2 │  1 │  2 │  2 │  2 │  2 │
+│  Día 10 │  2 │  1 │  1 │  1 │  2 │  1 │  1 │  1 │  2 │  1 │
+│  Día 11 │  2 │  2 │  2 │  1 │  1 │  1 │  1 │  2 │  1 │  2 │
+│  Día 12 │  2 │  1 │  1 │  2 │  1 │  1 │  1 │  1 │  2 │  1 │
+│  Día 13 │  2 │  1 │  2 │  2 │  2 │  1 │  2 │  1 │  2 │  1 │
+│  Día 14 │  1 │  1 │  2 │  2 │  1 │  2 │  2 │  1 │  1 │  1 │
+│  Día 15 │  1 │  1 │  1 │  2 │  1 │  2 │  1 │  1 │  2 │  2 │
+│  Día 16 │  1 │  1 │  2 │  2 │  2 │  1 │  2 │  2 │  1 │  1 │
+│  Día 17 │  2 │  2 │  1 │  1 │  1 │  1 │  2 │  1 │  1 │  2 │
+│  Día 18 │  1 │  2 │  2 │  1 │  2 │  1 │  1 │  1 │  2 │  1 │
+│  Día 19 │  2 │  2 │  1 │  2 │  2 │  2 │  1 │  1 │  2 │  1 │
+│  Día 20 │  1 │  2 │  1 │  1 │  2 │  2 │  2 │  1 │  2 │  2 │
+│  Día 21 │  1 │  1 │  2 │  1 │  1 │  1 │  1 │  2 │  1 │  2 │
+│  Día 22 │  2 │  2 │  2 │  1 │  1 │  1 │  2 │  2 │  1 │  1 │
+│  Día 23 │  2 │  1 │  2 │  2 │  1 │  2 │  2 │  1 │  2 │  2 │
+│  Día 24 │  1 │  2 │  1 │  2 │  1 │  1 │  2 │  1 │  1 │  1 │
+│  Día 25 │  2 │  1 │  2 │  2 │  2 │  1 │  1 │  2 │  1 │  2 │
+│  Día 26 │  1 │  1 │  1 │  2 │  2 │  1 │  2 │  1 │  2 │  2 │
+│  Día 27 │  2 │  1 │  1 │  1 │  2 │  2 │  2 │  2 │  1 │  1 │
+│  Día 28 │  2 │  2 │  2 │  2 │  2 │  2 │  2 │  1 │  1 │  1 │
+│  Día 29 │  2 │  1 │  1 │  1 │  2 │  1 │  2 │  2 │  1 │  1 │
+│  Día 30 │  2 │  1 │  2 │  2 │  1 │  2 │  1 │  2 │  2 │  2 │
+└─────────┴────┴────┴────┴────┴────┴────┴────┴────┴────┴────┘
+
+
+=== Solución de Planificación ===
+┌─────────────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│             │ Día 1 │ Día 2 │ Día 3 │ Día 4 │ Día 5 │ Día 6 │ Día 7 │ Día 8 │ Día 9 │ Día 10│ Día 11│ Día 12│ Día 13│ Día 14│ Día 15│ Día 16│ Día 17│ Día 18│ Día 19│ Día 20│ Día 21│ Día 22│ Día 23│ Día 24│ Día 25│ Día 26│ Día 27│ Día 28│ Día 29│ Día 30│
+├─────────────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Empleado 0  │   T6  │   T7  │   T6  │   T5  │   T0  │   T4  │   T0  │   T5  │   T0  │   T6  │   T3  │   T0  │  REST │   T1  │   T7  │   T2  │   T0  │   T6  │   T3  │   T3  │   T4  │  REST │   T1  │   T2  │   T8  │   T2  │   T1  │   T4  │   T1  │   T3  │
+│ Empleado 1  │   T2  │  REST │   T2  │   T1  │   T7  │   T9  │   T0  │   T1  │   T6  │   T5  │   T2  │   T2  │   T7  │   T5  │   T4  │   T5  │   T4  │   T2  │   T2  │   T7  │   T8  │   T0  │   T9  │   T2  │   T5  │   T3  │   T9  │  REST │   T1  │   T8  │
+│ Empleado 2  │   T5  │   T7  │   T4  │   T2  │   T2  │   T6  │   T7  │   T5  │   T9  │   T1  │   T7  │   T2  │   T2  │  REST │   T3  │   T0  │   T7  │   T2  │   T9  │   T1  │   T0  │   T9  │   T5  │   T7  │   T5  │   T4  │   T0  │   T3  │  REST │   T4  │
+│ Empleado 3  │   T0  │   T4  │   T2  │   T5  │   T5  │   T3  │  REST │   T3  │   T2  │   T6  │   T2  │   T5  │   T7  │  REST │   T1  │   T8  │   T2  │   T5  │   T2  │   T6  │   T2  │   T0  │   T8  │   T2  │   T3  │   T9  │   T9  │  REST │   T3  │   T9  │
+│ Empleado 4  │   T4  │   T2  │   T1  │   T0  │   T8  │   T1  │   T8  │   T2  │   T1  │   T0  │   T0  │  REST │   T5  │   T4  │  REST │   T0  │   T2  │   T1  │   T5  │  REST │   T4  │  REST │   T7  │   T0  │   T4  │   T5  │   T7  │   T1  │   T3  │  REST │
+│ Empleado 5  │   T6  │   T9  │   T9  │   T6  │   T1  │   T6  │   T9  │   T7  │   T3  │   T6  │   T6  │   T6  │   T8  │   T9  │   T9  │   T6  │   T6  │   T4  │   T0  │   T4  │   T6  │   T3  │   T4  │   T9  │   T0  │   T6  │   T6  │   T5  │   T6  │   T9  │
+│ Empleado 6  │   T3  │   T1  │   T3  │   T3  │   T3  │   T1  │   T1  │   T3  │   T4  │   T3  │  REST │   T8  │   T3  │   T0  │   T2  │   T3  │   T1  │   T3  │   T3  │   T3  │   T1  │   T1  │   T3  │   T1  │   T9  │   T0  │  REST │   T0  │   T5  │   T0  │
+│ Empleado 7  │   T8  │   T6  │   T0  │   T3  │   T6  │   T0  │   T5  │   T0  │   T5  │  REST │   T2  │   T2  │   T1  │  REST │   T6  │   T0  │   T1  │   T1  │   T8  │   T9  │   T5  │   T1  │   T3  │   T1  │   T1  │  REST │  REST │   T2  │   T4  │   T3  │
+│ Empleado 8  │   T2  │   T8  │   T7  │   T7  │   T8  │   T7  │   T9  │   T4  │   T8  │   T8  │   T8  │   T3  │   T9  │   T2  │   T5  │   T2  │   T8  │   T5  │   T1  │   T5  │   T2  │   T8  │   T2  │   T5  │   T7  │   T8  │   T5  │   T8  │   T2  │   T2  │
+│ Empleado 9  │   T9  │  REST │   T5  │   T1  │   T7  │   T5  │   T2  │   T6  │  REST │  REST │   T5  │   T7  │   T4  │   T3  │   T2  │   T7  │   T3  │   T6  │   T1  │   T8  │   T5  │   T2  │   T0  │   T2  │  REST │   T2  │   T7  │   T5  │   T7  │   T8  │
+│ Empleado 10 │   T1  │   T0  │  REST │   T5  │   T2  │   T2  │   T6  │   T0  │   T4  │   T4  │   T4  │   T1  │   T4  │   T6  │   T2  │   T0  │   T7  │   T8  │   T7  │   T2  │   T7  │   T5  │   T3  │   T9  │   T6  │   T1  │   T2  │   T9  │   T5  │   T1  │
+│ Empleado 11 │   T2  │   T4  │  REST │   T6  │   T4  │   T3  │   T4  │   T8  │   T7  │   T4  │   T0  │   T8  │  REST │   T7  │   T0  │   T2  │   T4  │   T0  │   T6  │   T4  │   T3  │   T4  │   T2  │   T4  │   T5  │   T6  │   T4  │   T2  │  REST │   T7  │
+│ Empleado 12 │   T7  │   T4  │   T0  │   T4  │   T8  │   T3  │  REST │   T9  │   T6  │   T4  │   T1  │   T4  │   T6  │   T6  │   T4  │   T9  │   T4  │   T0  │   T4  │   T8  │   T3  │   T2  │   T9  │   T4  │   T0  │   T7  │   T2  │   T7  │  REST │  REST │
+│ Empleado 13 │   T9  │  REST │   T9  │   T3  │   T3  │  REST │   T9  │   T9  │   T0  │   T2  │   T7  │   T0  │   T0  │  REST │  REST │   T9  │   T9  │   T3  │   T3  │   T3  │   T0  │   T6  │   T9  │   T1  │   T1  │   T3  │   T6  │   T1  │   T2  │   T6  │
+│ Empleado 14 │   T3  │   T5  │   T0  │   T9  │   T0  │   T0  │   T7  │   T3  │   T5  │   T7  │   T9  │   T1  │  REST │  REST │   T2  │   T3  │   T5  │   T9  │   T9  │   T7  │   T3  │  REST │   T6  │   T6  │   T1  │  REST │   T3  │   T6  │   T6  │   T4  │
+│ Empleado 15 │   T1  │   T6  │   T5  │   T2  │   T1  │   T8  │  REST │   T1  │   T6  │   T2  │  REST │   T6  │   T1  │   T8  │   T8  │   T1  │   T5  │   T7  │   T1  │  REST │   T0  │   T3  │   T1  │   T3  │   T2  │   T6  │   T4  │   T1  │   T9  │   T6  │
+│ Empleado 16 │   T5  │   T0  │   T5  │   T0  │  REST │  REST │   T3  │   T0  │   T0  │   T1  │   T0  │   T9  │   T0  │   T0  │   T9  │   T3  │   T0  │   T2  │   T0  │   T0  │   T0  │   T0  │   T0  │   T0  │   T1  │   T0  │   T0  │   T0  │   T8  │   T1  │
+│ Empleado 17 │   T1  │   T3  │   T8  │   T1  │   T9  │   T6  │  REST │   T1  │   T4  │   T9  │   T9  │   T7  │   T7  │  REST │   T8  │   T4  │   T1  │   T9  │   T1  │  REST │   T2  │   T1  │   T1  │   T4  │   T2  │   T0  │   T8  │   T7  │   T0  │  REST │
+│ Empleado 18 │  REST │   T1  │   T5  │   T8  │   T3  │   T1  │  REST │   T0  │   T1  │   T7  │   T5  │   T3  │   T0  │   T2  │   T4  │   T1  │   T1  │  REST │   T8  │   T3  │   T0  │   T2  │   T0  │   T4  │   T7  │   T8  │   T3  │  REST │   T9  │   T5  │
+│ Empleado 19 │   T2  │   T7  │   T0  │   T9  │   T7  │  REST │   T7  │   T5  │   T7  │   T3  │   T9  │   T3  │   T7  │   T7  │  REST │   T2  │   T7  │   T3  │   T9  │   T2  │   T9  │   T7  │   T3  │   T8  │   T3  │   T9  │   T3  │   T7  │   T7  │  REST │
+└─────────────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+Función objetivo: 26698
+Restricción descansos: Ok
+Restricción turnos: No cumplida
+
+=== Instancia de Planificación ===
+
+Días: 30
+Turnos : T0 T1 T2 T3 T4 T5 T6 T7 T8 T9 
+
+Empleados (20):
+  [ 0] Empleado 0  (descansos: 3)
+  [ 1] Empleado 1  (descansos: 5)
+  [ 2] Empleado 2  (descansos: 1)
+  [ 3] Empleado 3  (descansos: 3)
+  [ 4] Empleado 4  (descansos: 1)
+  [ 5] Empleado 5  (descansos: 0)
+  [ 6] Empleado 6  (descansos: 1)
+  [ 7] Empleado 7  (descansos: 2)
+  [ 8] Empleado 8  (descansos: 1)
+  [ 9] Empleado 9  (descansos: 5)
+  [10] Empleado 10 (descansos: 5)
+  [11] Empleado 11 (descansos: 2)
+  [12] Empleado 12 (descansos: 1)
+  [13] Empleado 13 (descansos: 1)
+  [14] Empleado 14 (descansos: 5)
+  [15] Empleado 15 (descansos: 0)
+  [16] Empleado 16 (descansos: 2)
+  [17] Empleado 17 (descansos: 1)
+  [18] Empleado 18 (descansos: 5)
+  [19] Empleado 19 (descansos: 2)
+
+Mínimos por turno (filas = días, columnas = turnos):
+┌─────────┬────┬────┬────┬────┬────┬────┬────┬────┬────┬────┐
+│         │ T0 │ T1 │ T2 │ T3 │ T4 │ T5 │ T6 │ T7 │ T8 │ T9 │
+├─────────┼────┼────┼────┼────┼────┼────┼────┼────┼────┼────┤
+│  Día  1 │  2 │  1 │  2 │  2 │  1 │  1 │  2 │  2 │  2 │  2 │
+│  Día  2 │  2 │  1 │  2 │  2 │  2 │  1 │  2 │  1 │  2 │  1 │
+│  Día  3 │  1 │  2 │  1 │  2 │  2 │  1 │  1 │  2 │  2 │  1 │
+│  Día  4 │  1 │  2 │  1 │  1 │  1 │  1 │  2 │  2 │  1 │  1 │
+│  Día  5 │  1 │  1 │  1 │  1 │  1 │  2 │  1 │  2 │  2 │  2 │
+│  Día  6 │  2 │  2 │  1 │  2 │  2 │  2 │  2 │  2 │  1 │  2 │
+│  Día  7 │  2 │  1 │  2 │  2 │  1 │  2 │  2 │  2 │  1 │  1 │
+│  Día  8 │  1 │  2 │  1 │  2 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  9 │  2 │  1 │  2 │  2 │  2 │  2 │  1 │  1 │  1 │  1 │
+│  Día 10 │  1 │  1 │  2 │  1 │  1 │  2 │  1 │  2 │  1 │  2 │
+│  Día 11 │  1 │  2 │  2 │  2 │  1 │  1 │  2 │  2 │  2 │  1 │
+│  Día 12 │  2 │  1 │  2 │  2 │  1 │  1 │  2 │  1 │  1 │  2 │
+│  Día 13 │  2 │  1 │  1 │  2 │  2 │  1 │  2 │  1 │  2 │  1 │
+│  Día 14 │  1 │  2 │  1 │  1 │  2 │  2 │  2 │  2 │  1 │  2 │
+│  Día 15 │  2 │  2 │  1 │  2 │  1 │  2 │  1 │  2 │  1 │  1 │
+│  Día 16 │  2 │  1 │  2 │  2 │  1 │  1 │  2 │  1 │  1 │  1 │
+│  Día 17 │  2 │  1 │  2 │  1 │  2 │  1 │  1 │  1 │  2 │  1 │
+│  Día 18 │  1 │  2 │  2 │  2 │  1 │  1 │  1 │  2 │  2 │  2 │
+│  Día 19 │  2 │  1 │  2 │  2 │  1 │  1 │  1 │  1 │  1 │  2 │
+│  Día 20 │  1 │  2 │  1 │  2 │  2 │  2 │  1 │  1 │  1 │  2 │
+│  Día 21 │  1 │  2 │  2 │  2 │  2 │  2 │  2 │  1 │  1 │  1 │
+│  Día 22 │  1 │  1 │  1 │  1 │  2 │  2 │  2 │  2 │  1 │  1 │
+│  Día 23 │  2 │  2 │  2 │  2 │  2 │  1 │  2 │  1 │  2 │  1 │
+│  Día 24 │  1 │  1 │  2 │  2 │  2 │  2 │  1 │  1 │  1 │  1 │
+│  Día 25 │  2 │  1 │  1 │  1 │  2 │  2 │  1 │  2 │  2 │  2 │
+│  Día 26 │  1 │  1 │  1 │  2 │  2 │  1 │  1 │  2 │  1 │  2 │
+│  Día 27 │  1 │  1 │  2 │  2 │  2 │  2 │  1 │  1 │  2 │  2 │
+│  Día 28 │  2 │  1 │  1 │  2 │  1 │  2 │  1 │  1 │  2 │  2 │
+│  Día 29 │  1 │  1 │  2 │  1 │  2 │  2 │  2 │  2 │  2 │  2 │
+│  Día 30 │  1 │  2 │  2 │  1 │  2 │  1 │  1 │  2 │  2 │  2 │
+└─────────┴────┴────┴────┴────┴────┴────┴────┴────┴────┴────┘
+
+
+=== Solución de Planificación ===
+┌─────────────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│             │ Día 1 │ Día 2 │ Día 3 │ Día 4 │ Día 5 │ Día 6 │ Día 7 │ Día 8 │ Día 9 │ Día 10│ Día 11│ Día 12│ Día 13│ Día 14│ Día 15│ Día 16│ Día 17│ Día 18│ Día 19│ Día 20│ Día 21│ Día 22│ Día 23│ Día 24│ Día 25│ Día 26│ Día 27│ Día 28│ Día 29│ Día 30│
+├─────────────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Empleado 0  │   T6  │   T0  │   T3  │   T3  │  REST │   T6  │   T5  │   T0  │   T8  │   T2  │   T0  │   T1  │   T5  │   T4  │   T7  │   T6  │   T3  │   T4  │   T0  │   T3  │   T6  │   T5  │   T4  │   T9  │   T1  │   T2  │  REST │   T1  │   T0  │  REST │
+│ Empleado 1  │   T4  │   T9  │   T0  │   T8  │   T0  │   T0  │   T0  │   T7  │   T2  │   T3  │  REST │   T3  │  REST │   T7  │   T9  │   T2  │   T9  │   T3  │   T1  │   T1  │   T1  │  REST │   T7  │   T8  │   T8  │   T1  │   T0  │   T3  │  REST │  REST │
+│ Empleado 2  │   T1  │  REST │   T5  │   T6  │   T2  │   T1  │   T8  │   T5  │   T0  │   T8  │   T2  │   T1  │   T0  │   T9  │   T6  │   T4  │   T6  │   T5  │   T2  │   T3  │   T5  │   T7  │   T6  │   T2  │   T6  │   T0  │   T9  │   T9  │   T0  │   T5  │
+│ Empleado 3  │   T5  │  REST │   T1  │   T5  │   T0  │   T7  │   T9  │   T6  │   T0  │   T6  │   T6  │   T2  │   T6  │   T8  │   T4  │   T5  │   T9  │   T1  │   T6  │   T4  │   T7  │   T9  │   T2  │   T4  │  REST │   T9  │   T1  │  REST │   T1  │   T3  │
+│ Empleado 4  │   T7  │   T1  │   T0  │   T1  │   T3  │   T4  │   T4  │   T2  │   T3  │   T4  │   T3  │   T9  │   T7  │   T1  │   T1  │   T7  │   T4  │   T5  │   T9  │   T3  │   T9  │   T0  │   T4  │   T1  │   T2  │   T0  │   T5  │   T2  │   T6  │  REST │
+│ Empleado 5  │   T4  │   T2  │   T8  │   T7  │   T1  │   T5  │   T1  │   T4  │   T0  │   T4  │   T0  │   T4  │   T8  │   T4  │   T0  │   T1  │   T4  │   T0  │   T4  │   T0  │   T4  │   T3  │   T1  │   T0  │   T4  │   T0  │   T6  │   T4  │   T3  │   T2  │
+│ Empleado 6  │   T9  │   T7  │  REST │   T9  │   T8  │   T0  │   T7  │   T1  │   T4  │   T4  │   T5  │   T0  │   T3  │   T9  │   T7  │   T3  │   T7  │   T9  │   T8  │   T6  │   T0  │   T9  │   T9  │   T7  │   T2  │   T7  │   T4  │   T6  │   T4  │   T0  │
+│ Empleado 7  │   T6  │   T5  │  REST │   T0  │   T2  │   T3  │   T0  │   T8  │   T1  │   T0  │   T0  │   T0  │   T1  │   T6  │   T9  │   T0  │   T2  │   T7  │   T0  │   T3  │   T2  │   T2  │   T6  │   T5  │   T0  │   T0  │   T3  │   T3  │   T8  │  REST │
+│ Empleado 8  │   T2  │   T6  │   T7  │   T1  │   T5  │   T8  │   T6  │   T2  │   T6  │   T1  │   T1  │   T2  │   T6  │   T2  │   T9  │   T5  │   T6  │   T2  │   T1  │   T7  │   T3  │   T2  │   T9  │   T5  │   T7  │   T4  │   T2  │   T0  │  REST │   T6  │
+│ Empleado 9  │   T3  │   T3  │   T0  │   T6  │   T6  │   T4  │  REST │   T3  │  REST │   T7  │   T0  │  REST │   T5  │   T0  │   T7  │   T3  │   T3  │  REST │   T5  │   T9  │   T4  │   T6  │   T8  │   T9  │   T3  │   T6  │  REST │   T6  │   T7  │   T4  │
+│ Empleado 10 │   T8  │  REST │   T3  │   T3  │  REST │   T5  │   T1  │   T4  │   T2  │   T4  │   T7  │   T2  │   T4  │   T9  │   T2  │   T8  │   T6  │   T3  │   T3  │   T5  │   T5  │   T9  │   T0  │   T2  │   T3  │   T2  │  REST │   T5  │  REST │  REST │
+│ Empleado 11 │   T4  │   T5  │   T1  │   T4  │   T2  │   T2  │   T3  │   T4  │   T3  │   T1  │   T8  │   T4  │  REST │  REST │   T3  │   T9  │   T3  │   T1  │   T4  │   T0  │   T5  │   T6  │   T3  │   T6  │   T1  │   T5  │   T2  │   T7  │   T5  │   T1  │
+│ Empleado 12 │   T0  │   T4  │   T4  │   T2  │   T9  │   T2  │  REST │   T9  │   T7  │   T9  │   T1  │   T0  │   T2  │   T0  │   T2  │   T0  │   T4  │   T8  │   T0  │   T9  │   T0  │   T2  │   T0  │   T5  │   T5  │   T2  │   T0  │   T2  │   T2  │   T2  │
+│ Empleado 13 │   T2  │   T2  │   T7  │   T0  │   T7  │   T7  │   T7  │   T2  │   T3  │   T2  │   T0  │   T2  │   T8  │   T5  │   T0  │   T6  │   T5  │   T7  │   T2  │   T7  │   T6  │   T0  │   T2  │   T1  │   T2  │   T0  │   T8  │  REST │   T7  │   T9  │
+│ Empleado 14 │   T6  │   T5  │   T9  │   T6  │  REST │   T9  │   T2  │  REST │   T5  │   T4  │   T2  │   T6  │   T9  │   T3  │  REST │   T6  │   T8  │   T6  │   T6  │   T1  │   T7  │   T2  │   T1  │   T5  │   T0  │   T3  │  REST │  REST │   T0  │   T1  │
+│ Empleado 15 │   T9  │   T2  │   T2  │   T4  │   T2  │   T2  │   T2  │   T2  │   T2  │   T2  │   T4  │   T7  │   T2  │   T2  │   T8  │   T2  │   T0  │   T2  │   T2  │   T2  │   T2  │   T4  │   T2  │   T2  │   T2  │   T8  │   T2  │   T8  │   T2  │   T2  │
+│ Empleado 16 │  REST │   T4  │   T5  │   T1  │   T4  │   T5  │   T6  │   T3  │   T6  │   T5  │   T1  │   T5  │   T2  │   T2  │   T5  │  REST │   T1  │   T5  │   T7  │   T8  │   T3  │   T5  │   T5  │   T3  │   T5  │   T3  │   T7  │   T3  │   T2  │   T7  │
+│ Empleado 17 │   T6  │   T7  │   T6  │   T6  │   T7  │   T6  │   T6  │   T6  │   T7  │   T6  │   T7  │   T8  │   T7  │   T6  │   T2  │   T6  │   T6  │   T6  │   T6  │   T7  │   T8  │   T6  │   T6  │   T7  │   T6  │  REST │   T2  │   T2  │   T6  │   T8  │
+│ Empleado 18 │  REST │   T8  │   T1  │   T1  │   T9  │   T0  │   T1  │   T6  │   T8  │   T1  │   T1  │   T5  │   T5  │  REST │  REST │   T0  │   T8  │   T1  │   T1  │   T4  │   T0  │   T1  │   T6  │   T8  │   T7  │   T1  │   T5  │  REST │   T4  │  REST │
+│ Empleado 19 │   T0  │   T0  │  REST │   T0  │   T0  │   T1  │   T1  │   T0  │   T9  │   T6  │   T9  │   T0  │   T0  │   T1  │  REST │   T0  │   T0  │   T1  │   T0  │   T6  │   T1  │   T8  │   T0  │   T0  │   T9  │   T7  │   T0  │   T1  │   T9  │   T3  │
+└─────────────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+Función objetivo: 27592
+Restricción descansos: Ok
+Restricción turnos: No cumplida
+
+=== Instancia de Planificación ===
+
+Días: 30
+Turnos : T0 T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 T13 T14 T15 T16 T17 T18 T19 
+
+Empleados (30):
+  [ 0] Empleado 0  (descansos: 3)
+  [ 1] Empleado 1  (descansos: 0)
+  [ 2] Empleado 2  (descansos: 2)
+  [ 3] Empleado 3  (descansos: 0)
+  [ 4] Empleado 4  (descansos: 0)
+  [ 5] Empleado 5  (descansos: 4)
+  [ 6] Empleado 6  (descansos: 1)
+  [ 7] Empleado 7  (descansos: 1)
+  [ 8] Empleado 8  (descansos: 5)
+  [ 9] Empleado 9  (descansos: 2)
+  [10] Empleado 10 (descansos: 0)
+  [11] Empleado 11 (descansos: 1)
+  [12] Empleado 12 (descansos: 5)
+  [13] Empleado 13 (descansos: 0)
+  [14] Empleado 14 (descansos: 5)
+  [15] Empleado 15 (descansos: 0)
+  [16] Empleado 16 (descansos: 2)
+  [17] Empleado 17 (descansos: 5)
+  [18] Empleado 18 (descansos: 3)
+  [19] Empleado 19 (descansos: 0)
+  [20] Empleado 20 (descansos: 5)
+  [21] Empleado 21 (descansos: 5)
+  [22] Empleado 22 (descansos: 5)
+  [23] Empleado 23 (descansos: 1)
+  [24] Empleado 24 (descansos: 4)
+  [25] Empleado 25 (descansos: 5)
+  [26] Empleado 26 (descansos: 4)
+  [27] Empleado 27 (descansos: 0)
+  [28] Empleado 28 (descansos: 0)
+  [29] Empleado 29 (descansos: 5)
+
+Mínimos por turno (filas = días, columnas = turnos):
+┌─────────┬────┬────┬────┬────┬────┬────┬────┬────┬────┬────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┐
+│         │ T0 │ T1 │ T2 │ T3 │ T4 │ T5 │ T6 │ T7 │ T8 │ T9 │ T10 │ T11 │ T12 │ T13 │ T14 │ T15 │ T16 │ T17 │ T18 │ T19 │
+├─────────┼────┼────┼────┼────┼────┼────┼────┼────┼────┼────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┤
+│  Día  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  2 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  3 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  4 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  5 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  6 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  7 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  8 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  9 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 10 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 11 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 12 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 13 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 14 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 15 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 16 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 17 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 18 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 19 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 20 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 21 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 22 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 23 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 24 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 25 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 26 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 27 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 28 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 29 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 30 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+└─────────┴────┴────┴────┴────┴────┴────┴────┴────┴────┴────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘
+
+
+=== Solución de Planificación ===
+┌─────────────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│             │ Día 1 │ Día 2 │ Día 3 │ Día 4 │ Día 5 │ Día 6 │ Día 7 │ Día 8 │ Día 9 │ Día 10│ Día 11│ Día 12│ Día 13│ Día 14│ Día 15│ Día 16│ Día 17│ Día 18│ Día 19│ Día 20│ Día 21│ Día 22│ Día 23│ Día 24│ Día 25│ Día 26│ Día 27│ Día 28│ Día 29│ Día 30│
+├─────────────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Empleado 0  │   T15 │   T12 │  REST │   T5  │   T3  │   T5  │   T1  │   T0  │   T0  │   T5  │   T7  │   T3  │   T3  │   T12 │   T0  │  REST │   T6  │   T5  │   T1  │   T18 │   T5  │   T9  │   T1  │  REST │   T3  │   T1  │   T6  │   T10 │   T0  │   T1  │
+│ Empleado 1  │   T5  │   T1  │   T8  │   T3  │   T12 │   T2  │   T12 │   T17 │   T1  │   T8  │   T1  │   T6  │   T1  │   T10 │   T2  │   T1  │   T10 │   T14 │   T13 │   T1  │   T8  │   T10 │   T8  │   T3  │   T9  │   T7  │   T11 │   T19 │   T3  │   T4  │
+│ Empleado 2  │   T11 │   T15 │   T1  │   T3  │   T5  │   T16 │   T15 │   T6  │   T2  │   T1  │   T0  │  REST │   T6  │   T5  │   T1  │   T14 │   T8  │   T8  │   T2  │   T5  │   T1  │   T1  │   T14 │   T8  │   T2  │   T2  │   T14 │  REST │   T2  │   T3  │
+│ Empleado 3  │   T0  │   T6  │   T0  │   T0  │   T8  │   T0  │   T19 │   T7  │   T8  │   T7  │   T8  │   T0  │   T0  │   T8  │   T14 │   T2  │   T0  │   T2  │   T19 │   T1  │   T12 │   T0  │   T5  │   T2  │   T1  │   T8  │   T1  │   T3  │   T10 │   T0  │
+│ Empleado 4  │   T6  │   T7  │   T3  │   T12 │   T0  │   T9  │   T11 │   T5  │   T3  │   T9  │   T2  │   T7  │   T10 │   T2  │   T10 │   T17 │   T12 │   T10 │   T8  │   T13 │   T5  │   T7  │   T6  │   T16 │   T11 │   T5  │   T19 │   T4  │   T13 │   T6  │
+│ Empleado 5  │   T9  │   T0  │   T10 │   T0  │   T10 │   T1  │   T19 │   T1  │   T4  │   T13 │   T12 │   T2  │   T16 │   T3  │   T16 │   T0  │   T18 │   T11 │   T0  │   T16 │  REST │   T2  │   T0  │   T15 │  REST │   T6  │   T2  │  REST │   T1  │  REST │
+│ Empleado 6  │   T1  │   T4  │   T8  │   T11 │   T7  │   T1  │   T3  │   T11 │   T4  │   T17 │   T3  │   T1  │   T9  │   T4  │   T12 │   T0  │   T3  │   T15 │   T14 │   T10 │   T9  │   T11 │   T9  │   T13 │  REST │   T16 │   T3  │   T5  │   T18 │   T15 │
+│ Empleado 7  │   T3  │   T2  │   T5  │   T1  │  REST │   T8  │   T5  │   T3  │   T16 │   T19 │   T14 │   T2  │   T19 │   T17 │   T5  │   T10 │   T18 │   T9  │   T3  │   T0  │   T6  │   T1  │   T2  │   T6  │   T3  │   T1  │   T2  │   T14 │   T8  │   T7  │
+│ Empleado 8  │   T16 │   T16 │   T7  │   T5  │   T15 │   T6  │   T13 │   T16 │  REST │   T2  │   T10 │   T11 │   T17 │  REST │   T9  │   T11 │   T15 │  REST │  REST │   T2  │   T14 │   T3  │  REST │   T12 │   T10 │   T3  │   T0  │   T8  │   T11 │   T18 │
+│ Empleado 9  │   T2  │   T12 │   T15 │   T4  │   T9  │   T7  │   T0  │   T13 │   T14 │   T15 │   T5  │   T8  │   T5  │  REST │   T4  │   T6  │   T11 │   T0  │   T4  │   T6  │   T17 │   T0  │   T2  │   T5  │   T18 │   T4  │   T17 │   T0  │  REST │   T5  │
+│ Empleado 10 │   T19 │   T2  │   T2  │   T7  │   T4  │   T10 │   T8  │   T9  │   T13 │   T6  │   T11 │   T13 │   T7  │   T15 │   T6  │   T5  │   T1  │   T19 │   T0  │   T3  │   T19 │   T18 │   T15 │   T2  │   T12 │   T10 │   T8  │   T11 │   T9  │   T16 │
+│ Empleado 11 │   T7  │   T18 │   T11 │   T6  │   T5  │   T14 │   T9  │   T12 │   T6  │   T10 │   T0  │   T15 │   T2  │   T6  │   T10 │   T16 │   T9  │   T11 │   T10 │   T5  │   T15 │   T6  │   T7  │  REST │   T7  │   T12 │   T13 │   T6  │   T1  │   T11 │
+│ Empleado 12 │   T18 │   T1  │   T6  │   T9  │   T13 │   T11 │   T6  │   T2  │   T1  │   T14 │   T19 │   T12 │   T11 │   T0  │   T17 │   T1  │   T5  │   T7  │   T3  │  REST │  REST │   T12 │  REST │   T11 │   T0  │   T18 │   T9  │  REST │   T6  │  REST │
+│ Empleado 13 │   T4  │   T10 │   T12 │   T4  │   T8  │   T12 │   T0  │   T4  │   T5  │   T1  │   T17 │   T9  │   T15 │   T18 │   T3  │   T4  │   T4  │   T16 │   T4  │   T8  │   T4  │   T15 │   T18 │   T9  │   T5  │   T0  │   T4  │   T0  │   T15 │   T13 │
+│ Empleado 14 │   T10 │   T19 │   T2  │   T13 │   T1  │   T1  │   T10 │   T18 │   T19 │   T3  │   T9  │   T4  │   T18 │   T6  │   T7  │   T7  │  REST │   T1  │   T11 │   T7  │  REST │   T16 │   T11 │  REST │  REST │   T9  │   T12 │   T16 │  REST │   T2  │
+│ Empleado 15 │   T12 │   T13 │   T13 │   T12 │   T4  │   T3  │   T7  │   T10 │   T11 │   T0  │   T13 │   T17 │   T4  │   T7  │   T4  │   T13 │   T0  │   T4  │   T6  │   T14 │   T18 │   T8  │   T16 │   T0  │   T6  │   T14 │   T10 │   T4  │   T12 │   T17 │
+│ Empleado 16 │   T3  │   T3  │   T16 │   T8  │   T11 │   T1  │   T3  │   T3  │   T3  │   T18 │   T6  │   T6  │   T13 │   T13 │  REST │   T8  │   T3  │   T12 │   T3  │   T17 │   T10 │   T16 │   T12 │   T19 │   T15 │   T11 │  REST │   T13 │   T14 │   T10 │
+│ Empleado 17 │   T14 │  REST │   T17 │   T6  │   T18 │   T17 │  REST │   T13 │   T17 │   T12 │   T15 │   T0  │   T7  │   T0  │   T11 │   T14 │   T3  │   T6  │   T6  │   T18 │   T0  │   T0  │   T13 │   T1  │   T8  │  REST │  REST │   T7  │   T17 │  REST │
+│ Empleado 18 │   T0  │   T19 │   T15 │   T14 │  REST │   T13 │   T4  │   T8  │   T18 │   T15 │   T6  │   T14 │   T3  │   T9  │   T3  │   T0  │   T19 │   T15 │   T9  │   T11 │   T13 │   T4  │   T10 │   T16 │   T19 │   T13 │  REST │   T12 │   T16 │  REST │
+│ Empleado 19 │   T2  │   T5  │   T18 │   T16 │   T5  │   T18 │   T2  │   T2  │   T7  │   T16 │   T10 │   T2  │   T12 │   T2  │   T18 │   T9  │   T16 │   T3  │   T16 │   T15 │   T2  │   T19 │   T17 │   T10 │   T2  │   T5  │   T5  │   T2  │   T7  │   T5  │
+│ Empleado 20 │   T19 │  REST │   T19 │   T4  │  REST │   T1  │   T14 │   T14 │   T0  │   T6  │   T16 │  REST │  REST │   T1  │   T15 │   T19 │   T8  │   T2  │   T17 │   T1  │   T1  │   T13 │   T1  │   T7  │   T6  │   T19 │   T15 │   T6  │   T6  │  REST │
+│ Empleado 21 │   T3  │   T11 │   T0  │   T2  │   T3  │  REST │   T1  │   T3  │   T0  │  REST │   T0  │   T7  │   T14 │   T11 │   T1  │   T15 │   T13 │   T17 │   T2  │   T3  │   T0  │   T0  │   T13 │  REST │  REST │  REST │   T16 │   T1  │   T19 │   T8  │
+│ Empleado 22 │   T0  │   T14 │   T7  │   T10 │   T2  │  REST │   T17 │   T15 │   T12 │   T4  │   T5  │   T17 │   T12 │   T13 │   T8  │   T0  │   T14 │   T13 │   T18 │   T2  │   T3  │   T13 │   T3  │   T11 │   T13 │   T5  │  REST │  REST │  REST │  REST │
+│ Empleado 23 │   T7  │   T7  │   T12 │   T7  │   T19 │   T7  │   T8  │   T7  │   T4  │   T11 │   T7  │   T18 │   T3  │   T16 │   T13 │   T7  │   T4  │   T18 │   T7  │   T4  │   T7  │   T8  │   T7  │   T14 │   T17 │   T7  │   T7  │   T4  │   T7  │  REST │
+│ Empleado 24 │  REST │   T17 │   T5  │   T17 │   T14 │  REST │   T2  │   T9  │   T17 │   T7  │   T2  │   T16 │   T8  │   T19 │   T1  │   T4  │   T17 │   T5  │   T15 │   T3  │   T11 │   T17 │   T9  │   T17 │   T5  │   T1  │   T7  │   T18 │  REST │  REST │
+│ Empleado 25 │   T17 │   T3  │   T14 │   T7  │   T16 │   T15 │   T3  │   T3  │   T3  │   T18 │  REST │   T10 │  REST │   T9  │   T2  │   T3  │   T2  │   T7  │   T7  │   T5  │   T1  │   T3  │   T3  │  REST │   T14 │   T7  │   T7  │  REST │  REST │   T9  │
+│ Empleado 26 │   T8  │   T2  │   T9  │   T15 │   T2  │   T4  │   T14 │   T4  │   T2  │   T9  │   T1  │   T4  │  REST │   T14 │   T12 │   T18 │   T19 │   T9  │   T4  │   T19 │   T4  │   T14 │   T19 │   T5  │  REST │   T15 │  REST │   T17 │  REST │   T19 │
+│ Empleado 27 │   T13 │   T8  │   T4  │   T19 │   T4  │   T5  │   T16 │   T5  │   T10 │   T5  │   T4  │   T5  │   T4  │   T5  │   T4  │   T12 │   T17 │   T4  │   T5  │   T12 │   T5  │   T4  │   T5  │   T18 │   T5  │   T4  │   T18 │   T15 │   T5  │   T4  │
+│ Empleado 28 │   T4  │   T9  │   T9  │   T4  │   T17 │   T19 │   T18 │   T19 │   T9  │   T4  │   T18 │   T4  │   T9  │   T4  │   T19 │   T3  │   T4  │   T9  │   T12 │   T9  │   T16 │   T5  │   T4  │   T9  │   T4  │   T17 │   T4  │   T9  │   T4  │   T14 │
+│ Empleado 29 │   T6  │   T3  │   T18 │   T18 │   T6  │   T5  │   T3  │  REST │   T15 │   T15 │   T10 │   T19 │   T3  │   T0  │   T1  │   T6  │   T7  │   T18 │   T3  │   T6  │   T5  │   T14 │   T0  │   T4  │   T16 │  REST │  REST │  REST │  REST │   T12 │
+└─────────────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+Función objetivo: 66715
+Restricción descansos: Ok
+Restricción turnos: Ok
+
+=== Instancia de Planificación ===
+
+Días: 30
+Turnos : T0 T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 T13 T14 T15 T16 T17 T18 T19 
+
+Empleados (30):
+  [ 0] Empleado 0  (descansos: 5)
+  [ 1] Empleado 1  (descansos: 5)
+  [ 2] Empleado 2  (descansos: 0)
+  [ 3] Empleado 3  (descansos: 1)
+  [ 4] Empleado 4  (descansos: 4)
+  [ 5] Empleado 5  (descansos: 0)
+  [ 6] Empleado 6  (descansos: 4)
+  [ 7] Empleado 7  (descansos: 0)
+  [ 8] Empleado 8  (descansos: 5)
+  [ 9] Empleado 9  (descansos: 5)
+  [10] Empleado 10 (descansos: 4)
+  [11] Empleado 11 (descansos: 1)
+  [12] Empleado 12 (descansos: 2)
+  [13] Empleado 13 (descansos: 5)
+  [14] Empleado 14 (descansos: 5)
+  [15] Empleado 15 (descansos: 1)
+  [16] Empleado 16 (descansos: 3)
+  [17] Empleado 17 (descansos: 2)
+  [18] Empleado 18 (descansos: 3)
+  [19] Empleado 19 (descansos: 0)
+  [20] Empleado 20 (descansos: 0)
+  [21] Empleado 21 (descansos: 1)
+  [22] Empleado 22 (descansos: 3)
+  [23] Empleado 23 (descansos: 1)
+  [24] Empleado 24 (descansos: 2)
+  [25] Empleado 25 (descansos: 1)
+  [26] Empleado 26 (descansos: 5)
+  [27] Empleado 27 (descansos: 3)
+  [28] Empleado 28 (descansos: 2)
+  [29] Empleado 29 (descansos: 0)
+
+Mínimos por turno (filas = días, columnas = turnos):
+┌─────────┬────┬────┬────┬────┬────┬────┬────┬────┬────┬────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┐
+│         │ T0 │ T1 │ T2 │ T3 │ T4 │ T5 │ T6 │ T7 │ T8 │ T9 │ T10 │ T11 │ T12 │ T13 │ T14 │ T15 │ T16 │ T17 │ T18 │ T19 │
+├─────────┼────┼────┼────┼────┼────┼────┼────┼────┼────┼────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┤
+│  Día  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  2 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  3 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  4 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  5 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  6 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  7 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  8 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día  9 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 10 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 11 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 12 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 13 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 14 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 15 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 16 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 17 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 18 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 19 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 20 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 21 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 22 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 23 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 24 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 25 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 26 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 27 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 28 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 29 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+│  Día 30 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │  1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │   1 │
+└─────────┴────┴────┴────┴────┴────┴────┴────┴────┴────┴────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘
+
+
+=== Solución de Planificación ===
+┌─────────────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│             │ Día 1 │ Día 2 │ Día 3 │ Día 4 │ Día 5 │ Día 6 │ Día 7 │ Día 8 │ Día 9 │ Día 10│ Día 11│ Día 12│ Día 13│ Día 14│ Día 15│ Día 16│ Día 17│ Día 18│ Día 19│ Día 20│ Día 21│ Día 22│ Día 23│ Día 24│ Día 25│ Día 26│ Día 27│ Día 28│ Día 29│ Día 30│
+├─────────────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Empleado 0  │   T3  │  REST │   T4  │  REST │   T2  │   T16 │   T9  │   T3  │   T14 │   T2  │   T19 │   T9  │   T5  │   T19 │   T7  │   T11 │   T1  │   T16 │   T7  │   T1  │   T0  │   T2  │  REST │  REST │  REST │   T9  │   T12 │   T6  │   T1  │   T0  │
+│ Empleado 1  │   T1  │   T0  │   T3  │   T4  │   T0  │   T2  │   T7  │   T0  │   T3  │   T1  │   T11 │   T7  │   T4  │   T2  │   T12 │   T1  │   T4  │   T4  │  REST │  REST │   T6  │  REST │  REST │  REST │   T10 │   T5  │   T0  │   T12 │   T11 │   T4  │
+│ Empleado 2  │   T2  │   T2  │   T0  │   T14 │   T5  │   T5  │   T6  │   T5  │   T5  │   T11 │   T2  │   T3  │   T7  │   T4  │   T0  │   T3  │   T2  │   T5  │   T12 │   T15 │   T5  │   T9  │   T2  │   T2  │   T19 │   T1  │   T3  │   T8  │   T0  │   T9  │
+│ Empleado 3  │   T6  │   T6  │   T3  │   T13 │   T19 │   T4  │   T2  │   T17 │   T1  │   T3  │   T10 │   T0  │   T3  │   T5  │   T4  │   T7  │   T6  │   T0  │   T13 │   T0  │   T2  │   T11 │   T14 │   T0  │   T2  │   T13 │  REST │   T5  │   T3  │   T19 │
+│ Empleado 4  │  REST │   T3  │   T2  │   T2  │   T7  │   T15 │   T16 │   T2  │  REST │   T5  │   T4  │   T18 │   T0  │   T0  │   T6  │  REST │   T0  │   T12 │   T2  │   T11 │   T1  │   T5  │   T1  │   T13 │   T6  │   T2  │   T0  │  REST │   T4  │   T7  │
+│ Empleado 5  │   T0  │   T18 │   T7  │   T1  │   T10 │   T3  │   T18 │   T6  │   T6  │   T8  │   T7  │   T8  │   T12 │   T18 │   T18 │   T15 │   T6  │   T15 │   T6  │   T18 │   T3  │   T4  │   T3  │   T9  │   T7  │   T12 │   T6  │   T2  │   T7  │   T18 │
+│ Empleado 6  │   T10 │  REST │   T1  │   T8  │   T9  │   T0  │   T5  │   T3  │   T7  │  REST │   T10 │   T13 │   T1  │   T14 │   T19 │   T4  │   T5  │   T9  │   T4  │  REST │   T8  │   T14 │   T0  │   T7  │   T3  │   T13 │   T3  │   T0  │   T12 │  REST │
+│ Empleado 7  │   T7  │   T16 │   T6  │   T9  │   T1  │   T0  │   T1  │   T1  │   T9  │   T13 │   T5  │   T4  │   T6  │   T7  │   T15 │   T6  │   T9  │   T7  │   T1  │   T13 │   T11 │   T1  │   T4  │   T8  │   T11 │   T0  │   T2  │   T3  │   T10 │   T3  │
+│ Empleado 8  │   T11 │   T7  │   T15 │   T3  │   T6  │   T6  │   T10 │   T4  │   T19 │   T17 │   T12 │   T12 │   T9  │   T8  │   T3  │   T12 │   T10 │   T3  │   T8  │   T17 │  REST │  REST │   T11 │  REST │   T8  │  REST │   T8  │  REST │   T9  │   T17 │
+│ Empleado 9  │   T9  │   T12 │   T10 │   T15 │   T0  │   T0  │   T11 │   T14 │   T10 │   T8  │   T4  │   T11 │   T10 │   T9  │   T13 │   T8  │   T7  │  REST │   T9  │   T3  │   T9  │  REST │   T10 │  REST │  REST │   T8  │   T15 │   T10 │  REST │   T2  │
+│ Empleado 10 │  REST │   T1  │   T14 │   T16 │   T18 │   T10 │   T13 │   T7  │   T6  │   T6  │   T0  │  REST │   T3  │   T11 │   T1  │   T3  │   T3  │   T11 │   T5  │   T19 │   T7  │   T10 │   T13 │  REST │   T9  │   T3  │  REST │   T1  │   T2  │   T6  │
+│ Empleado 11 │   T4  │   T2  │   T9  │   T7  │   T2  │   T9  │   T0  │   T1  │   T11 │   T2  │   T9  │   T6  │   T12 │   T15 │   T8  │   T1  │   T2  │   T13 │   T13 │   T2  │   T0  │   T15 │   T9  │   T11 │   T2  │   T14 │   T13 │   T4  │  REST │   T13 │
+│ Empleado 12 │   T4  │   T15 │   T8  │   T3  │   T14 │  REST │   T8  │   T16 │   T0  │   T0  │   T3  │   T4  │   T16 │   T0  │   T10 │   T14 │   T12 │   T4  │   T4  │   T16 │   T12 │   T6  │   T4  │   T15 │   T5  │   T16 │   T4  │   T15 │   T7  │  REST │
+│ Empleado 13 │   T2  │   T8  │   T14 │   T11 │   T6  │   T0  │  REST │   T19 │   T18 │   T19 │   T15 │   T1  │   T4  │   T16 │   T10 │   T11 │   T13 │  REST │   T15 │   T5  │   T10 │  REST │  REST │   T5  │   T13 │   T17 │   T9  │   T11 │  REST │   T12 │
+│ Empleado 14 │   T15 │   T5  │   T12 │  REST │   T17 │   T7  │   T17 │   T12 │   T14 │   T14 │   T14 │   T5  │   T6  │   T1  │   T1  │   T5  │   T14 │   T6  │   T14 │   T8  │  REST │   T6  │  REST │  REST │   T14 │   T18 │   T11 │   T7  │  REST │   T5  │
+│ Empleado 15 │   T13 │   T2  │   T13 │   T14 │   T13 │   T1  │   T12 │   T1  │   T2  │   T16 │   T8  │   T17 │  REST │   T6  │   T5  │   T1  │   T19 │   T10 │   T11 │   T5  │   T18 │   T13 │   T19 │   T2  │   T4  │   T7  │   T14 │   T17 │   T5  │   T13 │
+│ Empleado 16 │   T7  │   T19 │   T18 │   T17 │   T12 │   T19 │   T4  │   T8  │   T11 │   T8  │   T17 │   T14 │   T17 │  REST │   T9  │   T18 │   T3  │   T6  │   T2  │  REST │   T4  │   T0  │   T6  │   T18 │  REST │   T19 │   T1  │   T9  │   T6  │   T11 │
+│ Empleado 17 │   T16 │  REST │   T5  │   T2  │   T14 │   T12 │   T3  │   T18 │   T2  │   T7  │   T4  │   T3  │   T15 │   T3  │   T14 │   T3  │   T16 │   T5  │   T17 │   T14 │   T13 │   T3  │   T3  │   T1  │   T12 │   T2  │   T5  │   T3  │   T13 │  REST │
+│ Empleado 18 │   T12 │   T17 │   T17 │   T9  │   T2  │   T8  │   T4  │   T1  │   T13 │   T15 │   T13 │   T0  │   T8  │   T13 │   T7  │   T13 │   T15 │   T19 │   T16 │   T14 │   T8  │   T17 │   T3  │   T19 │  REST │  REST │   T16 │   T18 │   T14 │  REST │
+│ Empleado 19 │   T12 │   T10 │   T10 │   T0  │   T16 │   T18 │   T14 │   T13 │   T4  │   T18 │   T16 │   T12 │   T13 │   T12 │   T17 │   T0  │   T8  │   T10 │   T12 │   T9  │   T14 │   T8  │   T15 │   T10 │   T12 │   T10 │   T19 │   T16 │   T8  │   T10 │
+│ Empleado 20 │   T19 │   T11 │   T7  │   T19 │   T7  │   T17 │   T7  │   T9  │   T15 │   T12 │   T1  │   T19 │   T14 │   T12 │   T2  │   T16 │   T11 │   T17 │   T19 │   T10 │   T19 │   T7  │   T16 │   T12 │   T19 │   T7  │   T17 │   T14 │   T19 │   T7  │
+│ Empleado 21 │   T2  │   T14 │  REST │   T2  │   T2  │   T11 │   T19 │   T15 │   T12 │   T4  │   T18 │   T16 │   T2  │   T2  │   T3  │   T9  │   T18 │   T3  │   T2  │   T12 │   T11 │   T18 │   T17 │   T16 │   T17 │   T0  │   T2  │   T2  │   T0  │   T15 │
+│ Empleado 22 │   T17 │   T10 │   T18 │   T12 │   T8  │   T18 │   T5  │   T0  │   T16 │   T18 │   T2  │   T8  │   T19 │  REST │   T7  │   T17 │   T10 │   T18 │   T18 │   T8  │   T15 │   T5  │   T0  │   T17 │   T18 │  REST │   T15 │  REST │   T15 │   T1  │
+│ Empleado 23 │   T14 │   T4  │   T5  │   T5  │   T4  │   T14 │   T10 │   T10 │   T4  │   T10 │   T5  │   T10 │   T11 │   T10 │   T1  │   T10 │   T4  │   T8  │   T10 │   T4  │   T14 │   T19 │   T12 │   T4  │   T16 │   T5  │   T10 │   T13 │   T16 │  REST │
+│ Empleado 24 │   T7  │   T13 │   T0  │   T18 │   T13 │  REST │   T6  │   T7  │   T13 │   T0  │   T18 │   T7  │   T0  │   T17 │  REST │   T7  │   T17 │   T1  │   T7  │   T13 │   T0  │   T6  │   T7  │   T6  │   T0  │   T18 │   T7  │   T13 │   T15 │   T1  │
+│ Empleado 25 │   T18 │   T9  │  REST │   T18 │   T15 │   T18 │   T4  │   T18 │   T8  │   T18 │   T3  │   T15 │   T18 │   T5  │   T0  │   T19 │   T3  │   T18 │   T0  │   T2  │   T17 │   T12 │   T18 │   T3  │   T18 │   T3  │   T18 │   T3  │   T7  │   T14 │
+│ Empleado 26 │   T5  │   T6  │   T10 │   T10 │   T2  │   T16 │   T4  │   T2  │   T17 │   T9  │   T1  │   T1  │   T1  │   T1  │   T16 │   T2  │   T6  │   T10 │   T3  │   T2  │   T16 │   T16 │   T2  │  REST │  REST │   T11 │  REST │   T19 │  REST │  REST │
+│ Empleado 27 │   T8  │  REST │   T19 │   T17 │   T11 │   T0  │   T15 │   T8  │   T13 │   T3  │   T17 │   T2  │   T0  │   T1  │   T11 │   T8  │   T5  │   T2  │   T17 │   T11 │   T16 │  REST │   T8  │   T13 │   T15 │   T4  │   T0  │  REST │   T17 │   T16 │
+│ Empleado 28 │   T5  │   T5  │   T11 │   T5  │   T5  │   T13 │   T3  │   T11 │   T5  │   T3  │   T6  │   T5  │   T5  │   T0  │   T7  │   T5  │   T5  │   T9  │   T5  │   T6  │   T13 │   T3  │   T5  │   T5  │   T9  │   T6  │   T5  │  REST │  REST │   T8  │
+│ Empleado 29 │   T2  │   T2  │   T16 │   T6  │   T3  │   T2  │   T3  │   T2  │   T3  │   T2  │   T3  │   T19 │   T3  │   T2  │   T3  │   T2  │   T2  │   T14 │   T3  │   T7  │   T2  │   T3  │   T2  │   T14 │   T1  │   T15 │   T2  │   T3  │   T18 │   T3  │
+└─────────────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+Función objetivo: 66685
+Restricción descansos: Ok
+Restricción turnos: Ok
+
+=== Instancia de Planificación ===
+
+Días: 7
+Turnos : T0 T1 T2 T3 T4 T5 
+
+Empleados (10):
+  [ 0] Empleado 0  (descansos: 1)
+  [ 1] Empleado 1  (descansos: 0)
+  [ 2] Empleado 2  (descansos: 2)
+  [ 3] Empleado 3  (descansos: 1)
+  [ 4] Empleado 4  (descansos: 0)
+  [ 5] Empleado 5  (descansos: 0)
+  [ 6] Empleado 6  (descansos: 0)
+  [ 7] Empleado 7  (descansos: 2)
+  [ 8] Empleado 8  (descansos: 2)
+  [ 9] Empleado 9  (descansos: 0)
+
+Mínimos por turno (filas = días, columnas = turnos):
+┌─────────┬────┬────┬────┬────┬────┬────┐
+│         │ T0 │ T1 │ T2 │ T3 │ T4 │ T5 │
+├─────────┼────┼────┼────┼────┼────┼────┤
+│  Día  1 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  2 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  3 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  4 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  5 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  6 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  7 │  1 │  1 │  1 │  1 │  1 │  1 │
+└─────────┴────┴────┴────┴────┴────┴────┘
+
+
+=== Solución de Planificación ===
+┌─────────────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│             │ Día 1 │ Día 2 │ Día 3 │ Día 4 │ Día 5 │ Día 6 │ Día 7 │
+├─────────────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Empleado 0  │  REST │   T0  │   T0  │   T3  │   T1  │   T3  │   T3  │
+│ Empleado 1  │   T0  │   T3  │   T2  │   T0  │   T3  │   T4  │   T3  │
+│ Empleado 2  │   T4  │   T3  │   T3  │  REST │   T0  │  REST │   T4  │
+│ Empleado 3  │   T2  │   T5  │   T4  │   T5  │   T5  │   T0  │  REST │
+│ Empleado 4  │   T5  │   T4  │   T1  │   T4  │   T5  │   T1  │   T2  │
+│ Empleado 5  │   T1  │   T1  │   T4  │   T1  │   T2  │   T5  │   T1  │
+│ Empleado 6  │   T3  │   T2  │   T5  │   T3  │   T2  │   T3  │   T2  │
+│ Empleado 7  │   T1  │   T2  │  REST │   T3  │   T2  │   T2  │  REST │
+│ Empleado 8  │   T1  │   T1  │  REST │   T2  │   T4  │  REST │   T5  │
+│ Empleado 9  │   T0  │   T4  │   T4  │   T0  │   T4  │   T0  │   T0  │
+└─────────────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+Función objetivo: 4664
+Restricción descansos: Ok
+Restricción turnos: Ok
+
+=== Instancia de Planificación ===
+
+Días: 7
+Turnos : T0 T1 T2 T3 T4 T5 
+
+Empleados (10):
+  [ 0] Empleado 0  (descansos: 0)
+  [ 1] Empleado 1  (descansos: 2)
+  [ 2] Empleado 2  (descansos: 2)
+  [ 3] Empleado 3  (descansos: 0)
+  [ 4] Empleado 4  (descansos: 1)
+  [ 5] Empleado 5  (descansos: 1)
+  [ 6] Empleado 6  (descansos: 2)
+  [ 7] Empleado 7  (descansos: 1)
+  [ 8] Empleado 8  (descansos: 1)
+  [ 9] Empleado 9  (descansos: 1)
+
+Mínimos por turno (filas = días, columnas = turnos):
+┌─────────┬────┬────┬────┬────┬────┬────┐
+│         │ T0 │ T1 │ T2 │ T3 │ T4 │ T5 │
+├─────────┼────┼────┼────┼────┼────┼────┤
+│  Día  1 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  2 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  3 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  4 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  5 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  6 │  1 │  1 │  1 │  1 │  1 │  1 │
+│  Día  7 │  1 │  1 │  1 │  1 │  1 │  1 │
+└─────────┴────┴────┴────┴────┴────┴────┘
+
+
+=== Solución de Planificación ===
+┌─────────────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│             │ Día 1 │ Día 2 │ Día 3 │ Día 4 │ Día 5 │ Día 6 │ Día 7 │
+├─────────────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Empleado 0  │   T4  │   T5  │   T1  │   T0  │   T0  │   T0  │   T4  │
+│ Empleado 1  │   T1  │   T4  │  REST │   T4  │   T1  │   T2  │  REST │
+│ Empleado 2  │   T3  │   T1  │   T0  │  REST │  REST │   T4  │   T5  │
+│ Empleado 3  │   T2  │   T0  │   T0  │   T2  │   T3  │   T1  │   T0  │
+│ Empleado 4  │   T1  │   T2  │   T4  │   T1  │  REST │   T1  │   T1  │
+│ Empleado 5  │   T3  │  REST │   T3  │   T5  │   T2  │   T5  │   T2  │
+│ Empleado 6  │   T1  │  REST │   T2  │   T3  │   T4  │   T3  │  REST │
+│ Empleado 7  │   T0  │   T5  │  REST │   T4  │   T5  │   T3  │   T3  │
+│ Empleado 8  │   T5  │  REST │   T4  │   T3  │   T1  │   T4  │   T1  │
+│ Empleado 9  │  REST │   T3  │   T5  │   T2  │   T3  │   T3  │   T3  │
+└─────────────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+Función objetivo: 4648
+Restricción descansos: Ok
+Restricción turnos: Ok
+
+=== Instancia de Planificación ===
+
+Días: 7
+Turnos : T0 T1 T2 
+
+Empleados (5):
+  [ 0] Empleado 0  (descansos: 0)
+  [ 1] Empleado 1  (descansos: 2)
+  [ 2] Empleado 2  (descansos: 2)
+  [ 3] Empleado 3  (descansos: 1)
+  [ 4] Empleado 4  (descansos: 1)
+
+Mínimos por turno (filas = días, columnas = turnos):
+┌─────────┬────┬────┬────┐
+│         │ T0 │ T1 │ T2 │
+├─────────┼────┼────┼────┤
+│  Día  1 │  1 │  1 │  1 │
+│  Día  2 │  1 │  1 │  1 │
+│  Día  3 │  1 │  1 │  1 │
+│  Día  4 │  1 │  1 │  1 │
+│  Día  5 │  1 │  1 │  1 │
+│  Día  6 │  1 │  1 │  1 │
+│  Día  7 │  1 │  1 │  1 │
+└─────────┴────┴────┴────┘
+
+
+=== Solución de Planificación ===
+┌─────────────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│             │ Día 1 │ Día 2 │ Día 3 │ Día 4 │ Día 5 │ Día 6 │ Día 7 │
+├─────────────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Empleado 0  │   T2  │   T2  │   T1  │   T1  │   T2  │   T2  │   T2  │
+│ Empleado 1  │   T1  │   T0  │   T1  │   T2  │  REST │  REST │   T1  │
+│ Empleado 2  │   T2  │   T1  │   T2  │  REST │   T1  │   T1  │  REST │
+│ Empleado 3  │   T1  │   T1  │   T1  │   T0  │   T0  │  REST │   T0  │
+│ Empleado 4  │   T0  │   T2  │   T0  │  REST │   T2  │   T0  │   T0  │
+└─────────────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+Función objetivo: 2308
+Restricción descansos: Ok
+Restricción turnos: Ok
+
+=== Instancia de Planificación ===
+
+Días: 7
+Turnos : T0 T1 T2 
+
+Empleados (5):
+  [ 0] Empleado 0  (descansos: 1)
+  [ 1] Empleado 1  (descansos: 2)
+  [ 2] Empleado 2  (descansos: 2)
+  [ 3] Empleado 3  (descansos: 2)
+  [ 4] Empleado 4  (descansos: 2)
+
+Mínimos por turno (filas = días, columnas = turnos):
+┌─────────┬────┬────┬────┐
+│         │ T0 │ T1 │ T2 │
+├─────────┼────┼────┼────┤
+│  Día  1 │  1 │  1 │  1 │
+│  Día  2 │  1 │  1 │  1 │
+│  Día  3 │  1 │  1 │  1 │
+│  Día  4 │  1 │  1 │  1 │
+│  Día  5 │  1 │  1 │  1 │
+│  Día  6 │  1 │  1 │  1 │
+│  Día  7 │  1 │  1 │  1 │
+└─────────┴────┴────┴────┘
+
+
+=== Solución de Planificación ===
+┌─────────────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│             │ Día 1 │ Día 2 │ Día 3 │ Día 4 │ Día 5 │ Día 6 │ Día 7 │
+├─────────────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Empleado 0  │   T0  │   T2  │   T0  │  REST │   T0  │   T2  │   T2  │
+│ Empleado 1  │   T0  │  REST │   T2  │   T0  │   T0  │  REST │   T1  │
+│ Empleado 2  │  REST │   T0  │  REST │   T1  │   T2  │   T0  │   T1  │
+│ Empleado 3  │   T1  │   T0  │   T1  │   T2  │  REST │   T1  │  REST │
+│ Empleado 4  │   T2  │   T1  │   T0  │  REST │   T1  │  REST │   T0  │
+└─────────────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+Función objetivo: 2296
+Restricción descansos: Ok
+Restricción turnos: Ok

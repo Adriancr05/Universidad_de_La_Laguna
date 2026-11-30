@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This network was created in GeNIe Academic, which can be used for academic teaching and research purposes only -->
+<smile version="1.0" id="Network2" numsamples="10000" discsamples="10000">
+	<nodes>
+		<cpt id="Joven">
+			<state id="Sí" />
+			<state id="No" />
+			<probabilities>0.7 0.3</probabilities>
+		</cpt>
+		<cpt id="Se_pierde_antes_de_la_mitad">
+			<state id="Sí" />
+			<state id="No" />
+			<probabilities>0.3 0.7</probabilities>
+		</cpt>
+		<cpt id="Condición_física_al_perderse">
+			<state id="Buena" />
+			<state id="Mala" />
+			<parents>Joven Se_pierde_antes_de_la_mitad</parents>
+			<probabilities>0.8 0.2 0.4 0.6 0.5 0.5 0.1 0.9</probabilities>
+		</cpt>
+		<cpt id="Calor_fuerte">
+			<state id="Sí" />
+			<state id="No" />
+			<probabilities>0.4 0.6</probabilities>
+		</cpt>
+		<cpt id="Condición_física_al_encontrarlo">
+			<state id="Buena" />
+			<state id="Mala" />
+			<parents>Condición_física_al_perderse Calor_fuerte</parents>
+			<probabilities>0.6 0.4 0.9 0.09999999999999998 0.1 0.9 0.4 0.6</probabilities>
+		</cpt>
+		<cpt id="Helicóptero">
+			<state id="Sí" />
+			<state id="No" />
+			<parents>Condición_física_al_encontrarlo</parents>
+			<probabilities>0.01 0.99 0.3 0.7</probabilities>
+		</cpt>
+	</nodes>
+	<extensions>
+		<genie version="1.0" app="GeNIe 5.0.5310.0 ACADEMIC" name="Network2">
+			<node id="Joven">
+				<name>Joven</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>361 209 407 237</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Se_pierde_antes_de_la_mitad">
+				<name>Se pierde antes de la mitad</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>756 208 852 268</position>
+				<barchart active="true" />
+			</node>
+			<node id="Condición_física_al_perderse">
+				<name>Condición física al perderse</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>545 337 637 394</position>
+				<barchart active="true" />
+			</node>
+			<node id="Condición_física_al_encontrarlo">
+				<name>Condición física al encontrarlo</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>548 568 645 628</position>
+				<barchart active="true" />
+			</node>
+			<node id="Helicóptero">
+				<name>Helicóptero</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>564 754 632 796</position>
+				<barchart active="true" />
+			</node>
+			<node id="Calor_fuerte">
+				<name>Calor fuerte</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>318 485 386 525</position>
+				<barchart active="true" />
+			</node>
+			<textbox>
+				<caption>b) La probabilidad de que se necesite un helicóptero si el calor es fuerte, y sus compañeros de excursión dicen que el excursionista perdido es joven y se perdió al final de la\nruta es 21%.\n\nc) La probabilidad de que la condición física al encontrarle sea buena si el calor es fuerte y sus compañeros de excursión dicen que el excursionista perdido es mayor y tenía buena\ncondición física al perderse es 60%.</caption>
+				<font color="000000" name="Arial" size="8" />
+				<position>223 671 421 853</position>
+			</textbox>
+		</genie>
+	</extensions>
+</smile>

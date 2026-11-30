@@ -1,0 +1,105 @@
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Programación de Aplicaciones Interactivas
+ *
+ * @author Adrián Castro Rodríguez
+ * @since May 4 2026
+ * @desc Styles for the Balatro UML class diagram page.
+ */
+
+html, body {
+  background: #111;
+  font-family: 'Courier New', monospace;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 1.4rem;
+  background: #111;
+  border-bottom: 1px solid #222;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #5c068c;
+  letter-spacing: 0.04em;
+}
+
+header a {
+  font-size: 0.8rem;
+  color: #e0e0e0;
+  text-decoration: none;
+  border: 1px solid #e0e0e0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+header a:hover {
+  color: #5c068c;
+  border-color: #5c068c;
+}
+
+h2 {
+  text-align: center;
+  padding: 2rem 1rem 0.5rem;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #e6edf3;
+  margin: 0;
+}
+
+p.subtitle {
+  text-align: center;
+  font-size: 1rem;
+  color: #8b949e;
+  margin: 0 auto 1.5rem;
+}
+
+#diagram {
+  background: transparent;
+  padding: 1rem 2rem 3rem;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+#diagram .mermaid {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+#diagram svg {
+  background: transparent !important;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Mermaid class boxes */
+#diagram .classGroup rect,
+#diagram g.classGroup rect { fill: #2a2a2a !important; stroke: #5c068c !important; }
+
+#diagram .classLabel .label,
+#diagram text.classTitle   { fill: #5c068c !important; font-family: 'Courier New', monospace !important; }
+
+#diagram .classGroup text,
+#diagram .member,
+#diagram .label            { fill: #ccc !important; font-family: 'Courier New', monospace !important; }
+
+#diagram .relation line,
+#diagram path.relation,
+#diagram marker path       { stroke: #5c068c !important; }
+
+#diagram marker            { fill: #5c068c !important; }

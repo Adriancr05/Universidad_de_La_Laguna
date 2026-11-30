@@ -1,0 +1,144 @@
+El algoritmo de ramificación y poda (Branch \& Bound) explora el espacio de búsqueda de forma sistemática, utilizando cotas superior e inferior para podar aquellas ramas que no pueden conducir a una solución mejor que la ya conocida.
+
+\section*{Estructura del árbol de búsqueda}
+
+Cada nodo del árbol representa una solución parcial, definida por un conjunto de puntos ya seleccionados. La raíz del árbol contiene el conjunto vacío. A partir de un nodo con \(k\) puntos seleccionados, se generan nodos hijos añadiendo un nuevo punto no seleccionado previamente, hasta alcanzar el tamaño deseado \(m\).
+
+\section*{Cota inferior}
+
+La cota inferior inicial se obtiene ejecutando el algoritmo voraz descrito en el Capítulo~1. Durante la ejecución del algoritmo de ramificación y poda, la cota inferior se actualiza dinámicamente cada vez que se encuentra una solución completa (con \(m\) puntos) cuya diversidad total supera a la mejor encontrada hasta el momento.
+
+\section*{Cota superior}
+
+Para estimar la máxima diversidad alcanzable desde un nodo parcial, se utiliza una cota superior optimista. Dado un nodo con \(k\) puntos seleccionados y una distancia máxima global entre dos puntos cualquiera del problema:
+
+\[
+D_{\max} = \max_{i,j \in \{1,\dots,n\}} d_{ij}
+\]
+
+La cota superior se calcula considerando tres contribuciones:
+
+\begin{enumerate}
+    \item \textbf{Diversidad actual:} suma de las distancias entre los puntos ya seleccionados en el nodo.
+    \item \textbf{Diversidad futura entre puntos seleccionados y futuros:} como máximo, cada uno de los \(m-k\) puntos que se añadirán contribuirá con \(k\) distancias (una por cada punto ya seleccionado) de valor como máximo \(D_{\max}\).
+    \item \textbf{Diversidad futura entre puntos futuros:} entre los \(m-k\) puntos que se añadirán, se formarán \(\binom{m-k}{2}\) pares, cada uno con distancia máxima \(D_{\max}\).
+\end{enumerate}
+
+Matemáticamente:
+
+\[
+\text{UB} = z_{\text{actual}} + (m-k) \cdot k \cdot D_{\max} + \binom{m-k}{2} \cdot D_{\max}
+\]
+
+donde \(z_{\text{actual}}\) es la suma de distancias entre los puntos ya seleccionados.
+
+Esta cota es \textbf{optimista} (nunca subestima el valor real alcanzable), lo que garantiza la corrección del algoritmo: si \(UB \leq \text{mejor solución conocida}\), el nodo puede podarse de forma segura.
+
+\section*{Estrategia de ramificación}
+
+Se utiliza la estrategia de \textbf{máxima cota superior} (best-first search). Los nodos se almacenan en una cola de prioridad ordenada de mayor a menor cota superior. En cada iteración, se extrae el nodo con mayor cota superior, ya que es el más prometedor para encontrar una solución de alta calidad rápidamente. Esta estrategia permite fortalecer la cota inferior lo antes posible, mejorando la eficiencia de la poda.
+
+\section*{Algoritmo completo}
+
+\begin{algorithm}[H]
+    \SetAlgoLined
+    \KwData{Instancia con $n$ puntos, tamaño de solución $m$}
+    \KwResult{Solución óptima $S^*$}
+    
+    $mejor \leftarrow \text{ejecutar voraz}()$\;
+    $D_{\max} \leftarrow \max_{i,j} d_{ij}$\;
+    $cola \leftarrow \emptyset$\;
+    
+    \For{$i \leftarrow 0$ \KwTo $n-1$}{
+        $UB \leftarrow (m(m-1)/2) \cdot D_{\max}$\;
+        \If{$UB > mejor.\text{diversidad}$}{
+            $nodo \leftarrow \{i\}$ con $z_{\text{actual}} = 0$, $UB$\;
+            $cola.\text{push}(nodo)$\;
+        }
+    }
+    
+    \While{$cola$ no está vacía}{
+        $nodo \leftarrow cola.\text{pop}()$\;
+        \If{$nodo.UB \leq mejor.\text{diversidad}$}{$\text{continue}$\;}
+        \If{$|nodo.\text{puntos}| == m$}{
+            \If{$nodo.z_{\text{actual}} > mejor.\text{diversidad}$}{
+                $mejor \leftarrow nodo$\;
+            }
+            $\text{continue}$\;
+        }
+        
+        \For{cada punto $j$ no en $nodo$}{
+            $z_{\text{hijo}} \leftarrow nodo.z_{\text{actual}} + \sum_{p \in nodo} d_{pj}$\;
+            $UB_{\text{hijo}} \leftarrow \text{calcularCota}(nodo, j, D_{\max}, m)$\;
+            \If{$UB_{\text{hijo}} > mejor.\text{diversidad}$}{
+                $cola.\text{push}(nodo \cup \{j\}, z_{\text{hijo}}, UB_{\text{hijo}})$\;
+            }
+        }
+    }
+    
+    \Return $mejor$\;
+    \caption{Algoritmo de Ramificación y Poda para MDP}
+\end{algorithm}
+
+\section*{Optimizaciones implementadas}
+
+La implementación real incluye las siguientes optimizaciones:
+
+\begin{itemize}
+    \item \textbf{Precálculo de distancias}: La matriz de distancias euclídeas entre todos los pares de puntos se calcula una sola vez al cargar la instancia, evitando recomputaciones redundantes.
+    \item \textbf{Actualización incremental}: La diversidad actual del hijo se calcula a partir de la del padre sumando las distancias entre el nuevo punto y los ya seleccionados, en lugar de recalcular todo el conjunto.
+    \item \textbf{Poda temprana}: Antes de insertar los nodos raíz, se verifica que su cota superior supere la cota inferior inicial.
+\end{itemize}
+
+\section*{Complejidad}
+
+En el peor caso, el algoritmo explora todo el árbol de búsqueda, cuyo número de nodos es \(\sum_{k=0}^{m} \binom{n}{k}\). Sin embargo, la poda reduce drásticamente este número en la práctica, especialmente para valores de \(m\) pequeños o para instancias con puntos bien distribuidos (donde las cotas son más ajustadas).
+
+La complejidad temporal por nodo es \(O(n \cdot K)\) en la implementación ingenua, pero gracias al precálculo de distancias se reduce a \(O(n)\) por nodo (acceso directo a la matriz de distancias).
+
+\newpage
+
+\section*{Experimentación}
+
+\begin{table}[h!]
+    \small
+    \centering
+    \begin{tabular}{lccccccc}
+        \toprule
+        \multicolumn{7}{c}{\textbf{Algoritmo de Ramificación y Poda}} \\
+        \midrule
+        Problema & $n$ & $K$ & $m$ & $z$ & $S$ & \multicolumn{1}{c}{\begin{tabular}{c} CPU \\ (ms) \end{tabular}} & \multicolumn{1}{c}{\begin{tabular}{c} nº de nodos \\ generados \end{tabular}} \\
+        \midrule
+        max\_div\_15\_2 & 15 & 2 & 2 & 11.8592 & \{6, 8\} & 0.024 & 0 \\
+        max\_div\_15\_2 & 15 & 2 & 3 & 27.3727 & \{0, 6, 8\} & 0.968 & 259 \\
+        max\_div\_15\_2 & 15 & 2 & 4 & 49.8268 & \{0, 5, 6, 8\} & 14.908 & 2817 \\
+        max\_div\_15\_2 & 15 & 2 & 5 & 79.1295 & \{0, 3, 5, 6, 8\} & 290.623 & 47019 \\
+        \cmidrule{2-8}
+        max\_div\_20\_2 & 20 & 2 & 2 & 8.51033 & \{17, 18\} & 0.028 & 0 \\
+        max\_div\_20\_2 & 20 & 2 & 3 & 21.9961 & \{8, 17, 18\} & 1.161 & 162 \\
+        max\_div\_20\_2 & 20 & 2 & 4 & 40.0023 & \{1, 2, 8, 18\} & 24.952 & 3550 \\
+        max\_div\_20\_2 & 20 & 2 & 5 & 63.6517 & \{1, 8, 13, 17, 18\} & 454.36 & 64448 \\
+        \cmidrule{2-8}
+        max\_div\_30\_2 & 30 & 2 & 2 & 11.6571 & \{8, 27\} & 0.037 & 0 \\
+        max\_div\_30\_2 & 30 & 2 & 3 & 28.9443 & \{1, 8, 27\} & 2.584 & 412 \\
+        max\_div\_30\_2 & 30 & 2 & 4 & 52.7712 & \{1, 8, 10, 27\} & 64.859 & 8154 \\
+        max\_div\_30\_2 & 30 & 2 & 5 & 80.9102 & \{1, 8, 10, 12, 27\} & 2373.44 & 225036 \\
+        \midrule
+        max\_div\_15\_3 & 15 & 3 & 2 & 13.2732 & \{8, 11\} & 0.025 & 0 \\
+        max\_div\_15\_3 & 15 & 3 & 3 & 31.8685 & \{4, 6, 11\} & 0.935 & 239 \\
+        max\_div\_15\_3 & 15 & 3 & 4 & 59.7638 & \{4, 8, 10, 11\} & 13.248 & 2043 \\
+        max\_div\_15\_3 & 15 & 3 & 5 & 96.0858 & \{3, 4, 8, 11, 13\} & 161.461 & 23831 \\
+        \cmidrule{2-8}
+        max\_div\_20\_3 & 20 & 3 & 2 & 11.8003 & \{12, 13\} & 0.029 & 0 \\
+        max\_div\_20\_3 & 20 & 3 & 3 & 30.8727 & \{7, 12, 13\} & 0.721 & 146 \\
+        max\_div\_20\_3 & 20 & 3 & 4 & 56.6903 & \{2, 12, 13, 16\} & 18.527 & 2706 \\
+        max\_div\_20\_3 & 20 & 3 & 5 & 92.8297 & \{2, 7, 12, 13, 16\} & 160.425 & 21604 \\
+        \cmidrule{2-8}
+        max\_div\_30\_3 & 30 & 3 & 2 & 13.0737 & \{6, 16\} & 0.039 & 0 \\
+        max\_div\_30\_3 & 30 & 3 & 3 & 34.2905 & \{5, 16, 23\} & 2.02 & 358 \\
+        max\_div\_30\_3 & 30 & 3 & 4 & 63.7020 & \{5, 13, 16, 23\} & 48.417 & 5436 \\
+        max\_div\_30\_3 & 30 & 3 & 5 & 99.5920 & \{5, 13, 14, 16, 23\} & 1305.8 & 128964 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Resultados del Algoritmo de Ramificación y Poda.}
+\end{table}

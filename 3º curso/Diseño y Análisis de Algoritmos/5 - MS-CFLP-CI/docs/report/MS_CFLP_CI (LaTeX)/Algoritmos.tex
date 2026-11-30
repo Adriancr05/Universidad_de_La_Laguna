@@ -1,0 +1,136 @@
+%%%%%%%%%%
+El proyecto consiste en diseñar e implementar algoritmos constructivos y basados en búsquedas locales para resolver un conjunto de instancias del MS-CFLP-CI, capaces de encontrar soluciones de alta calidad en tiempos de computación razonables. Se deberá validar que la solución no viole las capacidades ni las restricciones de incompatibilidad.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Instancias e implementaci\'on}
+Las instancias del problema se suministrar\'an en un fichero de texto con el formato mostrado en las instancias proporcionadas.  
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+\subsection*{Mejores soluciones conocidas para las instancias wlp01 a wlp08}
+
+La Tabla \ref{tab:cplex_gurobi} muestra los mejores valores conocidos para las instancias wlp01 a wlp08. Los valores en negrita indican que tanto Cplex como Gurobi alcanzaron la solución óptima.
+
+\begin{table}[h!]
+\centering
+\caption{Resultados de CPLEX y Gurobi}
+\label{tab:cplex_gurobi}
+\begin{tabular}{lrrrr}
+\hline
+\textbf{Instancia} & \textbf{$m$} & \textbf{$n$} & \textbf{CPLEX} & \textbf{Gurobi} \\
+\hline
+wlp01 & 50  & 115  & \textbf{28716}  & \textbf{28716}  \\
+wlp02 & 100 & 253  & \textbf{52952}  & \textbf{52952}  \\
+wlp03 & 150 & 345  & \textbf{64296}  & \textbf{64296}  \\
+wlp04 & 200 & 479  & 84633  & 84633  \\
+wlp05 & 250 & 601  & 107323 & 103857 \\
+wlp06 & 300 & 705  & 115295 & 111654 \\
+wlp07 & 400 & 1012 & 170100 & 162277 \\
+wlp08 & 500 & 1277 & $-$    & 187938 \\
+\hline
+\end{tabular} 
+\end{table}
+
+%%%
+\subsection{Representación de la solución}
+
+Determinar cómo representar las soluciones de manera eficiente, de tal manera que se puedan realizar sobre ellas movimientos de reinserción e intercambio de clientes y apertura, cierre e intercambio de falicilies.
+
+%%%
+
+\section{Algoritmo voraz}
+
+Este algoritmo ha sido propuesto en el trabajo de \cite{Ida2025}.
+
+\begin{algorithm}[H]
+\small
+%\SetTerminology{Algoritmo voraz para el MS-CFLP-CI}
+\SetKwInput{Input}{Entrada}
+\SetKwInput{Output}{Salida}
+
+\Input{Conjunto de instalaciones $F$, conjunto de clientes $I$, demandas $d_i$, capacidades $s_j$, costes de apertura $f_j$, costes de asignación $c_{ij}$, parámetro de holgura $k=5$}
+\Output{Conjunto de instalaciones abiertas $F_{open}$, plan de asignación $x_{ij}$}
+
+%\BlankLine
+\tcp{Fase 1: Selección de Instalaciones}
+Ordenar $F$ en orden ascendente según $f_j$\;
+$D_{total} \leftarrow \sum_{i \in I} d_i$\;
+$CapacidadAcumulada \leftarrow 0$\;
+$F_{open} \leftarrow \emptyset$\;
+
+\ForEach{instalación $j \in F$}{
+    \If{$CapacidadAcumulada < D_{total}$}{
+        $F_{open} \leftarrow F_{open} \cup \{j\}$\;
+        $CapacidadAcumulada \leftarrow CapacidadAcumulada + s_j$\;
+    }
+}
+
+\tcp{Añadir holgura por incompatibilidad}
+$F_{extra} \leftarrow$ seleccionar las siguientes $k$ instalaciones de la lista ordenada no presentes en $F_{open}$\;;
+$F_{open} \leftarrow F_{open} \cup F_{extra}$\;
+
+%\BlankLine
+\tcp{Fase 2: Asignación de Clientes}
+Inicializar capacidades residuales $r_j = s_j$ para todo $j \in F_{open}$\;
+
+Inicializar $clientesEn_j = \emptyset$ para todo $j \in F_{open}$\;
+
+Inicializar $x_{ij} = 0$ para todo $i \in I$, $j \in F_{open}$\;
+
+\ForEach{cliente $i \in I$}{
+    $L_i \leftarrow$ ordenar $F_{open}$ en orden ascendente según $c_{ij}$\;
+    
+    \While{$d_i > 0$}{
+        $j \leftarrow$ siguiente instalación en $L_i$\;
+        
+        \tcp{Verificar compatibilidad: ningún cliente incompatible con $i$ está en $j$}        
+        \If{$\nexists\, \langle i, i' \rangle \in \mathcal{I}$ tal que $i' \in clientesEn_j$}{
+            $q \leftarrow \min(d_i, r_j)$\; 
+            $x_{ij} \leftarrow x_{ij} + \dfrac{q}{d_i}$ (Asignar $q$ unidades de cliente $i$ a instalación $j$)\; 
+            $d_i \leftarrow d_i - q$\; 
+            $r_j \leftarrow r_j - q$\; 
+            $clientesEn_j \leftarrow clientesEn_j \cup \{i\}$\;
+        }
+    }
+}
+
+\tcp{Calcular el coste de la solución construida, $S$}
+$fixedCost \leftarrow \sum_{j \in F_{open}} f_j$\;
+
+$transportCost \leftarrow \sum_{i \in I}\sum_{j \in F_{open}} c_{ij} \cdot d_i \cdot x_{ij}$\;
+
+$totalCost \leftarrow fixedCost + transportCost$\;
+
+Devolver la solución $S$ y su valor de función objetivo, $f(S)$
+
+\caption{Algoritmo voraz para el MS-CFLP-CI}
+\label{Alg:voraz}
+\end{algorithm}
+
+%%%
+\section{Algoritmo GRASP: Fase constructiva}
+
+Diseña e implementa la fase constructiva de GRASP, introduciendo los componentes de aleatoriedad y adaptatividad de dicho algoritmo. El diseño es libre y se valorará el grado de adaptación a las particularidades del problema.
+
+Aquellos estudiantes que tengan dificultades con la definición de un nuevo algoritmo constructivo adaptado al MS-CFLP-CI, pueden optar por incluir algún componente de aleatoriedad al Algortimo voraz \ref{Alg:voraz}.
+
+%%%
+\section{Búsquedas locales}
+
+Se deben implementar las búsquedas locales voraces derivadas de los siguientes movimientos:
+
+\subsection*{Operadores de entorno para MS-CFLP-CI}
+
+Para mejorar la solución de la fase constructiva, se definen los siguientes movimientos:
+
+\begin{itemize}
+    \item \textbf{Shift($i, j_1, j_2$):} (\textbf{Reinserción}) Reasigna una cantidad de demanda del cliente $i$ de la instalación $j_1$ a la $j_2$. Requiere verificar: $r_{j_2} \geq d_i$ y compatibilidad de $i$ con clientes en $j_2$. La cantidad a reasignar puede ser una fracción o la total.
+    \item \textbf{Swap-Clientes($i_1, i_2$):} Intercambia las asignaciones de dos clientes entre sus respectivas instalaciones. Se debe comprobar factibilidad (capacidad disponible e incompatibilidad con otros clientes). Es útil para liberar capacidad sin alterar el total de demanda servida por planta.
+    \item \textbf{Swap-Instalaciones($j_{open}, j_{closed}$):} Cierra una instalación activa y abre una inactiva, reasignando todos los clientes de la primera a la segunda (o a otras abiertas).
+    \item \textbf{Eliminación de Incompatibilidad:} Identifica una instalación con alto coste de transporte y mueve al cliente que causa más bloqueos por incompatibilidad a otra planta, permitiendo una reasignación masiva más eficiente.
+\end{itemize}
+
+
+%%%
+\subsection*{Algoritmo GVNS-RL}
+
+Implementar un algoritmo GVNS en el que la perturbación se realiza mediante la reinserción de un cliente de una instalación a otra y la fase de mejora se realiza mediante un VND con Reinforcement Learning.

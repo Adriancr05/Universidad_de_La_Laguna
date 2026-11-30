@@ -1,0 +1,158 @@
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Programación de Aplicaciones Interactivas
+ *
+ * @author Adrián Castro Rodríguez
+ * @since Apr 7 2026
+ * @desc Ellipse Rendering Styles
+ */
+
+ :root {
+  --bg:       #111111;
+  --surface:  #111111;
+  --border:   #30363d;
+  --accent:   #90fb86;
+  --text:     #e6edf3;
+  --muted:    #8b949e;
+  --error:    #f85149;
+  --panel-h:  56px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Courier New', monospace;
+  overflow: hidden;
+}
+
+#header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--panel-h);
+  padding: 0 1.2rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+#header h1 {
+  font-size: 30px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+#header a {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  transition: border-color 0.2s, color 0.2s;
+}
+#header a:hover { color: var(--accent); border-color: var(--accent); }
+
+#canvasWrapper {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - var(--panel-h) - 56px);
+}
+
+#plotCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+#inputBar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  height: 56px;
+  padding: 0 1.2rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.inputGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.inputGroup label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.inputGroup input {
+  width: 85px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.5rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+/* Quitar las flechitas de los inputs number */
+.inputGroup input[type="number"]::-webkit-inner-spin-button,
+.inputGroup input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Para Firefox */
+.inputGroup input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.inputGroup input:focus { border-color: var(--accent); }
+
+#fnSubmit {
+  background: var(--accent);
+  color: #0d1117;
+  border: none;
+  border-radius: 5px;
+  padding: 0.35rem 1rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+#fnSubmit:hover { opacity: 0.85; }
+
+#fnStatus {
+  font-size: 0.78rem;
+  color: var(--muted);
+  flex: 1;
+}
+#fnStatus.error { color: var(--error); }
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+@media (max-width: 780px) {
+  .inputGroup input { width: 70px; }
+  .inputGroup label { font-size: 0.7rem; }
+  #inputBar { gap: 0.5rem; padding: 0 0.8rem; }
+}

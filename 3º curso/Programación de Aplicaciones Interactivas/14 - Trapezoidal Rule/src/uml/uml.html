@@ -1,0 +1,338 @@
+<!--
+  Universidad de La Laguna
+  Escuela Superior de Ingeniería y Tecnología
+  Grado en Ingeniería Informática
+  Programación de Aplicaciones Interactivas
+
+  @author Adrián Castro Rodríguez
+  @since May 12 2026
+  @desc UML Class Diagram for the Trapezoidal Rule Calculator (MVC architecture).
+-->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Adrián Castro Rodríguez - Integral UML Diagram</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+      html, body {
+        background: #111;
+        font-family: 'Courier New', monospace;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 48px;
+        padding: 0 1.2rem;
+        background: #111;
+        border-bottom: 1px solid #222;
+        flex-shrink: 0;
+      }
+
+      header h1 {
+        margin: 0;
+        padding: 0;
+        font-weight: bold;
+        font-size: 30px;
+        color: #66d85e;
+        letter-spacing: 0.05em;
+      }
+
+      header a {
+        font-size: 0.8rem;
+        color: #e6edf3;
+        text-decoration: none;
+        border: 1px solid #e6edf3;
+        padding: 0.25rem 0.7rem;
+        border-radius: 4px;
+        transition: border-color 0.2s, color 0.2s;
+      }
+
+      header a:hover {
+        color: #66d85e;
+        border-color: #66d85e;
+      }
+
+      h1 {
+        text-align: center;
+        padding: 48px 32px 16px;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 48px;
+        font-weight: 900;
+        color: #e6edf3;
+        margin: 0;
+      }
+
+      p {
+        text-align: center;
+        padding: 0 32px 32px;
+        font-size: 17px;
+        color: #8b949e;
+        font-weight: 300;
+        margin: 0 auto;
+      }
+
+      #main {
+        margin: auto;
+      }
+
+      #diagram {
+        background: transparent;
+        padding: 20px 40px 40px;
+        display: flex;
+        justify-content: center;
+        overflow-x: auto;
+      }
+      
+      #diagram .mermaid {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+      
+      #diagram svg {
+        background: transparent !important;
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+        height: auto;
+      }
+      
+      #diagram .classGroup rect,
+      #diagram g.classGroup rect {
+        fill: #2a2a2a !important;
+        stroke: #66d85e !important;
+      }
+      
+      #diagram .classLabel .label,
+      #diagram text.classTitle {
+        fill: #66d85e !important;
+        font-family: 'Courier New', monospace !important;
+      }
+      
+      #diagram .classGroup text,
+      #diagram .member,
+      #diagram .label {
+        fill: #ccc !important;
+        font-family: 'Courier New', monospace !important;
+      }
+      
+      #diagram .relation line,
+      #diagram path.relation,
+      #diagram marker path {
+        stroke: #66d85e !important;
+      }
+      
+      #diagram marker {
+        fill: #66d85e !important;
+      }
+
+      @media print {
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          color-adjust: exact !important;
+        }
+
+        html, body {
+          background: #111 !important;
+        }
+
+        header {
+          background: #111 !important;
+          border-bottom-color: #222 !important;
+        }
+
+        #diagram svg {
+          background: transparent !important;
+        }
+
+        #diagram .classGroup rect,
+        #diagram g.classGroup rect {
+          fill: #2a2a2a !important;
+          stroke: #66d85e !important;
+        }
+
+        #diagram .classLabel .label,
+        #diagram text.classTitle {
+          fill: #66d85e !important;
+        }
+
+        #diagram .classGroup text,
+        #diagram .member,
+        #diagram .label {
+          fill: #ccc !important;
+        }
+
+        #diagram .relation line,
+        #diagram path.relation,
+        #diagram marker path {
+          stroke: #66d85e !important;
+        }
+
+        #diagram marker {
+          fill: #66d85e !important;
+        }
+      }
+
+      #print-btn {
+        font-size: 0.8rem;
+        color: #e6edf3;
+        background: transparent;
+        border: 1px solid #e6edf3;
+        padding: 0.25rem 0.7rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: 'Courier New', monospace;
+        transition: border-color 0.2s, color 0.2s;
+      }
+
+      #print-btn:hover {
+        color: #66d85e;
+        border-color: #66d85e;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        themeVariables: {
+          primaryColor: '#2a2a2a',
+          primaryTextColor: '#66d85e',
+          primaryBorderColor: '#66d85e',
+          lineColor: '#66d85e',
+          secondaryColor: '#1e1e1e',
+          tertiaryColor: '#1a1a1a',
+          background: '#111',
+          mainBkg: '#2a2a2a',
+          nodeBorder: '#66d85e',
+          clusterBkg: '#1e1e1e',
+          titleColor: '#66d85e',
+          edgeLabelBackground: '#111',
+          attributeBackgroundColorEven: '#222',
+          attributeBackgroundColorOdd: '#2a2a2a',
+          classText: '#ccc',
+          fontFamily: '"Courier New", monospace',
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1>Integral — UML</h1>
+      <a href="../../index.html">⌂ Home</a>
+    </header>
+    <h1>UML Class Diagram</h1>
+    <p>Architecture of the Trapezoidal Rule Calculator following the MVC pattern</p>
+    <div id="main">
+      <div id="diagram">
+        <div class="mermaid">
+          classDiagram
+            direction TB
+
+            class IntegralController {
+              -IntegralModel model
+              -IntegralView view
+              +IntegralController()
+              -render() void
+              -handleUpdate() void
+            }
+
+            class IntegralModel {
+              -string expression
+              -number from
+              -number to
+              -number steps
+              -number result
+              -string error
+              -TrapezoidData[] trapezoids
+              -CurvePoint[] curvePoints
+              +compute(expression, from, to, steps) void
+              +evaluateAt(x) number
+              +getState() IntegralState
+              -sampleCurve() CurvePoint[]
+            }
+
+            class IntegralView {
+              -ControlsRenderer controls
+              -CanvasRenderer canvas
+              -ResultRenderer result
+              +setOnUpdate(cb) void
+              +getValues() object
+              +update(state) void
+            }
+
+            class ControlsRenderer {
+              -HTMLInputElement expressionInput
+              -HTMLInputElement fromInput
+              -HTMLInputElement toInput
+              -HTMLInputElement stepsInput
+              -HTMLButtonElement updateBtn
+              -HTMLParagraphElement errorMsg
+              +ControlsRenderer()
+              +setOnUpdate(cb) void
+              +getValues() object
+              +update(state) void
+            }
+
+            class CanvasRenderer {
+              -HTMLCanvasElement canvas
+              -CanvasRenderingContext2D ctx
+              +CanvasRenderer()
+              +draw(state) void
+              -drawTicks(...) void
+              -generateTicks(min, max, count) number[]
+            }
+
+            class ResultRenderer {
+              -HTMLElement resultValue
+              +ResultRenderer()
+              +update(state) void
+            }
+
+            class IntegralState {
+              &lt;&lt;interface&gt;&gt;
+              +string expression
+              +number from
+              +number to
+              +number steps
+              +number result
+              +string error
+              +TrapezoidData[] trapezoids
+              +CurvePoint[] curvePoints
+            }
+
+            class TrapezoidData {
+              &lt;&lt;interface&gt;&gt;
+              +number x0
+              +number x1
+              +number y0
+              +number y1
+              +number area
+            }
+
+            class CurvePoint {
+              &lt;&lt;interface&gt;&gt;
+              +number x
+              +number y
+            }
+
+            IntegralController *-- IntegralModel
+            IntegralController *-- IntegralView
+            IntegralModel      ..> IntegralState
+            IntegralModel      ..> TrapezoidData
+            IntegralModel      ..> CurvePoint
+            IntegralState      --> TrapezoidData
+            IntegralState      --> CurvePoint
+            IntegralView       *-- ControlsRenderer
+            IntegralView       *-- CanvasRenderer
+            IntegralView       *-- ResultRenderer
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

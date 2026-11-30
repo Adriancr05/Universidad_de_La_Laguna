@@ -1,0 +1,772 @@
+El profesor comenta brevemente el contenido de la práctica. Inicializamos un entorno virtual python y comenzamos la carga de las librerías.
+
+alu0101649931@cc1233:~/Descargas$ source /opt/env-neupy/bin/activate
+(env-neupy) alu0101649931@cc1233:~/Descargas$ python3
+Python 3.8.19 (default, Apr  6 2024, 17:58:10) 
+[GCC 11.4.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> # Library imports
+>>> # ------------
+>>> # Standard scientific Python imports
+>>> # python3 -m pip install matplotlib
+>>> # python3 -m pip install neupy
+>>> # apt-get install python-tk
+>>> import numpy as np
+>>> import matplotlib.pyplot as plt
+>>> import matplotlib.gridspec as gridspec
+>>> 
+>>> # Import from scikit-learn
+>>> # sudo pip install scikit-learn
+>>> from sklearn import datasets
+>>> from sklearn.model_selection import train_test_split
+>>> from sklearn.linear_model import Perceptron
+>>> from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+>>> from sklearn.metrics import roc_curve
+>>> from sklearn.metrics import roc_auc_score
+>>> 
+>>> # Import from NeuPy
+>>> # pip install neupy
+>>> from neupy import algorithms, utils, init
+>>> 
+>>> # Import from datetime
+>>> from datetime import datetime
+
+Cargamos los patrones a utilizar y visualizamos los diez primeros dígitos del conjunto de tests.
+
+>>> # Increase de figure size
+>>> plt.rcParams['figure.dpi'] = 150
+>>> 
+>>> # Patterns load
+>>> # ------------
+>>> # The digits dataset, train set
+>>> digits = np.loadtxt("optdigits.tra", dtype=int, delimiter=',')
+>>> 
+>>> (n_samples, n_features) = digits.shape
+>>> 
+>>> # The digits dataset, test set
+>>> digits_test = datasets.load_digits()
+>>> 
+>>> n_samples_test = len(digits_test.images)
+>>> 
+>>> print(digits_test.DESCR)
+.. _digits_dataset:
+
+Optical recognition of handwritten digits dataset
+--------------------------------------------------
+
+**Data Set Characteristics:**
+
+    :Number of Instances: 1797
+    :Number of Attributes: 64
+    :Attribute Information: 8x8 image of integer pixels in the range 0..16.
+    :Missing Attribute Values: None
+    :Creator: E. Alpaydin (alpaydin '@' boun.edu.tr)
+    :Date: July; 1998
+
+This is a copy of the test set of the UCI ML hand-written digits datasets
+https://archive.ics.uci.edu/ml/datasets/Optical+Recognition+of+Handwritten+Digits
+
+The data set contains images of hand-written digits: 10 classes where
+each class refers to a digit.
+
+Preprocessing programs made available by NIST were used to extract
+normalized bitmaps of handwritten digits from a preprinted form. From a
+total of 43 people, 30 contributed to the training set and different 13
+to the test set. 32x32 bitmaps are divided into nonoverlapping blocks of
+4x4 and the number of on pixels are counted in each block. This generates
+an input matrix of 8x8 where each element is an integer in the range
+0..16. This reduces dimensionality and gives invariance to small
+distortions.
+
+For info on NIST preprocessing routines, see M. D. Garris, J. L. Blue, G.
+T. Candela, D. L. Dimmick, J. Geist, P. J. Grother, S. A. Janet, and C.
+L. Wilson, NIST Form-Based Handprint Recognition System, NISTIR 5469,
+1994.
+
+|details-start|
+**References**
+|details-split|
+
+- C. Kaynak (1995) Methods of Combining Multiple Classifiers and Their
+  Applications to Handwritten Digit Recognition, MSc Thesis, Institute of
+  Graduate Studies in Science and Engineering, Bogazici University.
+- E. Alpaydin, C. Kaynak (1998) Cascading Classifiers, Kybernetika.
+- Ken Tang and Ponnuthurai N. Suganthan and Xi Yao and A. Kai Qin.
+  Linear dimensionalityreduction using relevance weighted LDA. School of
+  Electrical and Electronic Engineering Nanyang Technological University.
+  2005.
+- Claudio Gentile. A New Approximate Maximal Margin Classification
+  Algorithm. NIPS. 2000.
+
+|details-end|
+>>> 
+>>> # Data visualization
+>>> # ------------
+>>> # have a look at the first test images
+>>> n_img_plt = 10
+>>> 
+>>> print("Showing first %d digit images" % n_img_plt)
+Showing first 10 digit images
+>>> 
+>>> _, axes = plt.subplots(2, n_img_plt//2)
+>>> images_and_labels = list(zip(digits_test.images[:n_img_plt], digits_test.target[:n_img_plt]))
+>>> for ax, (image, label) in zip(np.concatenate(axes), images_and_labels):
+...     ax.set_axis_off()
+...     _ = ax.imshow(image, cmap=plt.cm.gray_r, interpolation='nearest')
+...     _ = ax.set_title('real: %i' % label)
+... 
+>>> plt.show()
+
+Particionamos los datos para obtener tres conjuntos: entrenamiento, validación y testeo.
+
+>>> # Data preprocessing
+>>> # ------------
+>>> train_size = 0.75
+>>> test_size = 1 - train_size
+>>> 
+>>> print("Preprocessing data, %d%% for training and %d%% for validation" % (train_size * 100, test_size * 100))
+Preprocessing data, 75% for training and 25% for validation
+>>> 
+>>> # inputs and flatten images
+>>> patterns_input = digits[:, :n_features-1]
+>>> input_test = digits_test.images.reshape((n_samples_test, -1))
+>>> 
+>>> # targets
+>>> patterns_target = digits[:, -1]
+>>> target_test = digits_test.target
+>>> 
+>>> # Split and shuffle patterns
+>>> input_train, input_valid, target_train, target_valid = train_test_split(
+...     patterns_input, patterns_target, train_size=train_size, test_size=test_size,
+...     random_state=0, shuffle=True)
+>>> 
+>>> # Print data sets cardinality
+>>> print("Number of patterns in train set: %d" % len(target_train))
+Number of patterns in train set: 2867
+>>> print("Number of patterns in valid set: %d" % len(target_valid))
+Number of patterns in valid set: 956
+>>> print("Number of patterns in test set: %d" % len(target_test))
+Number of patterns in test set: 1797
+
+Entrenamos un primer modelo SOM y visualizamos la trayectoria del mean_absolute_error, así como el mapa general.
+
+>>> # Modeling SOM
+>>> # ------------
+>>> max_iter_som = 25
+>>> grid_height = 20
+>>> grid_width = 20
+>>> distance = 'euclid'
+>>> learning_radius = 5
+>>> step = 0.5
+>>> reduce_step_after = max_iter_som - 5
+>>> std = 1.0
+>>> reduce_std_after = max_iter_som - 5
+>>> weight = init.Normal()
+>>> 
+>>> print("Learning %dx%d SOM with %d maximum number of iterations and ..." % (grid_height, grid_width, max_iter_som))
+Learning 20x20 SOM with 25 maximum number of iterations and ...
+>>> 
+>>> now = datetime.now()
+>>> # Random generator seed for NeuPy
+>>> # utils.reproducible(0)
+>>> 
+>>> sofm = algorithms.SOFM(
+...     n_inputs = input_train.shape[1],
+...     features_grid = (grid_height, grid_width),
+...     distance = distance,
+...     weight = weight,
+...     learning_radius = learning_radius,
+...     reduce_radius_after = max_iter_som // learning_radius,  # 0 radius at end
+...     step = step,
+...     reduce_step_after = reduce_step_after,
+...     std = std,
+...     reduce_std_after = reduce_std_after,
+...     shuffle_data = False,
+...     verbose = True,
+... )
+
+Main information
+
+[ALGORITHM] SOFM
+
+[OPTION] verbose = True
+[OPTION] epoch_end_signal = None
+[OPTION] show_epoch = 1
+[OPTION] shuffle_data = False
+[OPTION] step = 0.5
+[OPTION] train_end_signal = None
+[OPTION] n_inputs = 64
+[OPTION] distance = euclid
+[OPTION] features_grid = [20, 20]
+[OPTION] grid_type = rect
+[OPTION] learning_radius = 5
+[OPTION] n_outputs = None
+[OPTION] reduce_radius_after = 5
+[OPTION] reduce_std_after = 20
+[OPTION] reduce_step_after = 20
+[OPTION] std = 1.0
+[OPTION] weight = Normal(mean=0, std=0.01)
+
+>>> 
+>>> sofm.train(input_train, epochs=max_iter_som)
+
+Start training
+
+[TRAINING DATA] shapes: (2867, 64)
+[TRAINING] Total epochs: 25
+
+---------------------------------------------------------
+|    Epoch    |  Train err  |  Valid err  |    Time     |
+---------------------------------------------------------
+|           1 |      2.5818 |           - |      828 ms |
+|           2 |      2.5259 |           - |      820 ms |
+|           3 |      2.4915 |           - |      819 ms |
+|           4 |      2.4767 |           - |      860 ms |
+|           5 |      2.3045 |           - |      803 ms |
+|           6 |      2.3009 |           - |      798 ms |
+|           7 |      2.3087 |           - |      795 ms |
+|           8 |      2.2887 |           - |      799 ms |
+|           9 |      2.2836 |           - |      808 ms |
+|          10 |      2.1191 |           - |      800 ms |
+|          11 |      2.1071 |           - |      796 ms |
+|          12 |      2.0987 |           - |      794 ms |
+|          13 |       2.106 |           - |      791 ms |
+|          14 |      2.0977 |           - |      793 ms |
+|          15 |       1.891 |           - |      764 ms |
+|          16 |      1.8848 |           - |      767 ms |
+|          17 |      1.8764 |           - |      768 ms |
+|          18 |      1.8772 |           - |      770 ms |
+|          19 |      1.8746 |           - |      769 ms |
+|          20 |      1.6625 |           - |      750 ms |
+|          21 |      1.6554 |           - |      750 ms |
+|          22 |      1.6495 |           - |      749 ms |
+|          23 |      1.6516 |           - |      749 ms |
+|          24 |      1.6542 |           - |      751 ms |
+|          25 |      1.2821 |           - |      728 ms |
+---------------------------------------------------------
+
+>>> sofm_output_train = sofm.predict(input_train)
+>>> sofm_output_valid = sofm.predict(input_valid)
+>>> print("Number of seconds for training: %d" % (datetime.now() - now).total_seconds())
+Number of seconds for training: 22
+>>>  
+>>> # Show results
+>>> print("Visualizing the Mean Absolute Error Trajectory")
+Visualizing the Mean Absolute Error Trajectory
+>>> # plt.plot(range(1, len(sofm.errors.train)+1), sofm.errors.train)
+>>> plt.plot(range(1, len(sofm.errors)+1), sofm.errors)
+[<matplotlib.lines.Line2D object at 0x7bdc40513fa0>]
+>>> plt.xlabel('number of iterations')
+Text(0.5, 0, 'number of iterations')
+>>> plt.ylabel('MAE')
+Text(0, 0.5, 'MAE')
+>>> plt.show()
+>>> 
+>>> 
+>>> # Prototypes visualization
+>>> # ------------
+>>> # have a look at the grid
+>>> def plot_prototypes_grid(grid_height, grid_width, weight, labels=[]):
+...     """
+...     Visualization prototypes of SOM grid and labels
+...     """
+...     print("Building visualization of prototypes grid ...")
+...     grid = gridspec.GridSpec(grid_height, grid_width)
+...     grid.update(wspace=0, hspace=0)
+...     for row_id in range(grid_height):
+...         print("Progress: {:.2%}".format(row_id / grid_height))
+...         for col_id in range(grid_width):
+...             index = row_id * grid_width + col_id
+...             sample = weight[:,index]
+...             _ = plt.subplot(grid[index])
+...             _ = plt.imshow(sample.reshape((8, 8)), cmap='Greys')
+...             if len(labels):
+...                 _ = plt.text(0, 0, labels[index], color='r', fontsize=8)
+...             _ = plt.axis('off')
+...     plt.show()
+... 
+>>> plot_prototypes_grid(grid_height, grid_width, sofm.weight)
+Building visualization of prototypes grid ...
+Progress: 0.00%
+Progress: 5.00%
+Progress: 10.00%
+Progress: 15.00%
+Progress: 20.00%
+Progress: 25.00%
+Progress: 30.00%
+Progress: 35.00%
+Progress: 40.00%
+Progress: 45.00%
+Progress: 50.00%
+Progress: 55.00%
+Progress: 60.00%
+Progress: 65.00%
+Progress: 70.00%
+Progress: 75.00%
+Progress: 80.00%
+Progress: 85.00%
+Progress: 90.00%
+Progress: 95.00%
+>>> 
+
+Con las salidas del SOM entrenamos un Perceptrón Simple y mostramos resultados iniciales y mapa SOM etiquetado.
+
+>>> # Modeling Perceptron
+>>> # ------------
+>>> # Perceptron use de SOM output (grid array of 0 except winning output).
+>>> # That is, Counterpropagation Network (CPN)
+>>> max_iter_per = 30
+>>> 
+>>> print("Learning a Perceptron with %d maximum number of iterations and ..." % max_iter_per)
+Learning a Perceptron with 30 maximum number of iterations and ...
+>>> 
+>>> per = Perceptron(max_iter=max_iter_per, shuffle=False, verbose=True)
+>>> per.fit(sofm_output_train, target_train)
+-- Epoch 1
+Norm: 14.11, NNZs: 103, Bias: -1.000000, T: 2867, Avg. loss: 0.012208
+Total training time: 0.00 seconds.
+-- Epoch 2
+Norm: 14.59, NNZs: 106, Bias: -1.000000, T: 5734, Avg. loss: 0.000349
+Total training time: 0.00 seconds.
+-- Epoch 3
+Norm: 14.80, NNZs: 107, Bias: -1.000000, T: 8601, Avg. loss: 0.000349
+Total training time: 0.00 seconds.
+-- Epoch 4
+Norm: 15.00, NNZs: 108, Bias: -1.000000, T: 11468, Avg. loss: 0.000349
+Total training time: 0.00 seconds.
+-- Epoch 5
+Norm: 15.20, NNZs: 109, Bias: -1.000000, T: 14335, Avg. loss: 0.000349
+Total training time: 0.01 seconds.
+-- Epoch 6
+Norm: 15.39, NNZs: 110, Bias: -1.000000, T: 17202, Avg. loss: 0.000349
+Total training time: 0.01 seconds.
+-- Epoch 7
+Norm: 15.59, NNZs: 111, Bias: -1.000000, T: 20069, Avg. loss: 0.000349
+Total training time: 0.01 seconds.
+Convergence after 7 epochs took 0.01 seconds
+-- Epoch 1
+Norm: 16.46, NNZs: 116, Bias: -1.000000, T: 2867, Avg. loss: 0.019881
+Total training time: 0.00 seconds.
+
+-- Epoch 1
+Norm: 17.58, NNZs: 140, Bias: -1.000000, T: 2867, Avg. loss: 0.021625
+Total training time: 0.00 seconds.
+-- Epoch 2
+Norm: 19.42, NNZs: 153, Bias: -1.000000, T: 5734, Avg. loss: 0.005581
+Total training time: 0.00 seconds.
+-- Epoch 3
+Norm: 21.05, NNZs: 164, Bias: -1.000000, T: 8601, Avg. loss: 0.005930
+Total training time: 0.00 seconds.
+-- Epoch 4
+Norm: 22.36, NNZs: 173, Bias: -2.000000, T: 11468, Avg. loss: 0.005930
+Total training time: 0.00 seconds.
+-- Epoch 5
+Norm: 22.98, NNZs: 180, Bias: -2.000000, T: 14335, Avg. loss: 0.006976
+Total training time: 0.01 seconds.
+-- Epoch 6
+Norm: 23.54, NNZs: 185, Bias: -2.000000, T: 17202, Avg. loss: 0.007325
+Total training time: 0.01 seconds.
+-- Epoch 7
+Norm: 24.21, NNZs: 189, Bias: -2.000000, T: 20069, Avg. loss: 0.006976
+Total training time: 0.01 seconds.
+Convergence after 7 epochs took 0.01 seconds
+-- Epoch 1
+Norm: 17.64, NNZs: 131, Bias: -1.000000, T: 2867, Avg. loss: 0.025462
+Total training time: 0.00 seconds.
+-- Epoch 2
+Norm: 20.90, NNZs: 152, Bias: -1.000000, T: 5734, Avg. loss: 0.012905
+Total training time: 0.00 seconds.
+-- Epoch 3
+Norm: 22.38, NNZs: 165, Bias: -1.000000, T: 8601, Avg. loss: 0.016045
+Total training time: 0.00 seconds.
+-- Epoch 4
+Norm: 23.43, NNZs: 174, Bias: -1.000000, T: 11468, Avg. loss: 0.016742
+Total training time: 0.01 seconds.
+-- Epoch 5
+Norm: 24.41, NNZs: 182, Bias: -2.000000, T: 14335, Avg. loss: 0.016045
+Total training time: 0.01 seconds.
+-- Epoch 6
+Norm: 25.42, NNZs: 188, Bias: -2.000000, T: 17202, Avg. loss: 0.015696
+Total training time: 0.01 seconds.
+-- Epoch 7
+Norm: 26.19, NNZs: 195, Bias: -2.000000, T: 20069, Avg. loss: 0.016742
+Total training time: 0.01 seconds.
+Convergence after 7 epochs took 0.01 seconds
+Perceptron(max_iter=30, shuffle=False, verbose=True)
+>>> 
+>>> 
+>>> # Intitial results
+>>> # ------------
+>>> print("Printing initial results")
+Printing initial results
+>>> 
+>>> predict_train = per.predict(sofm_output_train)
+>>> predict_valid = per.predict(sofm_output_valid)
+>>> 
+>>> print("Train accuracy: %.3f%%" % (accuracy_score(target_train, predict_train) * 100))
+Train accuracy: 97.698%
+>>> print("Valid accuracy: %.3f%%" % (accuracy_score(target_valid, predict_valid) * 100))
+Valid accuracy: 96.757%
+>>> 
+>>> print("Train confusion matrix:")
+Train confusion matrix:
+>>> print(confusion_matrix(target_train, predict_train))
+[[275   0   0   0   0   0   0   0   0   0]
+ [  0 282   3   1   0   0   0   0   2   1]
+ [  0   1 283   0   0   0   0   0   0   0]
+ [  1   3   0 284   0   2   0   0   0   5]
+ [  3   0   0   0 290   0   0   1   0   5]
+ [  0   0   0   0   0 286   0   0   0   4]
+ [  0   1   0   0   1   0 279   0   0   0]
+ [  0   0   0   1   4   0   0 286   0   1]
+ [  1   6   0   1   2   0   0   0 270   1]
+ [  0   3   0   1   1   7   0   2   1 266]]
+>>> print("Valid confusion matrix:")
+Valid confusion matrix:
+>>> print(confusion_matrix(target_valid, predict_valid))
+[[100   0   0   0   0   0   1   0   0   0]
+ [  0  97   0   0   0   0   0   0   1   2]
+ [  0   0  95   0   1   0   0   0   0   0]
+ [  0   0   0  93   0   0   0   0   1   0]
+ [  1   0   0   0  83   0   1   0   0   3]
+ [  0   0   0   1   0  84   0   0   0   1]
+ [  1   1   0   0   0   0  94   0   0   0]
+ [  1   0   0   0   0   0   0  93   0   1]
+ [  2   2   0   1   0   0   0   0  94   0]
+ [  1   2   0   0   1   4   0   0   1  92]]
+>>> 
+>>> print("Train classification report:")
+Train classification report:
+>>> print(classification_report(target_train, predict_train))
+              precision    recall  f1-score   support
+
+           0       0.98      1.00      0.99       275
+           1       0.95      0.98      0.96       289
+           2       0.99      1.00      0.99       284
+           3       0.99      0.96      0.97       295
+           4       0.97      0.97      0.97       299
+           5       0.97      0.99      0.98       290
+           6       1.00      0.99      1.00       281
+           7       0.99      0.98      0.98       292
+           8       0.99      0.96      0.97       281
+           9       0.94      0.95      0.94       281
+
+    accuracy                           0.98      2867
+   macro avg       0.98      0.98      0.98      2867
+weighted avg       0.98      0.98      0.98      2867
+
+>>> print("Valid classification report:")
+Valid classification report:
+>>> print(classification_report(target_valid, predict_valid))
+              precision    recall  f1-score   support
+
+           0       0.94      0.99      0.97       101
+           1       0.95      0.97      0.96       100
+           2       1.00      0.99      0.99        96
+           3       0.98      0.99      0.98        94
+           4       0.98      0.94      0.96        88
+           5       0.95      0.98      0.97        86
+           6       0.98      0.98      0.98        96
+           7       1.00      0.98      0.99        95
+           8       0.97      0.95      0.96        99
+           9       0.93      0.91      0.92       101
+
+    accuracy                           0.97       956
+   macro avg       0.97      0.97      0.97       956
+weighted avg       0.97      0.97      0.97       956
+
+>>> 
+>>> # Labels visualization
+>>> # ------------
+>>> sofm_output_labels = np.zeros((grid_height * grid_width, grid_height * grid_width), dtype=int)
+>>> for i in range(grid_height * grid_width):
+...     sofm_output_labels[i][i] = 1
+... 
+>>> predict_labels = per.predict(sofm_output_labels)
+>>> 
+>>> plot_prototypes_grid(grid_height, grid_width, sofm.weight, predict_labels)
+Building visualization of prototypes grid ...
+Progress: 0.00%
+Progress: 5.00%
+Progress: 10.00%
+Progress: 15.00%
+Progress: 20.00%
+Progress: 25.00%
+Progress: 30.00%
+Progress: 35.00%
+Progress: 40.00%
+Progress: 45.00%
+Progress: 50.00%
+Progress: 55.00%
+Progress: 60.00%
+Progress: 65.00%
+Progress: 70.00%
+Progress: 75.00%
+Progress: 80.00%
+Progress: 85.00%
+Progress: 90.00%
+Progress: 95.00%
+>>> 
+
+Optimizamos la arquitectura SOM probando diferentes grids de tamaños entre 5x5 y 35x35.
+
+>>> # Architecture optimization
+>>> # ------------
+>>> print("Architecture optimization")
+Architecture optimization
+>>> 
+>>> # Test SOM with differents number of grid units and several repetitions
+>>> tests_grid_side = [5, 10, 15, 20, 25, 30, 35]
+>>> n_reps = 5
+>>> 
+>>> now = datetime.now()
+>>> best_sofm = []
+>>> best_per = []
+>>> best_acc = 0.0
+>>> accs_train = []
+>>> accs_valid = []
+>>> for grid_side in tests_grid_side:
+...     max_acc_train = max_acc_valid = 0.0
+...     for random_state in range(n_reps):
+...         # utils.reproducible(random_state)
+...         sofm = algorithms.SOFM(n_inputs = input_train.shape[1], features_grid = (grid_side, grid_side), distance = distance, weight = weight, learning_radius = learning_radius, reduce_radius_after = max_iter_som // learning_radius, step = step, reduce_step_after = reduce_step_after, std = std, reduce_std_after = reduce_std_after, shuffle_data = False, verbose = False)
+...         sofm.train(input_train, epochs=max_iter_som)
+...         sofm_output_train = sofm.predict(input_train)
+...         sofm_output_valid = sofm.predict(input_valid)
+...         per = Perceptron(max_iter=max_iter_per, shuffle=False, verbose=False)
+...         _ = per.fit(sofm_output_train, target_train)
+...         acc_train = accuracy_score(target_train, per.predict(sofm_output_train))
+...         acc_valid = accuracy_score(target_valid,per.predict(sofm_output_valid))
+...         print("Seed = %d, train acc = %.8f, valid acc = %.8f" % (random_state, acc_train, acc_valid))
+...         if (max_acc_valid < acc_valid):
+...             max_acc_valid = acc_valid
+...             max_acc_train = acc_train
+...             if (acc_valid > best_acc):
+...                 best_acc = acc_valid
+...                 best_per = per
+...                 best_sofm = sofm
+...     accs_train.append(max_acc_train)
+...     accs_valid.append(max_acc_valid)
+...     print("Grid size = %ix%i, train acc = %.8f, max valid acc = %.8f" % (grid_side, grid_side, max_acc_train, max_acc_valid))
+... 
+Seed = 0, train acc = 0.87199163, valid acc = 0.86401674
+Seed = 1, train acc = 0.87199163, valid acc = 0.86401674
+Seed = 2, train acc = 0.87199163, valid acc = 0.86401674
+Seed = 3, train acc = 0.87199163, valid acc = 0.86401674
+Seed = 4, train acc = 0.87199163, valid acc = 0.86401674
+Grid size = 5x5, train acc = 0.87199163, max valid acc = 0.86401674
+Seed = 0, train acc = 0.94698291, valid acc = 0.95083682
+Seed = 1, train acc = 0.95221486, valid acc = 0.95292887
+Seed = 2, train acc = 0.95953959, valid acc = 0.95815900
+Seed = 3, train acc = 0.95291245, valid acc = 0.95083682
+Seed = 4, train acc = 0.92326474, valid acc = 0.92364017
+Grid size = 10x10, train acc = 0.95953959, max valid acc = 0.95815900
+Seed = 0, train acc = 0.97035228, valid acc = 0.97175732
+Seed = 1, train acc = 0.96930589, valid acc = 0.96338912
+Seed = 2, train acc = 0.97732822, valid acc = 0.96861925
+Seed = 3, train acc = 0.96756191, valid acc = 0.96443515
+Seed = 4, train acc = 0.97139867, valid acc = 0.97071130
+Grid size = 15x15, train acc = 0.97035228, max valid acc = 0.97175732
+Seed = 0, train acc = 0.96756191, valid acc = 0.96548117
+Seed = 1, train acc = 0.97907220, valid acc = 0.96234310
+Seed = 2, train acc = 0.97558423, valid acc = 0.97698745
+Seed = 3, train acc = 0.98360656, valid acc = 0.97698745
+Seed = 4, train acc = 0.97837461, valid acc = 0.97384937
+Grid size = 20x20, train acc = 0.97558423, max valid acc = 0.97698745
+Seed = 0, train acc = 0.98186257, valid acc = 0.97175732
+Seed = 1, train acc = 0.98256017, valid acc = 0.96861925
+Seed = 2, train acc = 0.97976979, valid acc = 0.96861925
+Seed = 3, train acc = 0.98186257, valid acc = 0.96652720
+Seed = 4, train acc = 0.98046739, valid acc = 0.96025105
+Grid size = 25x25, train acc = 0.98186257, max valid acc = 0.97175732
+Seed = 0, train acc = 0.98500174, valid acc = 0.96025105
+Seed = 1, train acc = 0.98604813, valid acc = 0.97280335
+Seed = 2, train acc = 0.98500174, valid acc = 0.96129707
+Seed = 3, train acc = 0.99023369, valid acc = 0.95292887
+Seed = 4, train acc = 0.98709452, valid acc = 0.97175732
+Grid size = 30x30, train acc = 0.98604813, max valid acc = 0.97280335
+Seed = 0, train acc = 0.98988490, valid acc = 0.94142259
+Seed = 1, train acc = 0.98988490, valid acc = 0.95292887
+Seed = 2, train acc = 0.98988490, valid acc = 0.93933054
+Seed = 3, train acc = 0.99058249, valid acc = 0.94351464
+Seed = 4, train acc = 0.98744332, valid acc = 0.95397490
+Grid size = 35x35, train acc = 0.98744332, max valid acc = 0.95397490
+>>> print("Number of seconds for training: %d" % (datetime.now() - now).total_seconds())
+Number of seconds for training: 750
+>>> print("Best CPN valid accuracy: %.8f%%" % (best_acc * 100))
+Best CPN valid accuracy: 97.69874477%
+>>> print("Best SOM: ", best_sofm)
+Best SOM:  SOFM(verbose=False, step=0.5, show_epoch=1, shuffle_data=False, epoch_end_signal=None, train_end_signal=None, n_inputs=64, n_outputs=400, weight=(64, 400), features_grid=[20, 20], distance=['euclid', 'neg_euclid_distance'], grid_type=['rectangle', 'find_neighbours_on_rect_grid', 'find_step_scaler_on_rect_grid'], learning_radius=5, std=1.0, reduce_radius_after=5, reduce_std_after=20, reduce_step_after=20)
+>>> print("Best Perceptron: ", best_per)
+Best Perceptron:  Perceptron(max_iter=30, shuffle=False, verbose=False)
+>>> 
+>>> # Show results
+>>> width = 2
+>>> plt.bar(np.array(tests_grid_side) - width, 100 *(1- np.array(accs_train)), color='g', width=width, label='Train error')
+<BarContainer object of 7 artists>
+>>> plt.bar(np.array(tests_grid_side), 100 *(1- np.array(accs_valid)), width=width, label='Min valid error')
+<BarContainer object of 7 artists>
+>>> plt.xlabel('grid side')
+Text(0.5, 0, 'grid side')
+>>> plt.ylabel('error (%)')
+Text(0, 0.5, 'error (%)')
+>>> plt.xticks(np.array(tests_grid_side), tests_grid_side)
+([<matplotlib.axis.XTick object at 0x7bdc1d70f6d0>, <matplotlib.axis.XTick object at 0x7bdc1d70f1f0>, <matplotlib.axis.XTick object at 0x7bdc1d70fd60>, <matplotlib.axis.XTick object at 0x7bdc1d6d2eb0>, <matplotlib.axis.XTick object at 0x7bdc1d6de9a0>, <matplotlib.axis.XTick object at 0x7bdc1d6e5490>, <matplotlib.axis.XTick object at 0x7bdc1d6d2730>], [Text(5, 0, '5'), Text(10, 0, '10'), Text(15, 0, '15'), Text(20, 0, '20'), Text(25, 0, '25'), Text(30, 0, '30'), Text(35, 0, '35')])
+>>> plt.legend(loc='upper right')
+<matplotlib.legend.Legend object at 0x7bdc1d6ea2e0>
+>>> plt.show()
+
+Mostramos resultados detallados y visualizamos curvas roc.
+
+
+>>> # Final results of best CPN
+>>> # ------------
+>>> print("Printing final results")
+Printing final results
+>>> 
+>>> sofm_output_train = best_sofm.predict(input_train)
+>>> sofm_output_valid = best_sofm.predict(input_valid)
+>>> sofm_output_test = best_sofm.predict(input_test)
+>>> predict_train = best_per.predict(sofm_output_train)
+>>> predict_valid = best_per.predict(sofm_output_valid)
+>>> predict_test = best_per.predict(sofm_output_test)
+>>> 
+>>> print("Train accuracy: %.3f%%" % (accuracy_score(target_train, predict_train) * 100))
+Train accuracy: 97.558%
+>>> print("Valid accuracy: %.3f%%" % (accuracy_score(target_valid, predict_valid) * 100))
+Valid accuracy: 97.699%
+>>> print("Test accuracy: %.3f%%" % (accuracy_score(target_test, predict_test) * 100))
+Test accuracy: 96.216%
+>>> 
+>>> print("Train confusion matrix:")
+Train confusion matrix:
+>>> print(confusion_matrix(target_train, predict_train))
+[[273   0   0   0   2   0   0   0   0   0]
+ [  0 276   2   0   1   0   0   0   7   3]
+ [  0   0 282   0   0   0   0   2   0   0]
+ [  0   0   0 288   0   4   0   0   2   1]
+ [  0   0   0   0 297   0   0   1   0   1]
+ [  0   0   0   0   0 286   0   0   0   4]
+ [  0   1   0   0   0   0 280   0   0   0]
+ [  0   1   0   2   2   0   0 287   0   0]
+ [  0   5   0   0   1   1   0   0 272   2]
+ [  0   1   0   2  11   3   0   7   1 256]]
+>>> print("Valid confusion matrix:")
+Valid confusion matrix:
+>>> print(confusion_matrix(target_valid, predict_valid))
+[[100   0   0   0   0   0   1   0   0   0]
+ [  0  98   0   1   0   0   0   0   1   0]
+ [  0   0  94   0   1   0   0   0   1   0]
+ [  0   0   0  93   0   1   0   0   0   0]
+ [  0   0   0   0  86   0   1   0   0   1]
+ [  0   0   0   1   0  84   0   0   0   1]
+ [  0   0   0   0   0   0  96   0   0   0]
+ [  1   0   0   0   0   0   0  94   0   0]
+ [  0   0   0   0   0   0   0   0  99   0]
+ [  0   2   0   1   4   2   0   0   2  90]]
+>>> print("Test confusion matrix:")
+Test confusion matrix:
+>>> print(confusion_matrix(target_test, predict_test))
+[[177   0   0   0   1   0   0   0   0   0]
+ [  0 174   0   0   0   0   0   0   3   5]
+ [  0   4 167   1   0   0   0   3   2   0]
+ [  0   1   0 175   0   1   0   0   5   1]
+ [  1   2   0   0 178   0   0   0   0   0]
+ [  0   0   0   0   1 179   0   0   0   2]
+ [  3   0   0   0   0   0 178   0   0   0]
+ [  2   0   0   0   2   0   0 174   0   1]
+ [  0   4   0   0   1   1   0   0 164   4]
+ [  0   1   0   4   3   3   0   0   6 163]]
+>>> 
+>>> print("Train classification report:")
+Train classification report:
+>>> print(classification_report(target_train, predict_train))
+              precision    recall  f1-score   support
+
+           0       1.00      0.99      1.00       275
+           1       0.97      0.96      0.96       289
+           2       0.99      0.99      0.99       284
+           3       0.99      0.98      0.98       295
+           4       0.95      0.99      0.97       299
+           5       0.97      0.99      0.98       290
+           6       1.00      1.00      1.00       281
+           7       0.97      0.98      0.97       292
+           8       0.96      0.97      0.97       281
+           9       0.96      0.91      0.93       281
+
+    accuracy                           0.98      2867
+   macro avg       0.98      0.98      0.98      2867
+weighted avg       0.98      0.98      0.98      2867
+
+>>> print("Valid classification report:")
+Valid classification report:
+>>> print(classification_report(target_valid, predict_valid))
+              precision    recall  f1-score   support
+
+           0       0.99      0.99      0.99       101
+           1       0.98      0.98      0.98       100
+           2       1.00      0.98      0.99        96
+           3       0.97      0.99      0.98        94
+           4       0.95      0.98      0.96        88
+           5       0.97      0.98      0.97        86
+           6       0.98      1.00      0.99        96
+           7       1.00      0.99      0.99        95
+           8       0.96      1.00      0.98        99
+           9       0.98      0.89      0.93       101
+
+    accuracy                           0.98       956
+   macro avg       0.98      0.98      0.98       956
+weighted avg       0.98      0.98      0.98       956
+
+>>> print("Test classification report:")
+Test classification report:
+>>> print(classification_report(target_test, predict_test))
+              precision    recall  f1-score   support
+
+           0       0.97      0.99      0.98       178
+           1       0.94      0.96      0.95       182
+           2       1.00      0.94      0.97       177
+           3       0.97      0.96      0.96       183
+           4       0.96      0.98      0.97       181
+           5       0.97      0.98      0.98       182
+           6       1.00      0.98      0.99       181
+           7       0.98      0.97      0.98       179
+           8       0.91      0.94      0.93       174
+           9       0.93      0.91      0.92       180
+
+    accuracy                           0.96      1797
+   macro avg       0.96      0.96      0.96      1797
+weighted avg       0.96      0.96      0.96      1797
+
+>>> 
+>>> # ROC curves of test set
+>>> per_probs = best_per.decision_function(sofm_output_test)
+>>> classes  = np.unique(target_train)
+>>> per_auc = []
+>>> per_fpr = []
+>>> per_tpr = []
+>>> for cla in classes:
+...    per_auc.append(roc_auc_score(target_test==cla, per_probs[:,cla]))
+...    fpr, tpr, _ = roc_curve(target_test==cla, per_probs[:,cla])
+...    per_fpr.append(fpr)
+...    per_tpr.append(tpr)
+... 
+>>> print("Printing ROC curves of test set")
+Printing ROC curves of test set
+>>> # plot the roc curve for the model
+>>> for cla in classes:
+...    # plt.plot(ns_fpr, ns_tpr, linestyle='--', label='No Skill')
+...    _ = plt.plot(per_fpr[cla], per_tpr[cla], marker='.', label='Class %d (AUC: %.5f)' % (cla, per_auc[cla]))
+... 
+>>> # axis labels
+>>> plt.plot([0, 1], [0, 1], color='navy', linestyle='--')
+[<matplotlib.lines.Line2D object at 0x7bdc1d3a6e50>]
+>>> plt.xlabel('False Positive Rate')
+Text(0.5, 0, 'False Positive Rate')
+>>> plt.ylabel('True Positive Rate')
+Text(0, 0.5, 'True Positive Rate')
+>>> # show the legend
+>>> plt.legend()
+<matplotlib.legend.Legend object at 0x7bdc1d694730>
+>>> # show the plot
+>>> plt.show()

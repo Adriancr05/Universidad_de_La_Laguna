@@ -1,0 +1,64 @@
+READ 2          # n
+READ 1          # A
+
+# i = 0
+LOAD =0
+STORE 3
+
+FOR_I:
+    # if i >= n-1 → end
+    LOAD 2
+    SUB =1
+    SUB 3
+    JZERO END_FOR_I
+
+    # j = n-1
+    LOAD 2
+    SUB =1
+    STORE 4
+
+FOR_J:
+    # if j <= i → end inner
+    LOAD 4
+    SUB 3
+    JZERO END_FOR_J
+
+    # R5 = j - 1
+    LOAD 4
+    SUB =1
+    STORE 5
+
+    # temp = A[j-1]
+    LOAD 1[*5]
+    STORE 6
+
+    # if A[j-1] > A[j]  (si A[j] - A[j-1] >= 0 no se intercambian)
+    LOAD 1[*4]
+    SUB 6
+    JGTZ NO_SWAP
+    JZERO NO_SWAP
+
+    # swap
+    LOAD 1[*4]
+    STORE 1[*5]
+
+    LOAD 6
+    STORE 1[*4]
+
+NO_SWAP:
+    # j = j - 1
+    LOAD 4
+    SUB =1
+    STORE 4
+    JUMP FOR_J
+
+END_FOR_J:
+    # i = i + 1
+    LOAD 3
+    ADD =1
+    STORE 3
+    JUMP FOR_I
+
+END_FOR_I:
+    WRITE 1
+    HALT

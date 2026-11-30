@@ -1,0 +1,229 @@
+\section{Descripción del problema}\label{Problem_PMP}
+
+En esta práctica de Diseño y Análisis de Algoritmos trabajaremos en una variante del problema clásico de localización de instalaciones capacitadas (\textit{Capacitated Facility Location Problem} - CFLP), denominado \textbf{\textit{Multi-source Capacitated Facility Location Problem with Customer Incompatibilities} (MS-CFLP-CI)} \parencite{Ida2025}. Esta variante es especialmente relevante en logística y recogida de residuos, donde existen multitud de restricciones de competencia comercial o seguridad.
+
+
+Se nos presenta un escenario con los siguientes componentes:
+\begin{itemize}
+    \item \textbf{Clientes ($I$):} Un conjunto de $n$ clientes, donde cada cliente $i$ tiene una demanda específica $d_i$.
+    \item \textbf{Instalaciones ($J$):} Un conjunto de $m$ ubicaciones potenciales para abrir instalaciones. Cada una tiene un coste fijo de apertura $f_j$ y una capacidad máxima de suministro $s_j$.
+    \item \textbf{Costos de Transporte:} Un coste $c_{ij}$ por cada unidad de demanda enviada desde la instalación $j$ al cliente $i$.
+    \item \textbf{Restricciones de Incompatibilidad ($C$):} Un conjunto de pares de clientes $\langle i_1, i_2 \rangle$ que \textbf{no pueden} ser abastecidos por la misma instalación bajo ninguna circunstancia.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{Image_Instance.tex}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{table}[h!]
+\centering
+\caption{Parámetros de la instancia de ejemplo ($n=3, m=2$)}
+\begin{tabular}{lcc|lcc}
+\hline
+\multicolumn{3}{c|}{\textbf{Instalaciones (Facilities)}} & \multicolumn{3}{c}{\textbf{Clientes (Customers)}} \\ \hline
+\textbf{ID} & \textbf{Coste Fijo ($f_j$)} & \textbf{Capacidad ($s_j$)} & \textbf{ID} & \textbf{Demanda ($d_i$)} & \textbf{Incompatibilidad} \\ \hline
+0 & 100 & 100 & 0 & 50 & con Cliente 2 \\
+1 & 120 & 100 & 1 & 70 & - \\
+  &     &     & 2 & 60 & con Cliente 0 \\ \hline
+\end{tabular}
+\vspace{-1mm}
+\end{table}
+
+
+\begin{table}[h!]
+\centering
+\caption{Matriz de costes unitarios de transporte ($c_{ij}$)}
+\begin{tabular}{c|cc}
+\hline
+\textbf{Cliente \textbackslash \ Instalación} & \textbf{Facility 0} & \textbf{Facility 1} \\ \hline
+\textbf{0} & 10 & 15 \\
+\textbf{1} & 12 & 8  \\
+\textbf{2} & 7  & 20 \\ \hline
+\end{tabular}
+\vspace{-1mm}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Conjunto de pares incompatibles ($I_{pairs}$)}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Cliente $i_1$} & \textbf{Cliente $i_2$} \\ \hline
+0 & 2 \\ \hline
+\end{tabular}
+%\vspace{-4mm}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{Image_Solution.tex}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{table}[h!]
+\centering
+\caption{Solución de Apertura de Instalaciones}
+\label{tab:solucion_instalaciones}
+\begin{tabular}{lcr}
+\hline
+\textbf{Instalación} & \textbf{Estado} & \textbf{Coste Fijo} \\ \hline
+Instalación 0 & Abierta & 100 \\
+Instalación 1 & Abierta & 120 \\ \hline
+\textbf{Total Costo Fijo} & & \textbf{220} \\ \hline
+\end{tabular}
+%\vspace{-5,5mm}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Detalle de Asignación de Clientes}
+\label{tab:solucion_asignacion}
+\begin{tabular}{cccc}
+\hline
+\textbf{Cliente} & \textbf{Instalación} & \textbf{Demanda Asignada} & \textbf{Porcentaje (\%)} \\ \hline
+Cliente 0 & Instalación 1 & 50.00 & 100.0\% \\ \hline
+Cliente 1 & Instalación 0 & 20.00 & 28.6\% \\
+          & Instalación 1 & 50.00 & 71.4\% \\ \hline
+Cliente 2 & Instalación 0 & 60.00 & 100.0\% \\ \hline
+\end{tabular}
+%\vspace{-5,5mm}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Verificación de Restricciones}
+\begin{tabular}{lccc}
+\hline
+\textbf{Instalación} & \textbf{Carga Total} & \textbf{Capacidad} & \textbf{Estado} \\ \hline
+Instalación 0 & 80.00 (20+60) & 100 & \checkmark OK \\
+Instalación 1 & 100.00 (50+50) & 100 & \checkmark Límite \\ \hline
+\textbf{Incompatibilidad} & \multicolumn{2}{l}{Cliente 0 y 2 en plantas distintas} & \checkmark OK \\ \hline
+\end{tabular}
+%\vspace{-5,5mm}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Desglose Detallado de Costes Variables de Transporte}
+\label{tab:desglose_transporte}
+\begin{tabular}{lcccc}
+\hline
+\textbf{Origen} & \textbf{Destino} & \textbf{Cantidad ($q$)} & \textbf{Coste Unitario ($c$)} & \textbf{Subtotal} \\ \hline
+Instalación 2 & Cliente 0 & 50.00 & 15.00 & 750.00 \\
+Instalación 1 & Cliente 1 & 20.00 & 12.00 & 240.00 \\
+Instalación 2 & Cliente 1 & 50.00 & 8.00  & 400.00 \\
+Instalación 1 & Cliente 2 & 60.00 & 7.00  & 420.00 \\ \hline
+\multicolumn{4}{l}{\textbf{Total Costes Variables}} & \textbf{1,810.00} \\ \hline
+\end{tabular}
+%\vspace{-5,5mm}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Cálculo del Coste Total de la Solución}
+\label{tab:costo_total}
+\begin{tabular}{lr}
+\hline
+\textbf{Concepto} & \textbf{Coste} \\ \hline
+Costos Fijos (Apertura $f_j$) & 220.00 \\
+Costos Variables (Transporte $u_{ij}$) & 1,810.00 \\ \hline
+\textbf{Costo Total (Función Objetivo)} & \textbf{2,030.00} \\ \hline
+\end{tabular}
+\end{table}
+
+
+
+%\section*{Objetivos y Decisiones}
+Se deben resolver dos problemas de decisión simultáneamente para minimizar el coste total (apertura + transporte):
+
+\begin{enumerate}
+    \item \textbf{Localización de instalaciones:} Determinar qué subconjunto de instalaciones $J' \subseteq J$ debe abrirse.
+    \item \textbf{Asignación de flujo (Multi-source):} Determinar cuánto suministro envía cada instalación abierta a cada cliente. A diferencia de otros modelos, un cliente puede recibir productos de múltiples instalaciones simultáneamente para satisfacer su demanda total.
+\end{enumerate}
+
+%\section*{Complejidad Algorítmica}
+Para los estudiantes de algoritmos, este problema es de especial interés porque:
+\begin{itemize}
+    \item El problema de localización base (CFLP) es \textbf{NP-hard}.
+    \item En la variante estándar, una vez decididas qué instalaciones abrir, la asignación óptima es un problema de transporte fácil (polinomial).
+    \item Sin embargo, en el \textbf{MS-CFLP-CI}, el simple hecho de asignar clientes a instalaciones abiertas se vuelve \textbf{NP-hard} debido a las restricciones de incompatibilidad, que equivalen en esencia a un problema de coloración de grafos restringido.
+\end{itemize}
+
+
+El \textbf{Problema de Localización de Instalaciones con Capacidad e Incompatibilidades entre Clientes (MS-CFLP-CI)} es una variante del problema de localización clásico. En este escenario, debemos decidir qué instalaciones abrir (como almacenes o centros de residuos) y cómo asignar a los clientes para satisfacer su demanda al menor coste posible.
+
+Este modelo introduce dos características clave:
+\begin{enumerate}
+    \item \textbf{Multi-suministro (Multi-source):} Cada cliente puede recibir sus bienes o depositar sus residuos en múltiples instalaciones abiertas simultáneamente para completar su demanda total.
+    \item \textbf{Incompatibilidades:} Existen pares de clientes que, por motivos estratégicos (competencia de mercado) o de seguridad (materiales peligrosos o incompatibles), \textbf{no pueden ser atendidos por la misma instalación}.
+\end{enumerate}
+
+El \textbf{objetivo} del MS-CFLP-CI es minimizar la suma de los costes fijos de apertura de instalaciones y de los costes variables de transporte.
+
+
+
+
+
+\section*{Modelo Matemático}
+
+Sean los conjuntos:
+\begin{itemize}
+    \item $J = \{1, \dots, m\}$ el conjunto de posibles ubicaciones para las instalaciones.
+    \item $I = \{1, \dots, n\}$ el conjunto de clientes.
+    \item $\mathcal{I}$ el conjunto de pares de clientes incompatibles $\langle i_1, i_2 \rangle$.
+\end{itemize}
+
+Y los parámetros:
+\begin{itemize}
+    \item $f_j$: Coste fijo de abrir la instalación $j \in J$.
+    \item $s_j$: Capacidad máxima de la instalación $j \in J$.
+    \item $d_i$: Demanda total del cliente $i \in I$.
+    \item $c_{ij}$: Coste unitario de transporte desde la instalación $j$ al cliente $i$.
+\end{itemize}
+
+\subsection*{Variables de Decisión}
+\begin{itemize}
+    \item $y_j \in \{0, 1\}$: Variable binaria igual a 1 si la instalación $j$ se abre, 0 en caso contrario.
+    \item $x_{ij} \in [0,1]$: fracción de la demanda del cliente $i$ satisfecha por la instalación $j$.
+    \item $w_{ij} \in \{0, 1\}$: variable binaria que vale 1 si el cliente $i$ es servido (aunque sea parcialmente) por la instalación $j$, y 0 si no lo es.
+\end{itemize}
+
+\subsection*{Formulación}
+
+\begin{equation}
+    \min Z = \sum_{j \in J} f_j y_j + \sum_{i \in I} \sum_{j \in J} (c_{ij} \cdot d_i) x_{ij} \label{eq:obj}
+\end{equation}
+
+Sujeto a:
+
+\begin{itemize}
+    \item \textbf{Satisfacción de demanda:} Toda la demanda de cada cliente debe ser cubierta.
+    \begin{equation}
+        \sum_{j \in J} x_{ij} = 1, \quad \forall i \in I \label{eq:demand}
+    \end{equation}
+
+    \item \textbf{Restricción de capacidad:} El suministro total de una instalación no puede superar su capacidad, y solo puede suministrar si está abierta.
+    \begin{equation}
+        \sum_{i \in I} d_i x_{ij} \le s_j y_j, \quad \forall j \in J \label{eq:capacity}
+    \end{equation}
+
+    \item \textbf{Vínculo de suministro:} Si hay flujo hacia un cliente, la variable de servicio $w_{ij}$ debe ser 1.
+    \begin{equation}
+        x_{ij} \le w_{ij}, \quad \forall i \in I, j \in J \label{eq:link}
+    \end{equation}
+
+    \item \textbf{Incompatibilidad de clientes:} Dos clientes incompatibles no pueden compartir instalación.
+    \begin{equation}
+        w_{i_1j} + w_{i_2j} \le 1, \quad \forall \langle i_1, i_2 \rangle \in \mathcal{I}, \forall j \in J \label{eq:incomp}
+    \end{equation}
+
+    \item \textbf{Dominios:}
+    \begin{equation}
+        y_j \in \{0, 1\}, \quad w_{ij} \in \{0, 1\}, \quad 0 \le x_{ij} \le 1
+    \end{equation}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

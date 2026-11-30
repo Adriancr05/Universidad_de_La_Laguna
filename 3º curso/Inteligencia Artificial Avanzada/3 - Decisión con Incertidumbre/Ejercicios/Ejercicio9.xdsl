@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This network was created in GeNIe Academic, which can be used for academic teaching and research purposes only -->
+<smile version="1.0" id="Network5" numsamples="10000" discsamples="10000">
+	<nodes>
+		<cpt id="Bug_Críticos">
+			<state id="Sí" />
+			<state id="No" />
+			<probabilities>0.4 0.6</probabilities>
+		</cpt>
+		<cpt id="Tests_automatizados">
+			<state id="Positivo" />
+			<state id="Negativo" />
+			<parents>Bug_Críticos</parents>
+			<probabilities>0.8 0.2 0.1 0.9</probabilities>
+		</cpt>
+		<decision id="Lanzamiento">
+			<state id="Global" />
+			<state id="Beta" />
+			<parents>Tests_automatizados</parents>
+		</decision>
+		<utility id="U">
+			<parents>Lanzamiento Bug_Críticos</parents>
+			<utilities>10 100 70 90</utilities>
+		</utility>
+	</nodes>
+	<extensions>
+		<genie version="1.0" app="GeNIe 4.1.3724.0 ACADEMIC" name="Network5">
+			<node id="Lanzamiento">
+				<name>Lanzamiento</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>239 90 312 116</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Bug_Críticos">
+				<name>Bug Críticos</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>240 225 311 269</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="U">
+				<name>U</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>424 154 451 186</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Tests_automatizados">
+				<name>Tests automatizados</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>67 141 160 199</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+		</genie>
+	</extensions>
+</smile>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This network was created in GeNIe Academic, which can be used for academic teaching and research purposes only -->
+<smile version="1.0" id="Network8" numsamples="10000" discsamples="10000">
+	<nodes>
+		<cpt id="Op_dice">
+			<state id="P" />
+			<state id="N" />
+			<probabilities>0.5789473684210527 0.4210526315789473</probabilities>
+		</cpt>
+		<cpt id="Op_saca">
+			<state id="P" />
+			<state id="N" />
+			<parents>Op_dice</parents>
+			<probabilities>0.9090909090909092 0.09090909090909091 0.05555555555555555 0.9444444444444444</probabilities>
+		</cpt>
+		<decision id="Yo_saco">
+			<state id="P" />
+			<state id="N" />
+			<parents>Op_dice</parents>
+		</decision>
+		<utility id="U">
+			<parents>Op_dice Op_saca Yo_saco</parents>
+			<utilities>0 1 1 0 1 0 0 1</utilities>
+		</utility>
+	</nodes>
+	<extensions>
+		<genie version="1.0" app="GeNIe 5.0.5310.0 ACADEMIC" name="Network8">
+			<node id="Op_dice">
+				<name>Oponente dice</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>331 71 460 143</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Op_saca">
+				<name>Oponente saca</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>659 72 768 143</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="U">
+				<name>U</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>707 270 751 311</position>
+			</node>
+			<node id="Yo_saco">
+				<name>Yo_saco</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>371 263 434 307</position>
+			</node>
+		</genie>
+	</extensions>
+</smile>

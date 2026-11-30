@@ -1,0 +1,99 @@
+<!--
+  Universidad de La Laguna
+  Escuela Superior de Ingeniería y Tecnología
+  Grado en Ingeniería Informática
+  Programación de Aplicaciones Interactivas
+
+  @author Adrián Castro Rodríguez
+  @since Apr 28 2026
+  @desc UML Class Diagram for Hangman Game
+-->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>UML Class Diagram - Hangman Game</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="uml.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script src="uml.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Hangman Game</h1>
+      <a href="../../index.html">⌂ Home</a>
+    </header>
+    <h1>UML Class Diagram</h1>
+    <p>Architecture of the Hangman Game application following MVC pattern</p>
+    <div id="diagram">
+      <div class="mermaid">
+        classDiagram
+          class HangmanController {
+            -HangmanView view
+            -HangmanModel model
+            +HangmanController()
+            -render() void
+            -handleGuess(letter) void
+            -handleNewGame() void
+          }
+
+          class HangmanModel {
+            -int MAX_WRONG
+            -string[] COUNTRIES
+            -string secretWord
+            -string normalizedWord
+            -Set~string~ guessedLetters
+            -int wrongGuesses
+            -boolean gameOver
+            -boolean won
+            +HangmanModel()
+            -normalize(str) string
+            +guess(letter) GuessResult
+            -isWordRevealed() boolean
+            +getRevealedWord() string[]
+            +getWrongGuesses() int
+            +getMaxWrong() int
+            +getGuessedLetters() Set~string~
+            +isGameOver() boolean
+            +isWon() boolean
+            +getSecretWord() string
+          }
+
+          class HangmanView {
+            -HTMLCanvasElement canvas
+            -CanvasRenderingContext2D context
+            -HTMLDivElement wordDisplay
+            -HTMLDivElement lettersGrid
+            -HTMLDivElement messageBox
+            -HTMLButtonElement newGameBtn
+            -Function onLetterGuess
+            -Function onNewGame
+            +HangmanView()
+            -buildLetterButtons() void
+            +renderWord(revealed) void
+            +markLetter(letter, correct) void
+            +resetLetters() void
+            +showMessage(text, color) void
+            +clearMessage() void
+            +drawHangman(wrongGuesses) void
+            +setOnLetterGuess(callback) void
+            +setOnNewGame(callback) void
+          }
+
+          class GuessResult {
+            &lt;&lt;type&gt;&gt;
+            +string correct
+            +string incorrect
+            +string already-guessed
+            +string won
+            +string lost
+          }
+
+          HangmanController *-- HangmanView
+          HangmanController *-- HangmanModel
+          HangmanModel ..> GuessResult
+      </div>
+    </div>
+  </body>
+</html>

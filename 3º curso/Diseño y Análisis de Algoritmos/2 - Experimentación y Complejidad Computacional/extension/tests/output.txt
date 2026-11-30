@@ -1,0 +1,2 @@
+[1,4,4,7,70] 
+Número de instrucciones ejecutadas: 150

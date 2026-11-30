@@ -1,0 +1,136 @@
+<!DOCTYPE html><html class="default" lang="en"><head><meta charSet="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>Documentation</title><meta name="description" content="Documentation for Documentation"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script async src="assets/search.js" id="search-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os"</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container">
+<div class="table-cell" id="tsd-search" data-base=".">
+<div class="field"><label for="tsd-search-field" class="tsd-widget tsd-toolbar-icon search no-caption"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M15.7824 13.833L12.6666 10.7177C12.5259 10.5771 12.3353 10.499 12.1353 10.499H11.6259C12.4884 9.39596 13.001 8.00859 13.001 6.49937C13.001 2.90909 10.0914 0 6.50048 0C2.90959 0 0 2.90909 0 6.49937C0 10.0896 2.90959 12.9987 6.50048 12.9987C8.00996 12.9987 9.39756 12.4863 10.5008 11.6239V12.1332C10.5008 12.3332 10.5789 12.5238 10.7195 12.6644L13.8354 15.7797C14.1292 16.0734 14.6042 16.0734 14.8948 15.7797L15.7793 14.8954C16.0731 14.6017 16.0731 14.1267 15.7824 13.833ZM6.50048 10.499C4.29094 10.499 2.50018 8.71165 2.50018 6.49937C2.50018 4.29021 4.28781 2.49976 6.50048 2.49976C8.71001 2.49976 10.5008 4.28708 10.5008 6.49937C10.5008 8.70852 8.71314 10.499 6.50048 10.499Z" fill="var(--color-text)"></path></svg></label><input type="text" id="tsd-search-field" aria-label="Search"/></div>
+<div class="field">
+<div id="tsd-toolbar-links"></div></div>
+<ul class="results">
+<li class="state loading">Preparing search index...</li>
+<li class="state failure">The search index is not available</li></ul><a href="index.html" class="title">Documentation</a></div>
+<div class="table-cell" id="tsd-widgets"><a href="#" class="tsd-widget tsd-toolbar-icon menu no-caption" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="2" fill="var(--color-text)"></rect><rect x="1" y="7" width="14" height="2" fill="var(--color-text)"></rect><rect x="1" y="11" width="14" height="2" fill="var(--color-text)"></rect></svg></a></div></div></header>
+<div class="container container-main">
+<div class="col-8 col-content">
+<div class="tsd-page-title">
+<h2>Documentation</h2></div>
+<div class="tsd-panel tsd-typography">
+<a href="#pai-práctica-8--json-data-visualization-best-selling-music-albums" id="pai-práctica-8--json-data-visualization-best-selling-music-albums" style="color: inherit; text-decoration: none;">
+  <h1>PAI Práctica 8 — JSON Data Visualization: Best-Selling Music Albums</h1>
+</a>
+
+<a href="#description" id="description" style="color: inherit; text-decoration: none;">
+  <h2>Description</h2>
+</a>
+<p>This application fetches best-selling music albums data from a public JSON source
+and visualises it as a bar chart on an HTML Canvas using TypeScript and the Canvas API.</p>
+
+<a href="#project-structure" id="project-structure" style="color: inherit; text-decoration: none;">
+  <h2>Project structure</h2>
+</a>
+<pre><code><span class="hl-0">.</span><br/><span class="hl-0">├── </span><span class="hl-1">web</span><span class="hl-0">-</span><span class="hl-1">server</span><span class="hl-0">/</span><br/><span class="hl-0">│   └── </span><span class="hl-1">app</span><span class="hl-0">.</span><span class="hl-1">js</span><span class="hl-0">                      ← </span><span class="hl-1">Express</span><span class="hl-0"> </span><span class="hl-2">server</span><span class="hl-0"> (</span><span class="hl-1">proxies</span><span class="hl-0"> </span><span class="hl-1">external</span><span class="hl-0"> </span><span class="hl-3">JSON</span><span class="hl-0">, </span><span class="hl-1">serves</span><span class="hl-0"> </span><span class="hl-1">static</span><span class="hl-0"> </span><span class="hl-1">files</span><span class="hl-0">)</span><br/><span class="hl-0">├── </span><span class="hl-1">www</span><span class="hl-0">/</span><br/><span class="hl-0">│   ├── </span><span class="hl-1">docs</span><span class="hl-0">/</span><br/><span class="hl-0">│   │   ├── </span><span class="hl-1">index</span><span class="hl-0">.</span><span class="hl-1">html</span><span class="hl-0">              ← </span><span class="hl-1">Documentation</span><br/><span class="hl-0">│   │   └── ...</span><br/><span class="hl-0">│   ├── </span><span class="hl-1">src</span><span class="hl-0">/</span><br/><span class="hl-0">│   │   ├── </span><span class="hl-1">bar</span><span class="hl-0">-</span><span class="hl-1">chart</span><span class="hl-0">.</span><span class="hl-1">ts</span><span class="hl-0">            ← </span><span class="hl-1">BarChart</span><span class="hl-0"> </span><span class="hl-4">class</span><span class="hl-0"> (</span><span class="hl-5">Canvas</span><span class="hl-0"> </span><span class="hl-5">rendering</span><span class="hl-0">)</span><br/><span class="hl-0">│   │   ├── </span><span class="hl-5">bar</span><span class="hl-0">-</span><span class="hl-5">chart</span><span class="hl-0">-</span><span class="hl-5">client</span><span class="hl-0">.</span><span class="hl-5">ts</span><span class="hl-0">     ← </span><span class="hl-5">Main</span><span class="hl-0"> </span><span class="hl-5">entry</span><span class="hl-0"> </span><span class="hl-5">point</span><br/><span class="hl-0">│   │   └── </span><span class="hl-5">music</span><span class="hl-0">-</span><span class="hl-5">data</span><span class="hl-0">.</span><span class="hl-5">ts</span><span class="hl-0">           ← </span><span class="hl-5">MusicAlbum</span><span class="hl-0"> </span><span class="hl-5">interface</span><span class="hl-0"> + </span><span class="hl-5">fetchMusicData</span><span class="hl-0">()</span><br/><span class="hl-0">│   ├── </span><span class="hl-5">images</span><span class="hl-0">/</span><br/><span class="hl-0">│   │   └── </span><span class="hl-5">uml</span><span class="hl-0">.</span><span class="hl-5">png</span><br/><span class="hl-0">│   ├── </span><span class="hl-5">style</span><span class="hl-0">/</span><br/><span class="hl-0">│   │   ├── </span><span class="hl-5">bar</span><span class="hl-0">-</span><span class="hl-5">chart</span><span class="hl-0">-</span><span class="hl-5">client</span><span class="hl-0">.</span><span class="hl-5">css</span><br/><span class="hl-0">│   │   ├── </span><span class="hl-5">index</span><span class="hl-0">.</span><span class="hl-5">css</span><br/><span class="hl-0">│   │   └── </span><span class="hl-5">uml</span><span class="hl-0">.</span><span class="hl-5">css</span><br/><span class="hl-0">│   ├── </span><span class="hl-5">bar</span><span class="hl-0">-</span><span class="hl-5">chart</span><span class="hl-0">-</span><span class="hl-5">client</span><span class="hl-0">.</span><span class="hl-5">html</span><span class="hl-0">       ← </span><span class="hl-5">Chart</span><span class="hl-0"> </span><span class="hl-5">page</span><span class="hl-0"> [1]</span><br/><span class="hl-0">│   ├── </span><span class="hl-5">index</span><span class="hl-0">.</span><span class="hl-5">html</span><span class="hl-0">                  ← </span><span class="hl-5">Index</span><span class="hl-0"> </span><span class="hl-5">page</span><span class="hl-0"> [2]</span><br/><span class="hl-0">│   └── </span><span class="hl-5">uml</span><span class="hl-0">.</span><span class="hl-5">html</span><span class="hl-0">                    ← </span><span class="hl-5">UML</span><span class="hl-0"> </span><span class="hl-5">diagram</span><span class="hl-0"> </span><span class="hl-5">page</span><span class="hl-0"> [3]</span><br/><span class="hl-0">├── </span><span class="hl-5">package</span><span class="hl-0">.</span><span class="hl-5">json</span><br/><span class="hl-0">├── </span><span class="hl-5">tsconfig</span><span class="hl-0">.</span><span class="hl-5">json</span><br/><span class="hl-0">└── </span><span class="hl-5">readme</span><span class="hl-0">.</span><span class="hl-5">md</span>
+</code></pre>
+
+<a href="#setup-and-run" id="setup-and-run" style="color: inherit; text-decoration: none;">
+  <h2>Setup and run</h2>
+</a>
+
+<a href="#1-install-dependencies" id="1-install-dependencies" style="color: inherit; text-decoration: none;">
+  <h3>1. Install dependencies</h3>
+</a>
+<pre><code class="language-bash"><span class="hl-2">npm</span><span class="hl-0"> </span><span class="hl-6">install</span>
+</code></pre>
+
+<a href="#2-compile-typescript" id="2-compile-typescript" style="color: inherit; text-decoration: none;">
+  <h3>2. Compile TypeScript</h3>
+</a>
+<pre><code class="language-bash"><span class="hl-2">tsc</span>
+</code></pre>
+<p>This generates <code>music-data.js</code>, <code>bar-chart.js</code> and <code>bar-chart-client.js</code> in <code>www/</code>.</p>
+
+<a href="#3-start-the-server" id="3-start-the-server" style="color: inherit; text-decoration: none;">
+  <h3>3. Start the server</h3>
+</a>
+<pre><code class="language-bash"><span class="hl-2">npm</span><span class="hl-0"> </span><span class="hl-6">start</span>
+</code></pre>
+<p>Open your browser at: <strong><a href="http://localhost:8080/">http://localhost:8080/</a></strong></p>
+<p>To keep the server alive after closing the SSH session:</p>
+<pre><code class="language-bash"><span class="hl-2">nohup</span><span class="hl-0"> </span><span class="hl-6">sudo</span><span class="hl-0"> </span><span class="hl-4">-b</span><span class="hl-0"> </span><span class="hl-6">npm</span><span class="hl-0"> </span><span class="hl-6">start</span>
+</code></pre>
+
+<a href="#4-generate-documentation" id="4-generate-documentation" style="color: inherit; text-decoration: none;">
+  <h3>4. Generate documentation</h3>
+</a>
+<pre><code class="language-bash"><span class="hl-2">npm</span><span class="hl-0"> </span><span class="hl-6">run</span><span class="hl-0"> </span><span class="hl-6">doc</span>
+</code></pre>
+<p>Documentation will be available at <code>www/docs/index.html</code>.</p>
+
+<a href="#pages" id="pages" style="color: inherit; text-decoration: none;">
+  <h2>Pages</h2>
+</a>
+<table>
+<thead>
+<tr>
+<th>URL</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="http://localhost:8080/"><code>http://localhost:8080/</code></a></td>
+<td>Index page</td>
+</tr>
+<tr>
+<td><a href="http://localhost:8080/bar-chart-client.html"><code>http://localhost:8080/bar-chart-client.html</code></a></td>
+<td>Bar chart visualisation</td>
+</tr>
+<tr>
+<td><a href="http://localhost:8080/uml.html"><code>http://localhost:8080/uml.html</code></a></td>
+<td>UML class diagram</td>
+</tr>
+<tr>
+<td><a href="http://localhost:8080/docs/index.html"><code>http://localhost:8080/docs/index.html</code></a></td>
+<td>TypeDoc documentation</td>
+</tr>
+</tbody></table>
+
+<a href="#data-source" id="data-source" style="color: inherit; text-decoration: none;">
+  <h2>Data source</h2>
+</a>
+<p>The data was extracted from <a href="https://gist.githubusercontent.com/Adriancr05/2d308947ba7a24f38b184d568b53e781/raw/89bdd692f4b25d15ded9cc9405f4d4d9a0bc08fc/albums.json" title="Music Albums JSON">this JSON</a>.</p>
+
+<a href="#classes-and-modules" id="classes-and-modules" style="color: inherit; text-decoration: none;">
+  <h2>Classes and modules</h2>
+</a>
+<ul>
+<li><strong><code>BarChart</code></strong> — Core class. Receives a canvas, data and options; draws the complete chart.</li>
+<li><strong><code>MusicAlbum</code></strong> (interface) — Shape of raw data from the JSON source.</li>
+<li><strong><code>ChartDataPoint</code></strong> (interface) — Generic data point for the chart (label, value, subtitle).</li>
+<li><strong><code>BarChartOptions</code></strong> (interface) — Visual configuration for the chart.</li>
+<li><strong><code>fetchMusicData</code></strong> — Async function that fetches and returns <code>MusicAlbum[]</code> from <code>/data</code>.</li>
+<li><strong><code>bar-chart-client</code></strong> — Main module: fetches data, transforms it and instantiates BarChart.</li>
+</ul>
+</div></div>
+<div class="col-4 col-menu menu-sticky-wrap menu-highlight">
+<div class="tsd-navigation settings">
+<details class="tsd-index-accordion"><summary class="tsd-accordion-summary">
+<h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4.93896 8.531L12 15.591L19.061 8.531L16.939 6.409L12 11.349L7.06098 6.409L4.93896 8.531Z" fill="var(--color-text)"></path></svg> Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility">
+<h4 class="uppercase">Member Visibility</h4><form>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-private" name="private"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Private</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li></ul></form></div>
+<div class="tsd-theme-toggle">
+<h4 class="uppercase">Theme</h4><select id="theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<nav class="tsd-navigation primary">
+<details class="tsd-index-accordion" open><summary class="tsd-accordion-summary">
+<h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4.93896 8.531L12 15.591L19.061 8.531L16.939 6.409L12 11.349L7.06098 6.409L4.93896 8.531Z" fill="var(--color-text)"></path></svg> Modules</h3></summary>
+<div class="tsd-accordion-details">
+<ul>
+<li class="current selected"><a href="modules.html">Documentation</a>
+<ul>
+<li class="tsd-kind-module"><a href="modules/bar_chart.html">bar-<wbr/>chart</a></li>
+<li class="tsd-kind-module"><a href="modules/bar_chart_client.html">bar-<wbr/>chart-<wbr/>client</a></li>
+<li class="tsd-kind-module"><a href="modules/music_data.html">music-<wbr/>data</a></li></ul></li></ul></div></details></nav></div></div>
+<div class="container tsd-generator">
+<p>Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></div>
+<div class="overlay"></div><script src="assets/main.js"></script></body></html>

@@ -1,0 +1,21 @@
+{
+  "entryPoints": [
+    "src"
+  ],
+  "entryPointStrategy": "expand",
+  "out": "./public/docs",
+  "name": "PAI Practice 13 — Balatro",
+  "includeVersion": true,
+  "excludePrivate": false,
+  "excludeExternals": true,
+  "exclude": [
+    "**/__tests__/**",
+    "**/uml/**",
+    "**/docs/**"
+  ],
+  "plugin": [],
+  "navigationLinks": {
+    "Home": "/25-26-pai-p13-balatro-Adriancr05/index.html",
+    "GitHub": "https://github.com/ULL-ESIT-PAI-2025-2026/25-26-pai-p13-balatro-Adriancr05.git"
+  }
+}

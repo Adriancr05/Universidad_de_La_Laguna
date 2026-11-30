@@ -1,0 +1,8 @@
+{
+  "entryPoints": [
+    "src/the-sequence-of-collatz.ts",
+    "src/collatz-pseudo-sequences.ts",
+    "src/sum-of-fractions.ts"
+  ],
+  "out": "./src/docs"
+}

@@ -1,0 +1,107 @@
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Programación de Aplicaciones Interactivas
+ *
+ * @author Adrián Castro Rodríguez
+ * @since Apr 14 2026
+ * @desc Projectile Styles
+ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #111;
+  font-family: 'Courier New', monospace;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #111;
+  padding: 0 1.2rem;
+  border-bottom: 1px solid #222;
+}
+
+header h1 {
+  font-size: 30px;
+  color: #66d85e;
+}
+
+header a {
+  font-size: 12px;
+  color: #ccc;
+  text-decoration: none;
+  border: 1px solid #ccc;
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+header a:hover {
+  color: #66d85e;
+  border-color: #66d85e;
+}
+
+div {
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+div p {
+  font-size: 13px;
+  color: #ccc;
+  text-align: center;
+  line-height: 2.5;
+}
+
+input {
+  background-color: #111;
+  color: #ccc;
+  accent-color: #66d85e;
+  border: 2px solid #66d85e;
+  border-radius: 2px;
+  padding: 1px 2px;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  text-align: center;
+}
+
+button {
+  background-color: #111;
+  color: #66d85e;
+  border: 2px solid #66d85e;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #66d85e;
+  color: #111;
+  border-color: #111;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #111;
+  padding: 0 1.2rem;
+  border-top: 1px solid #222;
+}
+
+footer p {
+  font-size: 12px;
+  color: #ccc;
+}

@@ -1,0 +1,15 @@
+{
+  "entryPoints": ["src/Exercise_1-Function_Rendering"],
+  "entryPointStrategy": "expand",
+  "out": "src/home-work/docs/",
+  "name": "PAI Practice 9 — Function Rendering",
+  "readme": "readme.md",
+  "includeVersion": true,
+  "excludePrivate": false,
+  "excludeExternals": true,
+  "plugin": [],
+  "navigationLinks": {
+    "Home": "../../../public/index.html",
+    "GitHub": "https://github.com/ULL-ESIT-PAI-2025-2026/25-26-pai-p09-canvasapi2-Adriancr05.git"
+  }
+}

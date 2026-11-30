@@ -1,0 +1,126 @@
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Programación de Aplicaciones Interactivas
+ *
+ * @author Adrián Castro Rodríguez
+ * @since Apr 28 2026
+ * @desc UML Class Diagram Styles for Hangman Game
+ */
+
+html, body {
+  background: #111;
+  font-family: 'Courier New', monospace;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 1.2rem;
+  background: #111;
+  border-bottom: 1px solid #222;
+  flex-shrink: 0;
+}
+
+header h1 {
+  margin: 0;
+  padding: 0;
+  font-weight: bold;
+  font-size: 30px;
+  color: #5c068c;
+  letter-spacing: 0.05em;
+}
+
+header a {
+  font-size: 0.8rem;
+  color: #e6edf3;
+  text-decoration: none;
+  border: 1px solid #e6edf3;
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+header a:hover {
+  color: #5c068c;
+  border-color: #5c068c;
+}
+
+h1 {
+  text-align: center;
+  padding: 48px 32px 16px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: #e6edf3;
+  margin: 0;
+}
+
+p {
+  text-align: center;
+  padding: 0 32px 32px;
+  font-size: 17px;
+  color: #8b949e;
+  font-weight: 300;
+  margin: 0 auto;
+}
+
+#diagram {
+  background: transparent;
+  padding: 20px 40px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+}
+ 
+/* Mermaid dark overrides */
+#diagram .mermaid {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+ 
+#diagram svg {
+  background: transparent !important;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+ 
+/* Class boxes */
+#diagram .classGroup rect,
+#diagram g.classGroup rect {
+  fill: #2a2a2a !important;
+  stroke: #5c068c !important;
+}
+ 
+/* Class title text */
+#diagram .classLabel .label,
+#diagram text.classTitle {
+  fill: #5c068c !important;
+  font-family: 'Courier New', monospace !important;
+}
+ 
+/* Member text */
+#diagram .classGroup text,
+#diagram .member,
+#diagram .label {
+  fill: #ccc !important;
+  font-family: 'Courier New', monospace !important;
+}
+ 
+/* Arrows and lines */
+#diagram .relation line,
+#diagram path.relation,
+#diagram marker path {
+  stroke: #5c068c !important;
+}
+ 
+#diagram marker {
+  fill: #5c068c !important;
+}

@@ -1,0 +1,142 @@
+<!--
+  Universidad de La Laguna
+  Escuela Superior de Ingeniería y Tecnología
+  Grado en Ingeniería Informática
+  Programación de Aplicaciones Interactivas
+
+  @author Adrián Castro Rodríguez
+  @since Apr 22 2026
+  @desc UML Class Diagram for Lissajous Curve
+-->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>UML Class Diagram - Lissajous Curve</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="uml.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script src="uml.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Lissajous Curve</h1>
+      <a href="../../public/index.html">⌂ Home</a>
+    </header>
+    <h1>UML Class Diagram</h1>
+    <p>Architecture of the Lissajous Curve application following MVC pattern</p>
+    <div id="diagram">
+      <div class="mermaid">
+        classDiagram
+          class LissajousController {
+            -LissajousView view
+            -LissajousModel model
+            -number animationFrameId
+            -number previousTimestamp
+            -boolean isAnimated
+            +LissajousController()
+            -render() void
+            -handleAnimation() void
+            -bindControls() void
+            -animationLoop(timestamp) void
+          }
+
+          class LissajousModel {
+            -Point2D[] curve
+            -double amplitudeX
+            -double amplitudeY
+            -double frequencyX
+            -double frequencyY
+            -double phaseShift
+            -double time
+            -int STEPS
+            +LissajousModel(curveParams) void
+            +setAmplitudeX(value) void
+            +setAmplitudeY(value) void
+            +setFrequencyX(value) void
+            +setFrequencyY(value) void
+            +setPhaseShift(value) void
+            +tick(deltaSec) boolean
+            +calculateCurve() void
+            +getCurve() Point2D[]
+            +getAnimatedPhase() double
+          }
+
+          class LissajousView {
+            -string GRID_COLOR
+            -string CURVE_COLOR
+            -HTMLElement header
+            -HTMLDivElement bodyDiv
+            -HTMLDivElement canvasDiv
+            -HTMLCanvasElement canvas
+            -CanvasRenderingContext2D context
+            -HTMLDivElement controls
+            -HTMLElement footer
+            -HTMLInputElement amplitudeXInput
+            -HTMLInputElement amplitudeYInput
+            -HTMLInputElement frequencyXInput
+            -HTMLInputElement frequencyYInput
+            -HTMLInputElement phaseShiftInput
+            -HTMLInputElement amplitudeXSlider
+            -HTMLInputElement amplitudeYSlider
+            -HTMLInputElement frequencyXSlider
+            -HTMLInputElement frequencyYSlider
+            -HTMLInputElement phaseShiftSlider
+            -HTMLInputElement animateCheckbox
+            -boolean isAnimated
+            -Function onTickCallback
+            +LissajousView()
+            -resizeCanvases() void
+            -handleAnimateClick() void
+            +getIsAnimated() boolean
+            +setOnTickCallback(callback) void
+            +bindParamControl(slider, numberInput, callback) void
+            +getControls() Object
+            +updatePhaseShiftDisplay(animatedPhase) void
+            +clearCanvas() void
+            +drawGrid() void
+            +drawCurve(path) void
+          }
+
+          class Point2D {
+            &lt;&lt;interface&gt;&gt;
+            +double x
+            +double y
+          }
+
+          class CurveParams {
+            &lt;&lt;interface&gt;&gt;
+            +double amplitudeX
+            +double amplitudeY
+            +double frequencyX
+            +double frequencyY
+            +double phaseShift
+          }
+
+          class ControlPair {
+            &lt;&lt;interface&gt;&gt;
+            +HTMLInputElement slider
+            +HTMLInputElement input
+          }
+
+          class ControlsObject {
+            &lt;&lt;interface&gt;&gt;
+            +ControlPair amplitudeX
+            +ControlPair amplitudeY
+            +ControlPair frequencyX
+            +ControlPair frequencyY
+            +ControlPair phaseShift
+          }
+
+          LissajousController *-- LissajousView
+          LissajousController *-- LissajousModel
+          LissajousModel ..> Point2D
+          LissajousModel ..> CurveParams
+          LissajousView ..> Point2D
+          LissajousView ..> ControlPair
+          LissajousView ..> ControlsObject
+      </div>
+    </div>
+  </body>
+</html>

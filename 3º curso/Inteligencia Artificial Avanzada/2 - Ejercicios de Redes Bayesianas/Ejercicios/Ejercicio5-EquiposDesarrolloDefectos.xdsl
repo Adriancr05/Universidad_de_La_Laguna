@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This network was created in GeNIe Academic, which can be used for academic teaching and research purposes only -->
+<smile version="1.0" id="Network3" numsamples="10000" discsamples="10000">
+	<nodes>
+		<cpt id="Calidad_de_equipo_de_desarrollo">
+			<state id="Alta" />
+			<state id="Media" />
+			<probabilities>0.8 0.2</probabilities>
+		</cpt>
+		<cpt id="Número_de_defectos_introducidos">
+			<state id="Bajo" />
+			<state id="Alto" />
+			<parents>Calidad_de_equipo_de_desarrollo</parents>
+			<probabilities>0.95 0.05000000000000004 0.6 0.4</probabilities>
+		</cpt>
+		<cpt id="Calidad_de_equipo_de_testeo">
+			<state id="Alta" />
+			<state id="Media" />
+			<probabilities>0.8 0.2</probabilities>
+		</cpt>
+		<cpt id="Número_de_defectos_detectados">
+			<state id="Bajo" />
+			<state id="Alto" />
+			<parents>Calidad_de_equipo_de_testeo Número_de_defectos_introducidos</parents>
+			<probabilities>0.99 0.01000000000000001 0.01000000000000001 0.99 0.6899999999999999 0.3100000000000001 0.3100000000000001 0.6899999999999999</probabilities>
+		</cpt>
+		<cpt id="Número_de_defectos_residuales">
+			<state id="Bajo" />
+			<state id="Alto" />
+			<parents>Número_de_defectos_introducidos Número_de_defectos_detectados</parents>
+			<probabilities>0.99 0.01000000000000001 0.79 0.21 0.11 0.89 0.89 0.11</probabilities>
+		</cpt>
+	</nodes>
+	<extensions>
+		<genie version="1.0" app="GeNIe 5.0.5310.0 ACADEMIC" name="Network3">
+			<node id="Calidad_de_equipo_de_desarrollo">
+				<name>Calidad de equipo de desarrollo</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="10" />
+				<position>451 243 559 310</position>
+				<barchart active="true" />
+			</node>
+			<node id="Número_de_defectos_introducidos">
+				<name>Número de defectos introducidos</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="10" />
+				<position>446 404 561 475</position>
+				<barchart active="true" />
+			</node>
+			<node id="Número_de_defectos_detectados">
+				<name>Número de defectos detectados</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="10" />
+				<position>631 560 742 629</position>
+				<barchart active="true" />
+			</node>
+			<node id="Calidad_de_equipo_de_testeo">
+				<name>Calidad de equipo de testeo</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="10" />
+				<position>790 402 898 469</position>
+				<barchart active="true" />
+			</node>
+			<node id="Número_de_defectos_residuales">
+				<name>Número de defectos residuales</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="10" />
+				<position>447 732 556 800</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<textbox>
+				<caption>c) La probabilidad de que los defectos residuales sean altos si tanto el equipo de desarrollo como el de testeo tienen calidad alta es de 2%.\n\nd) La probabilidad de que la calidad del equipo de testeo sea alta si la calidad del equipo de desarrollo es media y el número de defectos residuales es bajo es de 82%.</caption>
+				<font color="000000" name="Arial" size="10" />
+				<position>198 856 516 984</position>
+			</textbox>
+		</genie>
+	</extensions>
+</smile>

@@ -1,0 +1,79 @@
+<!--
+  Universidad de La Laguna
+  Escuela Superior de Ingeniería y Tecnología
+  Grado en Ingeniería Informática
+  Programación de Aplicaciones Interactivas
+
+  @author Adrián Castro Rodríguez
+  @since Apr 7 2026
+  @desc Ellipse Rendering
+-->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Ellipse Rendering</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Adrián Castro Rodríguez">
+    <link rel="stylesheet" href="ellipse-client.css">
+    <script type="module" src="../../dist/Exercise_3-Ellipse/ellipse-client.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header id="header">
+        <h1>Ellipse Renderer</h1>
+        <a href="../../public/index.html">⌂ Home</a>
+      </header>
+      <div id="canvasWrapper">
+        <canvas id="plotCanvas"></canvas>
+      </div>
+      <div id="inputBar">
+        <div class="inputGroup">
+          <label for="centreX">Centre X (h):</label>
+          <input
+            id="centreX"
+            type="number"
+            step="0.5"
+            placeholder="0"
+            autocomplete="off"
+          />
+        </div>
+        <div class="inputGroup">
+          <label for="centreY">Centre Y (k):</label>
+          <input
+            id="centreY"
+            type="number"
+            step="0.5"
+            placeholder="0"
+            autocomplete="off"
+          />
+        </div>
+        <div class="inputGroup">
+          <label for="radiusX">Semi-axis X (A):</label>
+          <input
+            id="radiusX"
+            type="number"
+            step="0.5"
+            min="0.1"
+            placeholder="4"
+            autocomplete="off"
+          />
+        </div>
+        <div class="inputGroup">
+          <label for="radiusY">Semi-axis Y (B):</label>
+          <input
+            id="radiusY"
+            type="number"
+            step="0.5"
+            min="0.1"
+            placeholder="2"
+            autocomplete="off"
+          />
+        </div>
+        <button id="fnSubmit">Draw</button>
+        <span id="fnStatus"></span>
+      </div>
+    </div>
+  </body>
+</html>

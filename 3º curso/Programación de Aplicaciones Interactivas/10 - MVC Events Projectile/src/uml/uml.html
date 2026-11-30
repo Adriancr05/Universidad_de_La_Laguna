@@ -1,0 +1,164 @@
+<!--
+  Universidad de La Laguna
+  Escuela Superior de Ingeniería y Tecnología
+  Grado en Ingeniería Informática
+  Programación de Aplicaciones Interactivas
+
+  @author Adrián Castro Rodríguez
+  @since Mar 24 2026
+  @desc UML Class Diagram
+-->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>UML Class Diagram</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="uml.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script src="uml.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Projectile Trajectory</h1>
+      <a href="../../public/index.html">⌂ Home</a>
+    </header>
+    <h1>UML Class Diagram</h1>
+    <p>Architecture of the Projectile Trajectory application</p>
+    <div id="diagram">
+      <div class="mermaid">
+        classDiagram
+          class Projectile {
+            -double GRAVITY
+            -Point2D[] path
+            -Point2D velocity
+            -double time
+            -Point2D position
+            -double maxHeight
+            -boolean finished
+            -double initialHeight
+            +Projectile(initialHeight, initialSpeed, angleDegrees)
+            +getPosition() Point2D
+            +getTime() double
+            +getRange() double
+            +getMaxHeight() double
+            +isFinished() boolean
+            +getPath() Point2D[]
+            +getTheoreticalRange() double
+            +getTheoreticalMaxHeight() double
+            +update(deltaSec) boolean
+          }
+
+          class Point2D {
+            +double x
+            +double y
+          }
+
+          class ProjectileModel {
+            -LaunchData[] launches
+            -Projectile projectile
+            -LaunchParams currentParams
+            -double scale
+            +getProjectile() Projectile
+            +getLaunches() LaunchData[]
+            +getScale() double
+            +setScale(scale) void
+            +getCurrentParams() LaunchParams
+            +onLaunch(listener) void
+            +onTick(listener) void
+            +onFinish(listener) void
+            +launch(params) void
+            +tick(deltaSec) boolean
+          }
+
+          class ProjectileView {
+            -LAYOUT Object
+            -MARGIN_LEFT double
+            -MARGIN_BOTTOM double
+            -LAUNCH_COLORS string[]
+            -AxesRenderer axesRenderer
+            -CannonRenderer cannonRenderer
+            +onLaunch Function
+            +ProjectileView()
+            +computeAutoScale(rangeM, maxHeightM) double
+            +drawMain(viewState) void
+            +clearInfo() void
+            +drawSummary(summary) void
+            +setLaunchEnabled(enabled) void
+          }
+
+          class AxesRenderer {
+            -MARGIN_LEFT double
+            -MARGIN_BOTTOM double
+            +render(context, width, height, scale) void
+            -niceTickInterval(scale, pixels) double
+            -drawGrid(context, width, height, scale) void
+            -drawAxes(context, width, height) void
+            -drawTickMarks(context, width, height, scale) void
+            -drawAxisLabels(context, width, height) void
+          }
+
+          class CannonRenderer {
+            +render(context, heightM, angleDeg, scale, canvasHeight, color) void
+            -mToPx(point, scale, canvasHeight) px,py
+          }
+
+          class ProjectileController {
+            -ProjectileModel model
+            -ProjectileView view
+            -number animationFrameId
+            -boolean isRunning
+            +ProjectileController()
+            -createViewState() ViewState
+            -render() void
+            -handleLaunch(params) void
+            -animationLoop(timestamp) void
+          }
+
+          class LaunchData {
+            &lt;&lt;interface&gt;&gt;
+            +Point2D[] path
+            +string color
+            +boolean draw
+          }
+
+          class LaunchParams {
+            &lt;&lt;interface&gt;&gt;
+            +double initialHeight
+            +double initialSpeed
+            +double angleDegrees
+            +boolean drawTrajectory
+            +string color
+          }
+
+          class LaunchSummary {
+            &lt;&lt;interface&gt;&gt;
+            +double time
+            +double range
+            +double maxHeight
+          }
+
+          class ViewState {
+            &lt;&lt;interface&gt;&gt;
+            +double scale
+            +array launches
+            +LaunchParams currentParams
+            +Projectile liveProjectile
+          }
+
+          Projectile *-- Point2D
+          ProjectileModel *-- Projectile
+          ProjectileController *-- ProjectileModel
+          ProjectileController *-- ProjectileView
+          ProjectileView *-- AxesRenderer
+          ProjectileView *-- CannonRenderer
+          ProjectileModel ..> LaunchData
+          ProjectileModel ..> LaunchParams
+          ProjectileModel ..> LaunchSummary
+          ProjectileView ..> ViewState
+          ProjectileController ..> ViewState
+      </div>
+    </div>
+  </body>
+</html>

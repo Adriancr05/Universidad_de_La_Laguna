@@ -1,0 +1,194 @@
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Programación de Aplicaciones Interactivas
+ *
+ * @author Adrián Castro Rodríguez
+ * @since May 12 2026
+ * @desc Integral SPA styles — dark theme with green accent (#66d85e).
+ */
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background-color: #0d0d1a;
+  color: #f0f0f0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.integral-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0d0d1a;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid #1e1e3a;
+  box-sizing: border-box;
+}
+
+.integral-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #66d85e;
+  margin: 0;
+}
+
+.integral-home-link {
+  font-size: 0.8rem;
+  color: #ccc;
+  text-decoration: none;
+  border: 1px solid #444;
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.integral-home-link:hover {
+  color: #66d85e;
+  border-color: #66d85e;
+}
+
+.integral-footer {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0d0d1a;
+  padding: 0 1.5rem;
+  border-top: 1px solid #1e1e3a;
+  box-sizing: border-box;
+}
+
+.integral-footer p {
+  font-size: 0.78rem;
+  color: #666;
+  margin: 0;
+}
+
+.integral-main {
+  position: fixed;
+  top: 56px;
+  bottom: 48px;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  padding: 1rem 1.5rem;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+}
+
+.integral-main > .columns > .column.is-narrow,
+.integral-controls-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.integral-main > .columns > .column:not(.is-narrow),
+.integral-canvas-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.integral-main > .columns {
+  display: contents !important;
+}
+
+.integral-main > .columns > .column {
+  min-height: 0;
+  min-width: 0;
+}
+
+.integral-main > .columns > .column.is-narrow {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.integral-main > .columns > .column:not(.is-narrow) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.integral-main > .columns > .column:not(.is-narrow) > .box:first-child {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem !important;
+  margin-bottom: 0 !important;
+}
+
+#result-panel {
+  flex: 0 0 auto;
+  margin-bottom: 0 !important;
+}
+
+#integral-canvas {
+  flex: 1 1 0;
+  min-height: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.integral-panel {
+  background-color: #181830 !important;
+  border: 1px solid #66d85e !important;
+  color: #f0f0f0 !important;
+}
+
+.integral-panel .heading {
+  color: #aaa !important;
+}
+
+.integral-label {
+  color: #ccc !important;
+  font-size: 0.85rem !important;
+}
+
+.integral-input {
+  background-color: #0d0d1a !important;
+  border-color: #2e2e5a !important;
+  color: #f0f0f0 !important;
+  transition: border-color 0.2s;
+}
+
+.integral-input:focus {
+  border-color: #66d85e !important;
+  box-shadow: 0 0 0 2px rgba(102, 216, 94, 0.2) !important;
+}
+
+.integral-result-text {
+  font-size: 1.05rem;
+  color: #ccc;
+}
+
+.integral-result-value {
+  color: #66d85e;
+  font-size: 1.2rem;
+  font-family: 'Courier New', monospace;
+}
+
+::-webkit-scrollbar        { width: 6px; }
+::-webkit-scrollbar-track  { background: #0d0d1a; }
+::-webkit-scrollbar-thumb  { background: #66d85e; border-radius: 3px; }

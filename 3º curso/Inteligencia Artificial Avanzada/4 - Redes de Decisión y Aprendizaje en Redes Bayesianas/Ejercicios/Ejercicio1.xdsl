@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This network was created in GeNIe Academic, which can be used for academic teaching and research purposes only -->
+<smile version="1.0" id="Network2" numsamples="10000" discsamples="10000">
+	<nodes>
+		<cpt id="Aprueba_teoria">
+			<state id="si" />
+			<state id="no" />
+			<probabilities>0.9761904761904762 0.02380952380952381</probabilities>
+		</cpt>
+		<cpt id="Aprueba_Practica">
+			<state id="si" />
+			<state id="no" />
+			<parents>Aprueba_teoria</parents>
+			<probabilities>0.75 0.25 0.5 0.5</probabilities>
+		</cpt>
+	</nodes>
+	<extensions>
+		<genie version="1.0" app="GeNIe 5.0.5310.0 ACADEMIC" name="Ejercicio1">
+			<node id="Aprueba_teoria">
+				<name>Aprueba_teoria</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>246 220 332 273</position>
+				<barchart active="true" />
+			</node>
+			<node id="Aprueba_Practica">
+				<name>Aprueba_Practica</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>457 220 554 280</position>
+				<barchart active="true" />
+			</node>
+		</genie>
+	</extensions>
+</smile>

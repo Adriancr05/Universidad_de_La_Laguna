@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This network was created in GeNIe Academic, which can be used for academic teaching and research purposes only -->
+<smile version="1.0" id="Network10" numsamples="10000" discsamples="10000">
+	<nodes>
+		<cpt id="Estado_Equipo">
+			<state id="Bueno" />
+			<state id="Malo" />
+			<probabilities>0.95 0.05000000000000004</probabilities>
+		</cpt>
+		<cpt id="Estado_Sensor">
+			<state id="Bueno" />
+			<state id="Malo" />
+			<probabilities>0.99 0.01000000000000001</probabilities>
+		</cpt>
+		<cpt id="Indicación_Sensor">
+			<state id="Avería" />
+			<state id="No_Avería" />
+			<parents>Estado_Sensor Estado_Equipo</parents>
+			<probabilities>0.01 0.9900000000000001 0.99 0.01000000000000001 0.1 0.9 0.6 0.4</probabilities>
+		</cpt>
+		<cpt id="Servicio_Técnico">
+			<state id="Sí" />
+			<state id="No" />
+			<parents>Indicación_Sensor</parents>
+			<probabilities>0.99 0.01000000000000001 0.01 0.99</probabilities>
+		</cpt>
+		<cpt id="Estado_Equipo_1">
+			<state id="Bueno" />
+			<state id="Malo" />
+			<parents>Estado_Equipo Servicio_Técnico</parents>
+			<probabilities>1 0 1 0 0.95 0.05000000000000004 0 1</probabilities>
+			<property id="DSL_PLATE_NODE">0 1</property>
+		</cpt>
+		<cpt id="Estado_Sensor_1">
+			<state id="Bueno" />
+			<state id="Malo" />
+			<parents>Estado_Sensor Servicio_Técnico</parents>
+			<probabilities>1 0 1 0 0.95 0.05000000000000004 0 1</probabilities>
+			<property id="DSL_PLATE_NODE">1 1</property>
+		</cpt>
+		<cpt id="Indicación_Sensor_1">
+			<state id="Avería" />
+			<state id="No_Avería" />
+			<parents>Estado_Sensor_1 Estado_Equipo_1</parents>
+			<probabilities>0.01 0.9900000000000001 0.99 0.01000000000000001 0.1 0.9 0.6 0.4</probabilities>
+			<property id="DSL_PLATE_NODE">2 1</property>
+		</cpt>
+		<cpt id="Servicio_Técnico_1">
+			<state id="Sí" />
+			<state id="No" />
+			<parents>Indicación_Sensor_1</parents>
+			<probabilities>0.99 0.01000000000000001 0.01 0.99</probabilities>
+			<property id="DSL_PLATE_NODE">3 1</property>
+		</cpt>
+		<cpt id="Estado_Equipo_2">
+			<state id="Bueno" />
+			<state id="Malo" />
+			<parents>Estado_Equipo_1 Servicio_Técnico_1</parents>
+			<probabilities>1 0 1 0 0.95 0.05000000000000004 0 1</probabilities>
+			<property id="DSL_PLATE_NODE">0 2</property>
+		</cpt>
+		<cpt id="Estado_Sensor_2">
+			<state id="Bueno" />
+			<state id="Malo" />
+			<parents>Estado_Sensor_1 Servicio_Técnico_1</parents>
+			<probabilities>1 0 1 0 0.95 0.05000000000000004 0 1</probabilities>
+			<property id="DSL_PLATE_NODE">1 2</property>
+		</cpt>
+		<cpt id="Indicación_Sensor_2">
+			<state id="Avería" />
+			<state id="No_Avería" />
+			<parents>Estado_Sensor_2 Estado_Equipo_2</parents>
+			<probabilities>0.01 0.9900000000000001 0.99 0.01000000000000001 0.1 0.9 0.6 0.4</probabilities>
+			<property id="DSL_PLATE_NODE">2 2</property>
+		</cpt>
+		<cpt id="Servicio_Técnico_2">
+			<state id="Sí" />
+			<state id="No" />
+			<parents>Indicación_Sensor_2</parents>
+			<probabilities>0.99 0.01000000000000001 0.01 0.99</probabilities>
+			<property id="DSL_PLATE_NODE">3 2</property>
+		</cpt>
+		<cpt id="Estado_Equipo_3">
+			<state id="Bueno" />
+			<state id="Malo" />
+			<parents>Estado_Equipo_2 Servicio_Técnico_2</parents>
+			<probabilities>1 0 1 0 0.95 0.05000000000000004 0 1</probabilities>
+			<property id="DSL_PLATE_NODE">0 3</property>
+		</cpt>
+		<cpt id="Estado_Sensor_3">
+			<state id="Bueno" />
+			<state id="Malo" />
+			<parents>Estado_Sensor_2 Servicio_Técnico_2</parents>
+			<probabilities>1 0 1 0 0.95 0.05000000000000004 0 1</probabilities>
+			<property id="DSL_PLATE_NODE">1 3</property>
+		</cpt>
+		<cpt id="Indicación_Sensor_3">
+			<state id="Avería" />
+			<state id="No_Avería" />
+			<parents>Estado_Sensor_3 Estado_Equipo_3</parents>
+			<probabilities>0.01 0.9900000000000001 0.99 0.01000000000000001 0.1 0.9 0.6 0.4</probabilities>
+			<property id="DSL_PLATE_NODE">2 3</property>
+		</cpt>
+		<cpt id="Servicio_Técnico_3">
+			<state id="Sí" />
+			<state id="No" />
+			<parents>Indicación_Sensor_3</parents>
+			<probabilities>0.99 0.01000000000000001 0.01 0.99</probabilities>
+			<property id="DSL_PLATE_NODE">3 3</property>
+		</cpt>
+		<cpt id="Estado_Equipo_4">
+			<state id="Bueno" />
+			<state id="Malo" />
+			<parents>Estado_Equipo_3 Servicio_Técnico_3</parents>
+			<probabilities>1 0 1 0 0.95 0.05000000000000004 0 1</probabilities>
+			<property id="DSL_PLATE_NODE">0 4</property>
+		</cpt>
+		<cpt id="Estado_Sensor_4">
+			<state id="Bueno" />
+			<state id="Malo" />
+			<parents>Estado_Sensor_3 Servicio_Técnico_3</parents>
+			<probabilities>1 0 1 0 0.95 0.05000000000000004 0 1</probabilities>
+			<property id="DSL_PLATE_NODE">1 4</property>
+		</cpt>
+		<cpt id="Indicación_Sensor_4">
+			<state id="Avería" />
+			<state id="No_Avería" />
+			<parents>Estado_Sensor_4 Estado_Equipo_4</parents>
+			<probabilities>0.01 0.9900000000000001 0.99 0.01000000000000001 0.1 0.9 0.6 0.4</probabilities>
+			<property id="DSL_PLATE_NODE">2 4</property>
+		</cpt>
+		<cpt id="Servicio_Técnico_4">
+			<state id="Sí" />
+			<state id="No" />
+			<parents>Indicación_Sensor_4</parents>
+			<probabilities>0.99 0.01000000000000001 0.01 0.99</probabilities>
+			<property id="DSL_PLATE_NODE">3 4</property>
+		</cpt>
+	</nodes>
+	<extensions>
+		<genie version="1.0" app="GeNIe 5.0.5310.0 ACADEMIC" name="Network10 unrolled">
+			<node id="Estado_Equipo">
+				<name>Estado Equipo</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>94 156 222 234</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Estado_Sensor">
+				<name>Estado Sensor</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>392 153 520 231</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Indicación_Sensor">
+				<name>Indicación Sensor</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>241 102 369 180</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Servicio_Técnico">
+				<name>Servicio Técnico</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>242 200 370 278</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<textbox>
+				<caption>Step0</caption>
+				<font color="696969" name="Arial" size="7" />
+				<position>173 361 197 373</position>
+			</textbox>
+			<textbox>
+				<caption>Step1</caption>
+				<font color="696969" name="Arial" size="7" />
+				<position>181 437 205 449</position>
+			</textbox>
+			<textbox>
+				<caption>Step2</caption>
+				<font color="696969" name="Arial" size="7" />
+				<position>182 617 206 629</position>
+			</textbox>
+			<textbox>
+				<caption>Step3</caption>
+				<font color="696969" name="Arial" size="7" />
+				<position>617 520 641 532</position>
+			</textbox>
+			<textbox>
+				<caption>Step4</caption>
+				<font color="696969" name="Arial" size="7" />
+				<position>606 329 630 341</position>
+			</textbox>
+			<node id="Estado_Equipo_1">
+				<name>Estado Equipo (t=1)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>87 344 215 422</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Estado_Sensor_1">
+				<name>Estado Sensor (t=1)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>406 346 534 424</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Indicación_Sensor_1">
+				<name>Indicación Sensor (t=1)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>244 297 372 375</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Servicio_Técnico_1">
+				<name>Servicio Técnico (t=1)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>244 397 372 475</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Estado_Equipo_2">
+				<name>Estado Equipo (t=2)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>90 523 218 601</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Estado_Sensor_2">
+				<name>Estado Sensor (t=2)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>402 547 530 625</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Indicación_Sensor_2">
+				<name>Indicación Sensor (t=2)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>238 494 366 572</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Servicio_Técnico_2">
+				<name>Servicio Técnico (t=2)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>239 593 367 671</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Estado_Equipo_3">
+				<name>Estado Equipo (t=3)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>500 436 628 514</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Estado_Sensor_3">
+				<name>Estado Sensor (t=3)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>790 456 918 534</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Indicación_Sensor_3">
+				<name>Indicación Sensor (t=3)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>658 369 786 447</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Servicio_Técnico_3">
+				<name>Servicio Técnico (t=3)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>651 526 779 604</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Estado_Equipo_4">
+				<name>Estado Equipo (t=4)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>497 247 625 325</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Estado_Sensor_4">
+				<name>Estado Sensor (t=4)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>788 252 916 330</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Indicación_Sensor_4">
+				<name>Indicación Sensor (t=4)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>645 172 773 250</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Servicio_Técnico_4">
+				<name>Servicio Técnico (t=4)</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>645 285 773 363</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+		</genie>
+	</extensions>
+</smile>

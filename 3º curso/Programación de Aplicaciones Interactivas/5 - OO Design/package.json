@@ -1,0 +1,15 @@
+{
+  "name": "home-work",
+  "version": "1.0.0",
+  "description": "Tic Tac Toe & The Problem of the N-Queens",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "typedoc": "^0.28.17"
+  }
+}

@@ -1,0 +1,18 @@
+Resolución práctica de problemas de Redes Bayesianas
+Resuelve los ejercicios 5,6,11,14,17,19, 22
+
+a ) Debes entregar en un fichero comprimido un informe con los resultados de los ejercicios y las redes correspondientes guardadas en el formato del genie.
+
+El informe debe contener para cada red: variables utilizadas y sus valores, estructura de la red y su justificación. Una de las tablas de probabilidad condicional y su justificación. Cual es la probabilidad o probabilidades pedidas y su resultado. Un pantallazo de la red en genie donde se muestre el resultado de alguna de las probabilidades pedidas.
+
+b) Debes rellenar el cuestionario adjunto con las respuestas numéricas a los ejercicios.
+
+Evaluación:
+
+Calidad del informe: 3/10
+
+Exactitud de las respuestas numéricas (con dos decimales): 7/10
+
+La práctica se realiza en grupos de 2. No puedes repetir compañero.
+
+Debes incluir el porcentaje de participación de cada persona del grupo.

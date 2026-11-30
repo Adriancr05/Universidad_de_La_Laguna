@@ -1,0 +1,207 @@
+%\documentclass[spanish,a4paper,12pt,oneside]{extreport}
+
+\documentclass[12pt, a4paper]{report}
+
+\pagestyle{empty}
+
+\usepackage{pxfonts}
+\usepackage[T1]{fontenc}
+
+\usepackage{booktabs}
+
+\usepackage[linesnumbered, ruled, vlined, spanish]{algorithm2e}
+
+\usepackage{hyperref}
+
+%\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\usepackage{tikz}
+
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, backgrounds}
+
+% Definición de colores basados en la imagen
+\definecolor{brown_main}{RGB}{139, 69, 19}
+\definecolor{blue_main}{RGB}{30, 50, 100}
+\definecolor{bg_green}{RGB}{245, 250, 245}
+\definecolor{bg_blue}{RGB}{245, 247, 255}
+\definecolor{node_yellow}{RGB}{255, 252, 235}
+\definecolor{border_yellow}{RGB}{218, 165, 32}
+
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+%% if you use PostScript figures in your article
+%% use the graphics package for simple commands
+%% \usepackage{graphics}
+%% or use the graphicx package for more complicated commands
+%% \usepackage{graphicx}
+%% or use the epsfig package if you prefer to use the old commands
+%% \usepackage{epsfig}
+\usepackage{multirow}
+\usepackage{rotating}
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+\usepackage{amsbsy}
+%% The amsthm package provides extended theorem environments
+\usepackage{amsthm}
+\usepackage{arydshln}
+\usepackage{color}
+\usepackage{amsmath}
+
+\usepackage[backend=biber,style=authoryear,citestyle=apa]{biblatex} % Estilo tipo APA
+\addbibresource{Biblio.bib} % Archivo de referencias
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers after \end{frontmatter}.
+\usepackage{lineno}
+%\usepackage{tikz}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+% Cambiar "Cuadro" por "Tabla"
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\addto\captionsspanish{\renewcommand{\listtablename}{Índice de tablas}}
+
+\usetikzlibrary{shapes}
+
+\begin{document}
+
+\renewcommand\listtablename{Índice de Tablas}    
+\renewcommand\listfigurename{Índice de Figuras}    
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% First Page
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagestyle{empty}
+\thispagestyle{empty}
+
+
+\newcommand{\HRule}{\rule{\linewidth}{1mm}}
+\setlength{\parindent}{0mm}
+\setlength{\parskip}{0mm}
+
+\vspace*{\stretch{0.5}}
+
+\begin{center}
+\includegraphics[scale=0.8]{images/escuela-ingenieria-tecnologia-original}\\[10mm]
+{\Huge Informe de la Práctica 6 de DAA \\[3mm] Curso 2025-2026}
+\end{center}
+\vspace*{\stretch{2}}
+
+\HRule
+\begin{center}
+        {\Huge \itshape Maximum diversity problem \\ \vspace{10pt} (Branch & Bound)} \\[5mm]
+        {\Large Adrián Castro Rodríguez} \\[5mm]
+\end{center}
+\HRule
+\vspace*{\stretch{2}}
+\begin{center}
+  \Large La Laguna, 12 de mayo de 2026
+\end{center}
+
+\setlength{\parindent}{5mm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\thispagestyle{empty}
+
+\bigskip
+\begin{LARGE}
+Licencia
+\end{LARGE}
+
+\vspace{20pt}
+
+\begin{large}
+© Esta obra está bajo una licencia de Creative Commons Reconocimiento-NoComercial 4.0 Internacional.
+\end{large}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\thispagestyle{empty}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage 
+\thispagestyle{empty}
+
+\begin{abstract}
+{\em
+
+Este proyecto implementa y evalúa dos algoritmos para resolver el Maximum Diversity Problem (MDP), un problema de optimización combinatoria NP-hard que busca seleccionar un subconjunto de \(m\) elementos de un conjunto de \(n\) puntos en el espacio \(\mathbb{R}^K\) maximizando la suma de las distancias euclídeas entre todos los pares de elementos seleccionados.
+
+Se ha implementado un algoritmo constructivo voraz basado en el centro de gravedad que, partiendo del elemento más alejado del centro global, añade iterativamente el punto más distante del centroide del conjunto parcial hasta alcanzar el tamaño deseado. Posteriormente, se ha diseñado e implementado un algoritmo exacto de ramificación y poda (Branch \& Bound) que utiliza como cota inferior la solución proporcionada por el voraz, una cota superior optimista basada en la distancia máxima global y una estrategia de ramificación de máxima cota superior.
+
+Los resultados experimentales sobre instancias de 15, 20 y 30 puntos en 2 y 3 dimensiones muestran que el algoritmo voraz obtiene soluciones de buena calidad en tiempos reducidos (entre 21 y 60 microsegundos). El algoritmo de ramificación y poda encuentra la solución óptima en todos los casos, verificando y ocasionalmente mejorando la solución voraz, aunque a costa de un crecimiento exponencial en el número de nodos generados y en el tiempo de ejecución (hasta 2373 ms para la instancia más compleja).}
+
+\end{abstract}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage{\pagestyle{empty}}
+\thispagestyle{empty}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagestyle{myheadings} %my head defined by markboth or markright
+% No funciona bien \markboth sin "twoside" en \documentclass, pero al
+% ponerlo se dan un montÃ³n de errores de underfull \vbox, con lo que no se
+% ha puesto.
+
+
+%%Aqui debería poner el nombre del proyecto pero, como es muy grande no cabe y se ve feo en el PDF
+\markboth{xxxxx}{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Numeracion en romanos
+\renewcommand{\thepage}{\roman{page}}
+\setcounter{page}{1}
+\pagestyle{plain} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage{\pagestyle{empty}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\thispagestyle{empty}
+
+%Numeracion a partir del capitulo I
+\renewcommand{\thepage}{\arabic{page}}
+\setcounter{page}{1}
+\pagestyle{plain}
+
+\chapter{Algoritmo Voraz}
+\label{chapter:algoritmo_voraz}
+
+\input{voraz}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage{\pagestyle{empty}}
+\thispagestyle{empty}
+
+\chapter{Algoritmo de Ramificación y Poda}
+\label{chapter:algoritmo_ramificacion_y_poda}
+
+\input{ramificacion_y_poda}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage{\pagestyle{empty}}
+\thispagestyle{empty}
+
+\chapter{Conclusiones}
+\label{chapter:conclusiones}
+
+\input{conclusiones}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}

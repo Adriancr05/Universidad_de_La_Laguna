@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This network was created in GeNIe Academic, which can be used for academic teaching and research purposes only -->
+<smile version="1.0" id="Network1" numsamples="10000" discsamples="10000">
+	<nodes>
+		<decision id="apostar">
+			<state id="carlos" />
+			<state id="nano" />
+		</decision>
+		<cpt id="ganar">
+			<state id="carlos" />
+			<state id="fernando" />
+			<state id="otro" />
+			<probabilities>0.7 0.1 0.2</probabilities>
+		</cpt>
+		<decision id="vender">
+			<state id="si" />
+			<state id="no" />
+			<parents>apostar</parents>
+		</decision>
+		<utility id="u">
+			<parents>ganar vender apostar</parents>
+			<utilities>2.5 1 1 -1 1 7 -1 10 1 1 -1 -1</utilities>
+		</utility>
+	</nodes>
+	<extensions>
+		<genie version="1.0" app="GeNIe 5.0.5310.0 ACADEMIC" name="EJER17">
+			<node id="apostar">
+				<name>apostar</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>391 153 440 179</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="ganar">
+				<name>ganar</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>296 352 342 380</position>
+				<barchart active="true" width="128" height="72" />
+			</node>
+			<node id="u">
+				<name>u</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>528 305 554 337</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="vender">
+				<name>vender</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>304 249 350 275</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+		</genie>
+	</extensions>
+</smile>

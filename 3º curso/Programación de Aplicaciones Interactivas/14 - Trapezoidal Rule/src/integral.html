@@ -1,0 +1,132 @@
+<!--
+  Universidad de La Laguna
+  Escuela Superior de Ingeniería y Tecnología
+  Grado en Ingeniería Informática
+  Programación de Aplicaciones Interactivas
+
+  @author Adrián Castro Rodríguez
+  @since May 12 2026
+  @desc Integral — Trapezoidal Rule Calculator SPA.
+-->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Adrián Castro Rodríguez - Integral Trapezoidal Rule</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Adrián Castro Rodríguez">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="integral.css">
+    <script type="module" src="./main-integral.ts"></script>
+  </head>
+  <body>
+    <!-- Fixed header -->
+    <header class="integral-header">
+      <h1 class="integral-title">Integral — Trapezoidal Rule</h1>
+      <a class="integral-home-link" href="../index.html">⌂ Home</a>
+    </header>
+    <!-- Main SPA layout -->
+    <main class="integral-main">
+      <div class="columns is-variable is-4">
+        <!-- Left column: input controls -->
+        <div class="column is-narrow">
+          <div class="box integral-panel" id="controls-panel">
+            <p class="heading mb-4" style="font-size:0.7rem;letter-spacing:0.08em;">
+              INTEGRAL PARAMETERS
+            </p>
+            <!-- Expression -->
+            <div class="field">
+              <label class="label integral-label" for="expression-input">Expression f(x)</label>
+              <div class="control">
+                <input
+                  class="input integral-input"
+                  id="expression-input"
+                  type="text"
+                  value="sin(x)"
+                  placeholder="e.g. sin(x), x^2, exp(x)"
+                  autocomplete="off"
+                  spellcheck="false"
+                >
+              </div>
+            </div>
+            <!-- From -->
+            <div class="field">
+              <label class="label integral-label" for="from-input">From (a)</label>
+              <div class="control">
+                <input
+                  class="input integral-input"
+                  id="from-input"
+                  type="number"
+                  value="0"
+                  step="0.1"
+                >
+              </div>
+            </div>
+            <!-- To -->
+            <div class="field">
+              <label class="label integral-label" for="to-input">To (b)</label>
+              <div class="control">
+                <input
+                  class="input integral-input"
+                  id="to-input"
+                  type="number"
+                  value="3.14159"
+                  step="0.1"
+                >
+              </div>
+            </div>
+            <!-- Steps -->
+            <div class="field">
+              <label class="label integral-label" for="steps-input">Steps (n)</label>
+              <div class="control">
+                <input
+                  class="input integral-input"
+                  id="steps-input"
+                  type="number"
+                  value="5"
+                  min="1"
+                  max="10000"
+                >
+              </div>
+            </div>
+            <!-- Update button -->
+            <div class="field mt-5">
+              <div class="control">
+                <button class="button is-success is-fullwidth" id="update-btn">
+                  Update
+                </button>
+              </div>
+            </div>
+            <!-- Error message (hidden by default) -->
+            <p class="help has-text-danger" id="error-msg" style="display:none;"></p>
+          </div>
+        </div>
+        <!-- Right column: canvas + result -->
+        <div class="column">
+          <!-- Canvas panel -->
+          <div class="box integral-panel mb-3" style="padding:0.75rem;">
+            <canvas
+              id="integral-canvas"
+              width="780"
+              height="430"
+              style="display:block;"
+            ></canvas>
+          </div>
+          <!-- Result panel -->
+          <div class="box integral-panel" id="result-panel">
+            <p class="has-text-centered integral-result-text">
+              Sum of all Trapezium areas:
+              <strong id="result-value" class="integral-result-value">—</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Fixed footer -->
+    <footer class="integral-footer">
+      <p>Programación de Aplicaciones Interactivas</p>
+      <p>Grado en Ingeniería Informática · ULL 2025-2026</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main] # Se activa al subir cambios a main
+  workflow_dispatch: # Permite ejecutarlo manualmente desde la pestaña Actions
+
+permissions:
+  contents: read # Leer el código
+  pages: write # Escribir en GitHub Pages
+  id-token: write # Autenticación segura
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # 1. Análisis de tipos
+      - name: Type Check
+        run: npx tsc --noEmit
+
+      # 2. Documentación (TypeDoc)
+      - name: Generate TypeDoc
+        run: npm run docs
+
+      # 3. Build (TypeScript + Vite)
+      - name: Build project
+        run: npm run build
+
+      # Deshabilitar Jekyll para GitHub Pages
+      - name: Disable Jekyll for GitHub Pages
+        run: touch ./dist/.nojekyll
+
+      # 4. Subir artifact para deploy
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

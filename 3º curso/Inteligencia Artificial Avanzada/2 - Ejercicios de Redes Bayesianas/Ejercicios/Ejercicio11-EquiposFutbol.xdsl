@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This network was created in GeNIe Academic, which can be used for academic teaching and research purposes only -->
+<smile version="1.0" id="Network3" numsamples="10000" discsamples="10000">
+	<nodes>
+		<cpt id="Calidad_A">
+			<state id="Bueno" />
+			<state id="Regular" />
+			<state id="Malo" />
+			<probabilities>0.3333333333333333 0.3333333333333333 0.3333333333333333</probabilities>
+		</cpt>
+		<cpt id="Copy_of_Calidad_A">
+			<state id="Bueno" />
+			<state id="Regular" />
+			<state id="Malo" />
+			<probabilities>0.3333333333333333 0.3333333333333333 0.3333333333333333</probabilities>
+		</cpt>
+		<cpt id="Copy_2_of_Calidad_A">
+			<state id="Bueno" />
+			<state id="Regular" />
+			<state id="Malo" />
+			<probabilities>0.3333333333333333 0.3333333333333333 0.3333333333333333</probabilities>
+		</cpt>
+		<cpt id="Partido_AB">
+			<state id="Gana1" />
+			<state id="Empate" />
+			<state id="Gana2" />
+			<parents>Calidad_A Copy_of_Calidad_A</parents>
+			<probabilities>0.1 0.8 0.1 0.7 0.2 0.1 0.7 0.2 0.1 0.1 0.2 0.7 0.1 0.8 0.1 0.7 0.2 0.1 0.1 0.2 0.7 0.1 0.2 0.7 0.1 0.8 0.1</probabilities>
+		</cpt>
+		<cpt id="Copy_of_Partido_AB">
+			<state id="Gana1" />
+			<state id="Empate" />
+			<state id="Gana2" />
+			<parents>Calidad_A Copy_2_of_Calidad_A</parents>
+			<probabilities>0.1 0.8 0.1 0.7 0.2 0.1 0.7 0.2 0.1 0.1 0.2 0.7 0.1 0.8 0.1 0.7 0.2 0.1 0.1 0.2 0.7 0.1 0.2 0.7 0.1 0.8 0.1</probabilities>
+		</cpt>
+		<cpt id="Copy_2_of_Partido_AB">
+			<state id="Gana1" />
+			<state id="Empate" />
+			<state id="Gana2" />
+			<parents>Copy_of_Calidad_A Copy_2_of_Calidad_A</parents>
+			<probabilities>0.1 0.8 0.1 0.7 0.2 0.1 0.7 0.2 0.1 0.1 0.2 0.7 0.1 0.8 0.1 0.7 0.2 0.1 0.1 0.2 0.7 0.1 0.2 0.7 0.1 0.8 0.1</probabilities>
+		</cpt>
+	</nodes>
+	<extensions>
+		<genie version="1.0" app="GeNIe 5.0.5310.0 ACADEMIC" name="Network3">
+			<node id="Calidad_A">
+				<name>Calidad del equipo A</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>127 206 231 263</position>
+				<barchart active="true" width="128" height="72" />
+			</node>
+			<node id="Copy_of_Calidad_A">
+				<name>Calidad del equipo B</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>283 211 387 268</position>
+				<barchart active="true" width="128" height="72" />
+			</node>
+			<node id="Copy_2_of_Calidad_A">
+				<name>Calidad del equipo C</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>450 201 554 258</position>
+				<barchart active="true" width="128" height="72" />
+			</node>
+			<node id="Partido_AB">
+				<name>Partido AB</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>128 383 229 440</position>
+				<barchart active="true" width="128" height="72" />
+			</node>
+			<node id="Copy_of_Partido_AB">
+				<name>Partido AC</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>293 384 394 441</position>
+				<barchart active="true" width="128" height="72" />
+			</node>
+			<node id="Copy_2_of_Partido_AB">
+				<name>Partido BC</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>465 380 566 437</position>
+				<barchart active="true" width="128" height="72" />
+			</node>
+			<textbox>
+				<caption>Probabilidad de las calidades de los equipos sabiendo que: A ganó a B y empató con C; y C ganó a B:\n- Calidad del quipo A: Bueno 0,60; Regular 0,35; Malo 0,05.\n- Calidad del quipo B: Bueno 0,02; Regular 0,30; Malo 0,67.\n- Calidad del quipo C: Bueno 0,60; Regular 0,35; Malo 0,05.</caption>
+				<font color="000000" name="Arial" size="10" />
+				<position>180 501 534 581</position>
+			</textbox>
+		</genie>
+	</extensions>
+</smile>

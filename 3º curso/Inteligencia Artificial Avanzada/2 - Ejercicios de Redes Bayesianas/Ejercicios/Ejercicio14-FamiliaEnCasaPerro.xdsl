@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This network was created in GeNIe Academic, which can be used for academic teaching and research purposes only -->
+<smile version="1.0" id="Network7" numsamples="10000" discsamples="10000">
+	<nodes>
+		<cpt id="Familia_en_casa">
+			<state id="Sí" />
+			<state id="No" />
+			<probabilities>0.8 0.2</probabilities>
+		</cpt>
+		<cpt id="Luz_afuera">
+			<state id="Sí" />
+			<state id="No" />
+			<parents>Familia_en_casa</parents>
+			<probabilities>0.1 0.9 0.9 0.09999999999999998</probabilities>
+		</cpt>
+		<cpt id="Perro_tiene_problemas_digestivos">
+			<state id="Sí" />
+			<state id="No" />
+			<probabilities>0.05 0.95</probabilities>
+		</cpt>
+		<cpt id="Perro_en_el_jardín">
+			<state id="Sí" />
+			<state id="No" />
+			<parents>Familia_en_casa Perro_tiene_problemas_digestivos</parents>
+			<probabilities>1 0 0.2 0.8 1 0 1 0</probabilities>
+		</cpt>
+	</nodes>
+	<extensions>
+		<genie version="1.0" app="GeNIe 5.0.5310.0 ACADEMIC" name="Network7">
+			<node id="Familia_en_casa">
+				<name>Familia está en casa</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="10" />
+				<position>265 236 369 301</position>
+				<barchart active="true" />
+			</node>
+			<node id="Luz_afuera">
+				<name>Luz de fuera encendida</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="10" />
+				<position>112 380 220 449</position>
+				<barchart active="true" />
+			</node>
+			<node id="Perro_en_el_jardín">
+				<name>Perro en el jardín</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="10" />
+				<position>402 372 511 440</position>
+				<barchart active="true" />
+			</node>
+			<node id="Perro_tiene_problemas_digestivos">
+				<name>Perro tiene problemas digestivos</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="10" />
+				<position>552 236 661 304</position>
+				<barchart active="true" />
+			</node>
+			<textbox>
+				<caption>c) Si las luces están encendidas y veo el perro en el jardín, diría que la familia está fuera de casa (0.90). </caption>
+				<font color="000000" name="Arial" size="10" />
+				<position>64 523 268 571</position>
+			</textbox>
+		</genie>
+	</extensions>
+</smile>

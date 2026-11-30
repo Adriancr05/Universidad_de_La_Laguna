@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This network was created in GeNIe Academic, which can be used for academic teaching and research purposes only -->
+<smile version="1.0" id="Network3" numsamples="10000" discsamples="10000">
+	<nodes>
+		<cpt id="CA">
+			<state id="Sí" />
+			<state id="No" />
+			<probabilities>0.3 0.7</probabilities>
+		</cpt>
+		<cpt id="SA">
+			<state id="Sí" />
+			<state id="No" />
+			<parents>CA</parents>
+			<probabilities>0.9 0.09999999999999998 0.09999999999999998 0.9</probabilities>
+		</cpt>
+		<decision id="Activar">
+			<state id="Sí" />
+			<state id="No" />
+			<parents>SA</parents>
+		</decision>
+		<utility id="U">
+			<parents>CA Activar</parents>
+			<utilities>-500 -10000 -500 0</utilities>
+		</utility>
+	</nodes>
+	<extensions>
+		<genie version="1.0" app="GeNIe 4.1.3724.0 ACADEMIC" name="Network3">
+			<node id="SA">
+				<name>SA</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>118 155 169 186</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="Activar">
+				<name>Activar</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>281 67 328 93</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="CA">
+				<name>CA</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>288 257 325 280</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="U">
+				<name>U</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>464 160 491 192</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+		</genie>
+	</extensions>
+</smile>

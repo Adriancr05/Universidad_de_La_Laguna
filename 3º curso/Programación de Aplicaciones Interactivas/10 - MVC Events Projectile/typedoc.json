@@ -1,0 +1,21 @@
+{
+  "entryPoints": [
+    "src"
+  ],
+  "entryPointStrategy": "expand",
+  "out": "src/docs/",
+  "name": "PAI Practice 10 — Projectile",
+  "readme": "readme.md",
+  "includeVersion": true,
+  "excludePrivate": false,
+  "excludeExternals": true,
+  "plugin": [],
+  "navigationLinks": {
+    "Home": "/public/index.html",
+    "GitHub": "https://github.com/ULL-ESIT-PAI-2025-2026/25-26-pai-p10-mvc-events-projectile-Adriancr05"
+  },
+  "exclude": [
+    "**/uml/**",
+    "**/docs/**"
+  ]
+}

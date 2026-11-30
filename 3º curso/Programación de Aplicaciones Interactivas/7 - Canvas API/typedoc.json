@@ -1,0 +1,11 @@
+{
+  "entryPoints": [
+    "src/shape.ts",
+    "src/rectangle.ts",
+    "src/square.ts",
+    "src/triangle.ts",
+    "src/circle.ts",
+    "src/view.ts"
+  ],
+  "out": "./docs"
+}

@@ -1,0 +1,12 @@
+(define (problem hanoi)
+  (:domain hanoi)
+  (:objects v1 v2 v3 d1 d2 d3)
+  (:init 
+   (smaller d1 v1) (smaller d1 v2) (smaller d1 v3)
+   (smaller d2 v1) (smaller d2 v2) (smaller d2 v3)
+   (smaller d3 v1) (smaller d3 v2) (smaller d3 v3)
+   (smaller d2 d1) (smaller d3 d1) (smaller d3 d2)
+   (clear v2) (clear v3) (clear d3)
+   (on d1 v1) (on d2 d1) (on d3 d2))
+  (:goal (and (on d1 v3) (on d2 d1) (on d3 d2)))
+  )
